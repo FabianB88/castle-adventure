@@ -2,9 +2,9 @@
 import * as T from '../lib/drie.js'; import { seizoen, naar } from './basis.js';
 export { T };
 const V = window.VERSIE ? '?v=' + window.VERSIE : '';
-export const LICHT = { lente: { boven: '#7fb8ff', onder: '#ffe0ec', zon: '#fff0d0', mist: '#cfe0ff' }, zomer: { boven: '#4a9cff', onder: '#ffe9b8', zon: '#fff2c8', mist: '#d8ecff' }, herfst: { boven: '#6a7fc8', onder: '#ffc48a', zon: '#ffd8a0', mist: '#e8c8a8' }, winter: { boven: '#2f4a9a', onder: '#c8b8f0', zon: '#ffe0b8', mist: '#a8b4e8' } };
+export const LICHT = { lente: { boven: '#2f8dff', onder: '#bfe9ff', zon: '#fff0c4', mist: '#bfe3ff' }, zomer: { boven: '#4a9cff', onder: '#ffe9b8', zon: '#fff2c8', mist: '#d8ecff' }, herfst: { boven: '#6a7fc8', onder: '#ffc48a', zon: '#ffd8a0', mist: '#e8c8a8' }, winter: { boven: '#2f4a9a', onder: '#c8b8f0', zon: '#ffe0b8', mist: '#a8b4e8' } };
 export function maakWereld(doek) {
-  const R = new T.WebGLRenderer({ canvas: doek, antialias: true, powerPreference: 'high-performance' }); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.12; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+  const R = new T.WebGLRenderer({ canvas: doek, antialias: true, powerPreference: 'high-performance' }); R.toneMapping = 7; /* neutraal: houdt kleuren vol, de filmcurve maakte ze vaal */ R.toneMappingExposure = .92; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
   const S = new T.Scene(), C = new T.PerspectiveCamera(38, 16 / 9, .2, 760), laders = new Map(), stoffen = new Map(), pm = new T.PMREMGenerator(R); S.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture; S.environmentIntensity = .22; pm.dispose();
   const W = { R, S, C, T, schaal: Math.min(devicePixelRatio || 1, 1.5), seizoen: seizoen() };
   const hemel = new T.HemisphereLight('#b8c4ff', '#6a4650', 1.0), zon = new T.DirectionalLight('#ffe2b8', 2.0); zon.castShadow = true; zon.shadow.mapSize.set(2048, 2048); zon.shadow.bias = -.0004; zon.shadow.normalBias = .03; zon.shadow.radius = 5; S.add(hemel, zon, zon.target); Object.assign(W, { hemel, zon });
