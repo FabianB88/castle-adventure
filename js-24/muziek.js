@@ -1,5 +1,7 @@
 // Eigen melodieen. Per lied: tempo, achtsten per maat, akkoorden per maat, en de melodie als noot:lengte in achtsten (r = rust). Alles zelf gecomponeerd.
 export const LIEDEN = {
+  // Dansvloer: disco.
+  feest: { b: 124, m: 8, v: .9, stem: 'pluk', slag: 'stuiter', begeleid: 'hik', akk: 'Am F C G Am F C G  F G Em Am F G C G', zang: 'a4:1 c5:1 e5:1 a5:1 g5:1 e5:1 c5:2  f5:1 r:1 f5:1 e5:1 c5:2 a4:2  g4:1 c5:1 e5:1 g5:1 e5:2 c5:2  d5:1 r:1 d5:1 e5:1 d5:2 b4:2  a4:1 c5:1 e5:1 a5:1 b5:1 a5:1 e5:2  a5:1 r:1 a5:1 g5:1 f5:2 c5:2  e5:1 g5:1 c6:1 g5:1 e5:2 g5:2  b5:2 a5:1 g5:1 d5:4  c6:2 a5:1 c6:1 a5:2 f5:2  b5:2 g5:1 b5:1 d6:2 b5:2  g5:1 b5:1 e6:2 b5:1 g5:1 e5:2  a5:1 c6:1 e6:1 c6:1 a5:4  f5:1 a5:1 c6:1 a5:1 f5:2 a5:2  g5:1 b5:1 d6:1 b5:1 g5:2 b5:2  c6:1 r:1 c6:1 b5:1 g5:2 e5:2  d5:1 e5:1 g5:1 b5:1 d6:2 r:2' },
   // Buiten: een vrolijke wandeling.
   buiten: { b: 112, m: 8, v: .75, stem: 'fluit', slag: 'licht', begeleid: 'pluk', akk: 'C G Am F C G F G  F G Em Am F G C C', zang: 'g4:1 c5:1 e5:2 d5:1 c5:1 d5:2  b4:1 d5:1 g5:2 e5:1 d5:1 b4:2  c5:1 e5:1 a5:2 g5:1 e5:1 c5:2  f5:2 e5:1 d5:1 c5:2 a4:2  g4:1 c5:1 e5:2 d5:1 c5:1 e5:2  g5:2 d5:1 e5:1 d5:2 b4:2  a4:1 c5:1 f5:1 e5:1 d5:2 c5:2  b4:1 c5:1 d5:4 r:2  a5:2 f5:1 a5:1 c6:2 a5:2  g5:2 d5:1 g5:1 b5:2 g5:2  e5:1 g5:1 b5:2 g5:2 e5:2  c5:1 e5:1 a5:4 r:2  f5:2 a5:1 g5:1 f5:2 e5:2  d5:1 e5:1 f5:1 d5:1 b4:2 g4:2  c5:2 e5:2 g5:2 e5:2  c5:4 r:4' },
   // Wolkenplein: zweven in driekwart.
