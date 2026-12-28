@@ -6,3 +6,4 @@
 h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(36px,6vw,92px);line-height:1;margin:0;color:#ffd97a;text-shadow:0 4px 0 #6a3f10,0 10px 34px #0009}
 .welkom p{font-size:clamp(17px,1.7vw,26px);font-weight:700;margin:.7em auto 0;max-width:34em;text-wrap:balance}.welkom .klein{font-size:clamp(14px,1.05vw,17px);font-weight:600;color:#cfd2f4;margin-top:1.2em}
 #taal{position:fixed;top:22px;right:24px;z-index:3;padding:11px 20px;border-radius:14px;border:2px solid #ffd97a;background:#141a48cc;color:#fff6e0;font:800 17px Nunito,sans-serif;cursor:pointer}#taal:hover{background:#2c3570}
+.welkom{transition:opacity .5s,transform .5s;pointer-events:none}.loopt .welkom{opacity:0;transform:translateY(40px)}#toetsen{color:#ffd97a}
