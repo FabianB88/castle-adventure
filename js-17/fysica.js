@@ -8,7 +8,7 @@ export class Ruimte {
   weg(o) { const i = this.vast.indexOf(o); if (i >= 0) this.vast.splice(i, 1); }
   /// Hoogste plek waar je op (x, z) kunt staan als je voeten op hoogte y zijn.
   grond(x, z, y, r = .16, door = false) {
-    let h = this.vloer(x, z); for (const o of this.vast) { if (o.uit || o.y1 > y + (o.dun ? .06 : STAP) || o.y1 <= h || (o.dun && door)) continue; const op = o.r ? Math.hypot(x - o.x, z - o.z) < o.r + r : x > o.x0 - r && x < o.x1 + r && z > o.z0 - r && z < o.z1 + r; if (op) h = o.y1; } return h;
+    let h = this.vloer(x, z); this.laatst = null; for (const o of this.vast) { if (o.uit || o.y1 > y + (o.dun ? .06 : STAP) || o.y1 <= h || (o.dun && door)) continue; let op; if (o.draai !== undefined) { const c = Math.cos(o.draai), n = Math.sin(o.draai), dx = x - o.x0, dz = z - o.z0; op = Math.abs(dx * c - dz * n) < o.hb + r && Math.abs(dx * n + dz * c) < o.hd + r; } else op = o.r ? Math.hypot(x - o.x, z - o.z) < o.r + r : x > o.x0 - r && x < o.x1 + r && z > o.z0 - r && z < o.z1 + r; if (op) { h = o.y1; this.laatst = o; } } return h;
   }
   /// Duwt een cirkel uit alle blokken. Geeft terug of er iets geraakt is.
   duw(p, r, h) {
@@ -24,11 +24,11 @@ export class Ruimte {
   /// Hoe ver kun je van a naar b kijken op hoogte y? 1 = helemaal, .4 = na 40% staat er een muur. Voor de camera.
   straal(a, b, ya, yb) { let q = 1; const dx = b.x - a.x, dz = b.z - a.z; for (const o of this.vast) { if (o.uit || o.dun || o.r || o.y1 < Math.min(ya, yb) || o.y0 > Math.max(ya, yb)) continue; let t0 = 0, t1 = q; for (const [p, d, l, h] of [[a.x, dx, o.x0 - .25, o.x1 + .25], [a.z, dz, o.z0 - .25, o.z1 + .25]]) { if (Math.abs(d) < 1e-6) { if (p < l || p > h) t1 = -1; continue; } const u = (l - p) / d, v = (h - p) / d; t0 = Math.max(t0, Math.min(u, v)); t1 = Math.min(t1, Math.max(u, v)); } if (t0 <= t1 && t0 > .001 && t0 < q) { const y = ya + (yb - ya) * t0, w = ya + (yb - ya) * t1; if (Math.max(y, w) > o.y0 && Math.min(y, w) < o.y1) q = t0; } } return q; }
   /// Onderkant van de vloer of galerij boven een punt, anders 99.
-  plafond(x, z, y) { let h = 99; for (const o of this.vast) if (o.dun && o.y0 > y + 1.7 && o.y0 < h && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1) h = o.y0; return h; }
+  plafond(x, z, y) { let h = 999; for (const o of this.vast) if (o.dun && !o.hoog && o.y0 > y + 1.7 && o.y0 < h && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1) h = o.y0; return h; }
   /// Eén stap voor een lichaam {p, v, r, h}. Geeft 'land' terug bij het neerkomen.
   stap(b, dt) {
     const p = b.p, v = b.v, n = Math.max(1, Math.ceil(Math.hypot(v.x, v.z) * dt / .2)); b.muur = false; for (let i = 0; i < n; i++) { p.x += v.x * dt / n; p.z += v.z * dt / n; if (this.duw(p, b.r, b.h)) b.muur = true; }
-    const oud = p.y; p.y += v.y * dt; const g = this.grond(p.x, p.z, Math.max(oud, p.y), b.voet ?? .16, b.door > 0), was = b.grond; b.vloer = g;
-    if (v.y <= 0 && (p.y <= g || (was && oud - g < STAP + .02 && oud >= g - .01))) { const hard = -v.y; p.y = g; v.y = 0; b.grond = true; return was ? '' : hard > 3 ? 'land' : 'zacht'; } b.grond = false; return '';
+    const oud = p.y; p.y += v.y * dt; const g = this.grond(p.x, p.z, Math.max(oud, p.y), b.voet ?? .16, b.door > 0), was = b.grond, onder = this.laatst; b.vloer = g; b.vloerO = null;
+    if (v.y <= 0 && (p.y <= g || (was && oud - g < STAP + .02 && oud >= g - .01))) { const hard = -v.y; p.y = g; v.y = 0; b.grond = true; b.vloerO = onder; b.stuit = false; return was ? '' : hard > 3 ? 'land' : 'zacht'; } b.grond = false; return '';
   }
 }

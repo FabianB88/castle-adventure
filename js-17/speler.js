@@ -20,7 +20,7 @@ export function beweeg(b, inv, ruimte, dt, gebeurt = () => {}) {
   else if (b.rol > 0) { b.rol -= dt; const q = klem(b.rol / G.rol), s = G.rolSnel * (.35 + .65 * q); b.v.x = b.rolX * s; b.v.z = b.rolZ * s; }
   else { const top = b.p.y < wy - .25 ? snel * .72 : b.buk ? Math.min(snel, G.buk) : b.zweef ? G.zweef : snel, tx = dx * top, tz = dz * top, a = (b.grond ? (m ? G.optrek : G.rem) : G.lucht) * dt, ex = tx - b.v.x, ez = tz - b.v.z, e = Math.hypot(ex, ez); if (e <= a) { b.v.x = tx; b.v.z = tz; } else { b.v.x += ex / e * a; b.v.z += ez / e * a; } if (m) b.kijk = Math.atan2(dx, dz); }
   if (b.wil > 0 && b.rand > 0) { b.v.y = G.spring; b.grond = false; b.rand = 0; b.wil = 0; b.keer = 1; gebeurt('spring'); } else if (b.wil > 0 && !b.grond && b.keer < 2) { b.v.y = G.tweede; b.wil = 0; b.keer = 2; gebeurt('dubbel'); }
-  if (b.zweef) b.v.y = Math.max(b.v.y - 6 * dt, -G.zweefVal) + (b.v.y < -G.zweefVal ? 26 * dt : 0); else if (!b.grond && b.rol <= 0) b.v.y = Math.max(-22, b.v.y - (b.v.y > 0 ? (inv.houd.spring ? G.zwaar : G.zwaarLos) : G.val) * dt);
+  if (b.zweef) b.v.y = Math.max(b.v.y - 6 * dt, -G.zweefVal) + (b.v.y < -G.zweefVal ? 26 * dt : 0); else if (!b.grond && b.rol <= 0) b.v.y = Math.max(-22, b.v.y - (b.v.y > 0 ? (inv.houd.spring || b.stuit ? G.zwaar : G.zwaarLos) : G.val) * dt);
   const l = ruimte.stap(b, dt); if (b.grond) { b.keer = 0; b.veiligT -= dt; if (b.veiligT < 0) { b.veiligT = .5; b.veilig = { ...b.p }; } } if (l === 'land' || l === 'zacht') gebeurt(l); if (b.p.y < -14) { Object.assign(b.p, b.veilig); b.p.y += .4; b.v.x = b.v.y = b.v.z = 0; gebeurt('gevallen'); }
 }
 /// Toetsenbord als besturing, om alleen te spelen of te proberen.
