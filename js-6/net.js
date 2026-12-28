@@ -10,7 +10,7 @@ export function maakHost({ code, op, duim, stand, status }) {
       c.on('data', (d) => { const L = lijnen.get(id); if (L) L.t = performance.now(); if (snel) { if (d?.p) { try { c.send({ p: d.p }); } catch { /* te laat */ } } else duim(id, d); } else if (d?.t === 'ping') { try { c.send({ t: 'pong', n: d.n }); } catch { /* te laat */ } } else op(id, d); });
       const dicht = () => { const L = lijnen.get(id); if (!L) return; if (snel ? L.duim === c : L.vast === c) { delete L[snel ? 'duim' : 'vast']; if (!snel) { lijnen.delete(id); stand(id, false); } } }; c.on('close', dicht); c.on('error', dicht); }); };
   open(); addEventListener('beforeunload', () => peer?.destroy()); setInterval(() => { const n = performance.now(); for (const [id, L] of lijnen) if (n - L.t > 9000) { try { L.vast?.close(); L.duim?.close(); } catch { /* al dicht */ } lijnen.delete(id); stand(id, false); } }, 2000);
-  return { stuur(id, d) { try { lijnen.get(id)?.vast?.send(d); } catch { /* valt zo uit de lijst */ } }, aan: (id) => lijnen.has(id), get peer() { return peer; } };
+  return { zetCode(c) { code = c; open(); }, stuur(id, d) { try { lijnen.get(id)?.vast?.send(d); } catch { /* valt zo uit de lijst */ } }, aan: (id) => lijnen.has(id), get peer() { return peer; } };
 }
 /// Telefoon: komt altijd terug, ook na slaapstand of een ververste pagina.
 export function maakTelefoon({ code, hallo, op, status }) {
