@@ -22,7 +22,7 @@ export function maakFiguur(W, F, naam, kleur) {
     if (b.kijk !== undefined) { const d = hoekVerschil(b.kijk, A.richting); A.richting += d * (1 - Math.exp(-dt * G.draai)); A.hel = naar(A.hel, klem(-d * s * .09, -.28, .28), dt, 9); }
     z.hx = .03 * Math.sin(a * 1.5); z.hz = .035 * Math.sin(a * 1.1); z.armLz = .06 + .05 * Math.sin(a * 2.1); z.armRz = -z.armLz; let sy = 1 + .012 * Math.sin(a * 2.1), snel = 14;
     if (b.hang) { z.armLz = 2.75; z.armRz = -2.75; z.vl = .35 + .2 * Math.sin(a * 5); z.vr = .15 - .2 * Math.sin(a * 5 + 1); z.rx = -.16; z.hx = -.15; }
-    else if (b.zit) { z.vl = z.vr = -1.35; z.vly = z.vry = .04; z.armLx = z.armRx = -.35; z.y = -.12; }
+    else if (b.zit) { z.vl = z.vr = -1.35; z.vly = z.vry = .04; z.armLx = z.armRx = -.35; z.y = -.12; if (A.hand === 'rooster') { z.armRx = -1.6 + .03 * Math.sin(a * 2.3); z.armRz = .12; } else if (A.hand === 'eet') { z.armRx = -2.0 + .16 * Math.sin(a * 13); z.armRz = .34; z.hx = .08 + .07 * Math.sin(a * 13); } }
     else if (b.rol > 0) { z.rx = .75; z.armLx = z.armRx = 1.5; z.armLz = .5; z.armRz = -.5; z.vl = -.9; z.vr = .9; z.hx = -.5; snel = 40; sy = .94; }
     else if (b.zwem) { const f = (b.slag || 0) * 5.2, gaat = klem(s / 3); z.rx = .12 + gaat * (1.18 - klem(b.v.y * .16, -.45, .6)); z.hx = -.55 * gaat; z.armLx = gaat * (-1.5 + 1.5 * Math.sin(f)); z.armRx = gaat * (-1.5 - 1.5 * Math.sin(f)); z.armLz = (1 - gaat) * (1.15 + .35 * Math.sin(a * 4)) + .2 * gaat; z.armRz = -z.armLz; z.vl = .38 * Math.sin(a * (5 + 9 * gaat)); z.vr = -z.vl; snel = 12; }
     else if (b.zweef) { z.rx = .85; z.armLz = 1.62 + .05 * Math.sin(a * 7); z.armRz = -z.armLz; z.vl = .5 + .08 * Math.sin(a * 6); z.vr = .5 - .08 * Math.sin(a * 6); z.hx = -.55; snel = 14; }
