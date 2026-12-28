@@ -14,8 +14,8 @@ export class Ruimte {
   duw(p, r, h) {
     let raak = false; for (const o of this.vast) {
       if (o.uit || o.dun || p.y >= o.y1 - STAP || p.y + h <= o.y0) continue;
-      if (o.r) { const dx = p.x - o.x, dz = p.z - o.z, a = Math.hypot(dx, dz), m = r + o.r; if (a < m) { const k = a > .001 ? m / a : 0; p.x = o.x + (k ? dx * k : m); p.z = o.z + (k ? dz * k : 0); raak = true; } continue; }
-      const nx = klem(p.x, o.x0, o.x1), nz = klem(p.z, o.z0, o.z1), dx = p.x - nx, dz = p.z - nz, a = Math.hypot(dx, dz); if (a >= r) continue; raak = true;
+      if (o.r) { const dx = p.x - o.x, dz = p.z - o.z, a = Math.hypot(dx, dz), m = r + o.r; if (a < m) { const k = a > .001 ? m / a : 0; p.x = o.x + (k ? dx * k : m); p.z = o.z + (k ? dz * k : 0); raak = true; this.muurO = o; this.nx = a > .001 ? dx / a : 1; this.nz = a > .001 ? dz / a : 0; } continue; }
+      const nx = klem(p.x, o.x0, o.x1), nz = klem(p.z, o.z0, o.z1), dx = p.x - nx, dz = p.z - nz, a = Math.hypot(dx, dz); if (a >= r) continue; raak = true; this.muurO = o; this.nx = a > .0001 ? dx / a : 0; this.nz = a > .0001 ? dz / a : 0;
       if (a > .0001) { p.x = nx + dx / a * r; p.z = nz + dz / a * r; } else { const L = [[p.x - o.x0, -1, 0], [o.x1 - p.x, 1, 0], [p.z - o.z0, 0, -1], [o.z1 - p.z, 0, 1]].sort((q, w) => q[0] - w[0])[0]; if (L[1]) p.x = L[1] < 0 ? o.x0 - r : o.x1 + r; else p.z = L[2] < 0 ? o.z0 - r : o.z1 + r; }
     } return raak;
   }
@@ -27,7 +27,7 @@ export class Ruimte {
   plafond(x, z, y) { let h = 999; for (const o of this.vast) if (o.dun && !o.hoog && o.y0 > y + 1.7 && o.y0 < h && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1) h = o.y0; return h; }
   /// Eén stap voor een lichaam {p, v, r, h}. Geeft 'land' terug bij het neerkomen.
   stap(b, dt) {
-    const p = b.p, v = b.v, n = Math.max(1, Math.ceil(Math.hypot(v.x, v.z) * dt / .2)); b.muur = false; for (let i = 0; i < n; i++) { p.x += v.x * dt / n; p.z += v.z * dt / n; if (this.duw(p, b.r, b.h)) b.muur = true; }
+    const p = b.p, v = b.v, n = Math.max(1, Math.ceil(Math.hypot(v.x, v.z) * dt / .2)); b.muur = false; for (let i = 0; i < n; i++) { p.x += v.x * dt / n; p.z += v.z * dt / n; if (this.duw(p, b.r, b.h)) { b.muur = true; b.nx = this.nx; b.nz = this.nz; b.muurTop = this.muurO.y1; } }
     const oud = p.y; p.y += v.y * dt; const g = this.grond(p.x, p.z, Math.max(oud, p.y), b.voet ?? .16, b.door > 0), was = b.grond, onder = this.laatst; b.vloer = g; b.vloerO = null;
     if (v.y <= 0 && (p.y <= g || (was && oud - g < STAP + .02 && oud >= g - .01))) { const hard = -v.y; p.y = g; v.y = 0; b.grond = true; b.vloerO = onder; b.stuit = false; return was ? '' : hard > 3 ? 'land' : 'zacht'; } b.grond = false; return '';
   }
