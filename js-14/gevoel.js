@@ -1,0 +1,2 @@
+// Alle getallen voor hoe het spel aanvoelt, bij elkaar. Draai hieraan als iets niet lekker loopt.
+export const G = { loop: 5.4, sprint: 9.4, sprintVanaf: .92, optrek: 46, rem: 58, lucht: 24, spring: 7.8, tweede: 7.1, zwaar: 20, zwaarLos: 36, val: 26, rand: .10, buffer: .12, rol: .24, rolSnel: 17, rolVrij: .24, rolWacht: .6, buk: 1.9, glij: 13.5, zwem: 4.4, zwemHard: 6.6, duik: 3.8, zweef: 8.6, zweefVal: 1.5, draai: 16, camTraag: 5.5 };

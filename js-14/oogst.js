@@ -15,7 +15,7 @@ export function maakOogst(W, R, M, land, veld, { geluid, tril }) {
     if (q.hits < nodig(q)) return; q.hits = 0; q.wie = s; if (hout) { q.val = .02; q.hw = .25; R.weg(q.bots); geluid('kraak'); } else { breek(q); } };
   const BLAD = { boom: ['#43b83a', '#6fd04a'], roze: ['#ff9ed2', '#ffd0ea'], den: ['#1f8a5a', '#2fa063'], herfst: ['#ff8a2c', '#ffc53d', '#e8543c'] };
   const breek = (q) => { q.weg = TERUG; q.groei = 0; R.weg(q.bots); q.schud = 0; spat(q.x, q.y + .5, q.z, ['#c9bfdf', '#a49bbb', '#8f86a8'], 22, 1.5, 2.2); gooi('steen', Math.round(1 + 2 * q.s), q.x, q.y + .7, q.z, q.wie); if (r() < .35) gooi('ster', 1, q.x, q.y + .7, q.z, q.wie); geluid('breek'); tril(q.wie); };
-  return { alles, bij,
+  return { alles, bij, spat,
     hier(s) { const q = bij(s); if (!q || s.b.zit || !s.b.grond) return null; return q.hak === 'hout' ? { tekst: ['Boom omhakken', 'Chop the tree'], kan: true, knop: ['Hak', 'Chop'] } : { tekst: ['Rots stukslaan', 'Smash the rock'], kan: true, knop: ['Sla', 'Smash'] }; },
     gebruik(s) { const q = !s.b.zit && s.b.grond && bij(s); if (!q) return false; if (!s.hak) { s.hak = { q, t: 0, raak: false }; s.b.kijk = Math.atan2(q.x - s.b.p.x, q.z - s.b.p.z); s.b.v.x = s.b.v.z = 0; s.A.pak(q.hak === 'hout' ? 'bijl' : 'houweel', M[q.hak === 'hout' ? 'bijl' : 'houweel']); s.A.speel('hak'); } s.tuigT = 2.5; return true; },
     stap(dt, wie) {
