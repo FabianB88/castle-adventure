@@ -1,0 +1,8 @@
+@font-face{font-family:Cinzel;src:url(letter/Cinzel-latin.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:Nunito;src:url(letter/Nunito-latin.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#141a48;color:#fff6e0;font-family:Nunito,system-ui,sans-serif}
+#doek{position:fixed;inset:0;width:100%;height:100%;display:block}
+.welkom{position:fixed;inset:auto 0 0 0;padding:9vh 6vw 6vh;text-align:center;background:linear-gradient(#141a4800,#141a48e6 62%)}
+h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(36px,6vw,92px);line-height:1;margin:0;color:#ffd97a;text-shadow:0 4px 0 #6a3f10,0 10px 34px #0009}
+.welkom p{font-size:clamp(17px,1.7vw,26px);font-weight:700;margin:.7em auto 0;max-width:34em;text-wrap:balance}.welkom .klein{font-size:clamp(14px,1.05vw,17px);font-weight:600;color:#cfd2f4;margin-top:1.2em}
+#taal{position:fixed;top:22px;right:24px;z-index:3;padding:11px 20px;border-radius:14px;border:2px solid #ffd97a;background:#141a48cc;color:#fff6e0;font:800 17px Nunito,sans-serif;cursor:pointer}#taal:hover{background:#2c3570}

@@ -1,0 +1,30 @@
+// Lopen, springen, botsen. Een lichaam is een staande cilinder; de wereld bestaat uit blokken en ronde dingen waar je tegenaan botst én op kunt staan.
+import { klem } from './basis.js';
+const STAP = .3;
+export class Ruimte {
+  constructor(vloer = () => 0) { this.vloer = vloer; this.vast = []; }
+  blok(x, z, b, d, y1, meer = {}) { const o = { x0: x - b / 2, x1: x + b / 2, z0: z - d / 2, z1: z + d / 2, y0: 0, y1, ...meer }; this.vast.push(o); return o; }
+  rond(x, z, r, y1, meer = {}) { const o = { x, z, r, y0: 0, y1, ...meer }; this.vast.push(o); return o; }
+  weg(o) { const i = this.vast.indexOf(o); if (i >= 0) this.vast.splice(i, 1); }
+  /// Hoogste plek waar je op (x, z) kunt staan als je voeten op hoogte y zijn.
+  grond(x, z, y, r = .16, door = false) {
+    let h = this.vloer(x, z); for (const o of this.vast) { if (o.uit || o.y1 > y + (o.dun ? .06 : STAP) || o.y1 <= h || (o.dun && door)) continue; const op = o.r ? Math.hypot(x - o.x, z - o.z) < o.r + r : x > o.x0 - r && x < o.x1 + r && z > o.z0 - r && z < o.z1 + r; if (op) h = o.y1; } return h;
+  }
+  /// Duwt een cirkel uit alle blokken. Geeft terug of er iets geraakt is.
+  duw(p, r, h) {
+    let raak = false; for (const o of this.vast) {
+      if (o.uit || o.dun || p.y >= o.y1 - STAP || p.y + h <= o.y0) continue;
+      if (o.r) { const dx = p.x - o.x, dz = p.z - o.z, a = Math.hypot(dx, dz), m = r + o.r; if (a < m) { const k = a > .001 ? m / a : 0; p.x = o.x + (k ? dx * k : m); p.z = o.z + (k ? dz * k : 0); raak = true; } continue; }
+      const nx = klem(p.x, o.x0, o.x1), nz = klem(p.z, o.z0, o.z1), dx = p.x - nx, dz = p.z - nz, a = Math.hypot(dx, dz); if (a >= r) continue; raak = true;
+      if (a > .0001) { p.x = nx + dx / a * r; p.z = nz + dz / a * r; } else { const L = [[p.x - o.x0, -1, 0], [o.x1 - p.x, 1, 0], [p.z - o.z0, 0, -1], [o.z1 - p.z, 0, 1]].sort((q, w) => q[0] - w[0])[0]; if (L[1]) p.x = L[1] < 0 ? o.x0 - r : o.x1 + r; else p.z = L[2] < 0 ? o.z0 - r : o.z1 + r; }
+    } return raak;
+  }
+  /// Vrije lijn op borsthoogte tussen twee punten?
+  zicht(a, b, y = 1) { const n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / .4); for (let i = 1; i < n; i++) { const x = a.x + (b.x - a.x) * i / n, z = a.z + (b.z - a.z) * i / n; for (const o of this.vast) if (!o.uit && !o.dun && !o.breekt && o.y1 > y && (o.r ? Math.hypot(x - o.x, z - o.z) < o.r : x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1)) return false; } return true; }
+  /// Eén stap voor een lichaam {p, v, r, h}. Geeft 'land' terug bij het neerkomen.
+  stap(b, dt) {
+    const p = b.p, v = b.v, n = Math.max(1, Math.ceil(Math.hypot(v.x, v.z) * dt / .2)); b.muur = false; for (let i = 0; i < n; i++) { p.x += v.x * dt / n; p.z += v.z * dt / n; if (this.duw(p, b.r, b.h)) b.muur = true; }
+    const oud = p.y; p.y += v.y * dt; const g = this.grond(p.x, p.z, Math.max(oud, p.y), b.voet ?? .16, b.door > 0), was = b.grond; b.vloer = g;
+    if (v.y <= 0 && (p.y <= g || (was && oud - g < STAP + .02 && oud >= g - .01))) { const hard = -v.y; p.y = g; v.y = 0; b.grond = true; return was ? '' : hard > 3 ? 'land' : 'zacht'; } b.grond = false; return '';
+  }
+}
