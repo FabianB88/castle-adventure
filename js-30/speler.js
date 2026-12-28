@@ -3,7 +3,7 @@ import { klem } from './basis.js'; import { G } from './gevoel.js';
 export const lichaam = (x = 0, y = 0, z = 0) => ({ p: { x, y, z }, v: { x: 0, y: 0, z: 0 }, r: .34, h: 1.5, grond: true, kijk: 0, rol: 0, rolWacht: 0, vrij: 0, rand: 0, wil: 0, keer: 0, vloer: 0, veilig: { x, y, z }, veiligT: 0 });
 /// Eén stap. geluid(naam) en gebeurt(naam) worden aangeroepen bij springen, landen en rollen.
 export function beweeg(b, inv, ruimte, dt, gebeurt = () => {}) {
-  let m = Math.hypot(inv.x, inv.y); const ix = m > 1 ? inv.x / m : inv.x, iy = m > 1 ? inv.y / m : inv.y; m = Math.min(1, m); if (m < .12) m = 0; const snel = m >= G.sprintVanaf ? G.sprint : G.loop * Math.min(1, m / .75), dx = m ? ix / Math.hypot(ix, iy) : 0, dz = m ? iy / Math.hypot(ix, iy) : 0;
+  let m = Math.hypot(inv.x, inv.y); const ix = m > 1 ? inv.x / m : inv.x, iy = m > 1 ? inv.y / m : inv.y; m = Math.min(1, m); if (m < .12) m = 0; const snel = (m >= G.sprintVanaf ? G.sprint : G.loop * Math.min(1, m / .75)) * (b.vaart || 1), dx = m ? ix / Math.hypot(ix, iy) : 0, dz = m ? iy / Math.hypot(ix, iy) : 0;
   b.rolWacht -= dt; b.vrij -= dt; b.wil -= dt; b.rand = b.grond ? G.rand : b.rand - dt; if (inv.druk.has('spring')) b.wil = G.buffer;
   if (b.zit) { b.v.x = b.v.y = b.v.z = 0; if (m > .3 || b.wil > 0) { b.zit = null; b.wil = 0; b.v.y = 4.5; b.grond = false; gebeurt('spring'); } else return; }
   // Zwemmen: je drijft vanzelf; bukknop = duiken, springknop = omhoog, en aan de oppervlakte spring je eruit.
