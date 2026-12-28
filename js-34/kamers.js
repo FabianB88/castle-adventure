@@ -41,5 +41,11 @@ const BOVEN = [
   // Sterrenkamer
   v('sterkleed', 57, -31), v('kristallamp', 45.6, -37), v('kristallamp', 68.8, -37), v('kristallamp', 68.8, -25), v('hangstoel', 49, -26.4, 2.6, 5), v('globe', 53.6, -37), v('globe', 60.4, -37, 0, 4), v('glazenbol', 46.4, -28), v('zitzak', 53, -29.6, 1.2, 6), v('zitzak', 61, -29.6, -1.2, 4), w('handdoeken', 66, -32.6, O), v('palmpje', 61.8, -25.2), v('spookje', 63.6, -37, 0), w('schilderij3', 57, -34, N), w('schilderij3', 57, -28, Z), w('wandlamp', 51, -34, N), w('wandlamp', 66, -30, O), w('gordijn', 52, -28, Z, 6), w('vlaglijn', 63.4, -34, N, 0, 3.6),
 ];
+// Ronde 2: grote pronkstukken, zodat de grote kamers vol voelen
+const GROOT = [
+  v('brouwketel', -55, -21.6), v('drankenrek', -57.4, -37.2, Z), v('drankenrek', -67.2, -23.6, O), v('podium', -34, -51.4, Z), v('contrabas', -36.2, -51.6), v('kostuumrek', 60, -30.6, .3), v('kostuumrek', 52, -23.4, Z), v('treintafel', 50, -8, 0), v('poppenkast', 61.5, -16.9, Z), v('zitzak', 60.6, -14.4, N, 3), v('zitzak', 62.6, -14.2, N, 6),
+  v('boekenwand', 50.4, 23, N), v('boekenwand', 69.2, 17.8, W), v('reuzenbol', 57.6, 10.4), v('feestbuffet', -60.5, 2.5, N), v('bananenboom', -45.4, -9.6), v('bananenboom', -66.6, 1.6), v('bananenboom', 34.5, -42.6), v('bananenboom', 28, -34.4), v('bananenboom', 41.4, -34.2), v('bananenboom', -14, 20), v('bananenboom', 14, 20), v('reuzenbol', -26, 18), v('feestbuffet', 24, 9.2, 0),
+];
+const GROOT_BOVEN = [v('planetarium', 57, -31), v('boekenwand', -57.6, 9.3, Z), v('bananenboom', -58.4, -20.4), v('drankenrek', 58, 9.1, Z), v('reuzenbol', -58.4, -34.6), v('treintafel', 60.6, -3.6)];
 /// [nummer, [vloerhoogte, lijst], ...]
-export const RIJK = [[1, [0, BENEDEN], [6, BOVEN]]];
+export const RIJK = [[1, [0, BENEDEN], [6, BOVEN]], [2, [0, GROOT], [6, GROOT_BOVEN]]];
