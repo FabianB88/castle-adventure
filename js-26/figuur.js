@@ -21,6 +21,8 @@ export function maakFiguur(W, F, naam, kleur) {
     A.t += dt; A.doeT += dt; const s = Math.hypot(b.v.x, b.v.z), lo = klem(s / G.sprint), a = A.t, e = A.doeT; let tik = false; for (const k in z) z[k] = 0;
     if (b.kijk !== undefined) { const d = hoekVerschil(b.kijk, A.richting); A.richting += d * (1 - Math.exp(-dt * G.draai)); A.hel = naar(A.hel, klem(-d * s * .09, -.28, .28), dt, 9); }
     z.hx = .03 * Math.sin(a * 1.5); z.hz = .035 * Math.sin(a * 1.1); z.armLz = .06 + .05 * Math.sin(a * 2.1); z.armRz = -z.armLz; let sy = 1 + .012 * Math.sin(a * 2.1), snel = 14;
+    if (b.draagt) { z.armLx = z.armRx = -1.45; z.armLz = -.25; z.armRz = .25; z.rx = Math.min(z.rx || 0, -.08); }
+    if (b.trap) { const q = Math.sin(b.trap * 7.5); z.armLx = -2.35 + .45 * q; z.armRx = -2.35 - .45 * q; z.vl = .45 + .5 * q; z.vr = .45 - .5 * q; z.rx = -.08; z.hx = -.3; z.y = 0; }
     if (b.hang) { z.armLz = 2.75; z.armRz = -2.75; z.vl = .35 + .2 * Math.sin(a * 5); z.vr = .15 - .2 * Math.sin(a * 5 + 1); z.rx = -.16; z.hx = -.15; }
     else if (b.zit) { z.vl = z.vr = -1.35; z.vly = z.vry = .04; z.armLx = z.armRx = -.35; z.y = -.12; if (A.hand === 'rooster') { z.armRx = -1.6 + .03 * Math.sin(a * 2.3); z.armRz = .12; } else if (A.hand === 'eet') { z.armRx = -2.0 + .16 * Math.sin(a * 13); z.armRz = .34; z.hx = .08 + .07 * Math.sin(a * 13); } }
     else if (b.rol > 0) { z.rx = .75; z.armLx = z.armRx = 1.5; z.armLz = .5; z.armRz = -.5; z.vl = -.9; z.vr = .9; z.hx = -.5; snel = 40; sy = .94; }
