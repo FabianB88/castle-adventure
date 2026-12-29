@@ -47,5 +47,7 @@ const GROOT = [
   v('boekenwand', 50.4, 23, N), v('boekenwand', 69.2, 17.8, W), v('reuzenbol', 57.6, 10.4), v('feestbuffet', -60.5, 2.5, N), v('bananenboom', -45.4, -9.6), v('bananenboom', -66.6, 1.6), v('bananenboom', 34.5, -42.6), v('bananenboom', 28, -34.4), v('bananenboom', 41.4, -34.2), v('bananenboom', -14, 20), v('bananenboom', 14, 20), v('reuzenbol', -26, 18), v('feestbuffet', 24, 9.2, 0),
 ];
 const GROOT_BOVEN = [v('planetarium', 57, -31), v('boekenwand', -57.6, 9.3, Z), v('bananenboom', -58.4, -20.4), v('drankenrek', 58, 9.1, Z), v('reuzenbol', -58.4, -34.6), v('treintafel', 60.6, -3.6)];
+// Ronde 3: de speeltuin buiten (hoogte van het land) en een klimkoepel in de speelkamer
+const SPEELTUIN = [v('draaimolen', -1, 122), v('wip', 5, 113), v('springkussen', 26, 113, 0), v('klimkoepel', -26, 108), v('zandbak', -4, 109)];
 /// [nummer, [vloerhoogte, lijst], ...]
-export const RIJK = [[1, [0, BENEDEN], [6, BOVEN]], [2, [0, GROOT], [6, GROOT_BOVEN]]];
+export const RIJK = [[1, [0, BENEDEN], [6, BOVEN]], [2, [0, GROOT], [6, GROOT_BOVEN]], [3, [null, SPEELTUIN], [0, [v('klimkoepel', 44, -13), v('wip', 53, -14)]]]];
