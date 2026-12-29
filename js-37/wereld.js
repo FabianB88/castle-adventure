@@ -36,7 +36,7 @@ export function maakWereld(doek) {
   /// Begin van een beeld: meet de snelheid en maakt het beeld iets minder scherp als de computer het niet bijhoudt.
   W.begin = (dt) => { nieuw = true; R.info.reset(); lucht.material.uniforms.t.value += dt; traag = naar(traag, dt, dt, 1); if (traag > .024 && W.schaal > .75) { W.schaal = Math.max(.75, W.schaal - .15); traag = .016; W.maat(); } };
   /// Tekent met de camera in W.C in een deel van het scherm: r = [links, boven, breedte, hoogte], elk 0 tot 1.
-  W.deel = (r) => { const b = Math.round(r[2] * W.b), h = Math.round(r[3] * W.h), x = Math.round(r[0] * W.b), y = Math.round((1 - r[1] - r[3]) * W.h); if (b < 2 || h < 2) return; const K = W.C; if (Math.abs(K.aspect - b / h) > .001) { K.aspect = b / h; K.updateProjectionMatrix(); } lucht.position.copy(K.position); R.setViewport(x, y, b, h); R.setScissor(x, y, b, h); R.setScissorTest(true); if (nieuw) { nieuw = false; S.updateMatrixWorld(); } else for (const o of W.wisselt) o.updateMatrixWorld(); R.render(S, K); };
+  W.deel = (r, S2 = S, C2 = null) => { const b = Math.round(r[2] * W.b), h = Math.round(r[3] * W.h), x = Math.round(r[0] * W.b), y = Math.round((1 - r[1] - r[3]) * W.h); if (b < 2 || h < 2) return; const K = C2 || W.C; if (Math.abs(K.aspect - b / h) > .001) { K.aspect = b / h; K.updateProjectionMatrix(); } lucht.position.copy(K.position); R.setViewport(x, y, b, h); R.setScissor(x, y, b, h); R.setScissorTest(true); if (S2 === S) { if (nieuw) { nieuw = false; S.updateMatrixWorld(); } else for (const o of W.wisselt) o.updateMatrixWorld(); } R.render(S2, K); };
   W.teken = (dt) => { W.begin(dt); W.deel([0, 0, 1, 1]); };
   return W;
 }

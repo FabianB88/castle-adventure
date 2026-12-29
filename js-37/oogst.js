@@ -1,7 +1,7 @@
 // Oogst: bomen omhakken en rotsen stukslaan met de actieknop. Houd de knop vast of tik mee.
 import { klem } from './basis.js'; import { STREEK } from './land.js';
 const TIK = .46, RAAK = .2, TERUG = 150;
-export function maakOogst(W, R, M, land, veld, { geluid, tril }) {
+export function maakOogst(W, R, M, land, veld, { geluid, tril, raakt = () => {} }) {
   const T = W.T, g = new T.Group(); W.S.add(g); const X = new T.Matrix4(), v = new T.Vector3(), Q = new T.Quaternion(), E = new T.Euler(), s3 = new T.Vector3(), kl = new T.Color(), alles = [...land.bomen.filter((b) => b.hak), ...land.rotsen], bezig = new Set(), r = Math.random;
   // spaanders
   const N = 140, sp = new T.InstancedMesh(new T.BoxGeometry(.13, .05, .2), new T.MeshStandardMaterial({ roughness: .7 }), N), S = Array.from({ length: N }, () => ({ t: 0, p: new T.Vector3(), v: new T.Vector3(), d: 0, s: 1 })); let sn = 0; sp.frustumCulled = false; for (let i = 0; i < N; i++) sp.setColorAt(i, kl.set('#fff')); g.add(sp);
@@ -11,7 +11,7 @@ export function maakOogst(W, R, M, land, veld, { geluid, tril }) {
   const gooi = (soort, n, x, y, z, wie) => { for (let i = 0; i < n; i++) { const a = r() * 6.28; buit.push({ soort, wie, t: 0, h: a, wacht: .55 + i * .09, p: new T.Vector3(x, y, z), v: new T.Vector3(Math.cos(a) * 2.4, 4.5 + r() * 2.5, Math.sin(a) * 2.4) }); } };
   const bij = (s) => { let m = 9, q = null; const p = s.b.p; for (const b of alles) { if (b.weg > 0 || b.val) continue; const dx = b.x - p.x, dz = b.z - p.z, d = Math.hypot(dx, dz) - (b.hak === 'hout' ? .4 : .95) * b.s; if (d > 1.25 || Math.abs(p.y - b.y) > 1.6) continue; const k = d - .5 * Math.cos(Math.atan2(dx, dz) - s.b.kijk); if (k < m) { m = k; q = b; } } return q; };
   const nodig = (q) => q.hak === 'hout' ? Math.round(2 + 2 * q.s) : Math.round(2 + 1.6 * q.s);
-  const raak = (s, q) => { const hout = q.hak === 'hout', dx = q.x - s.b.p.x, dz = q.z - s.b.p.z, d = Math.hypot(dx, dz) || 1; q.dx = dx / d; q.dz = dz / d; q.schud = 1; q.hits = (q.hits || 0) + 1; bezig.add(q); const f = (hout ? .4 : .8) * q.s; spat(q.x - q.dx * f, q.y + (hout ? .95 : .55), q.z - q.dz * f, hout ? ['#e8bd84', '#c9945c', '#8a5a36'] : ['#c9bfdf', '#a49bbb', '#ffffff'], 7); if (hout) spat(q.x, q.y + 3.4 * q.s, q.z, BLAD[q.n] || BLAD.boom, 3, .6, 1.2); geluid(hout ? 'hak' : 'tik'); tril(s);
+  const raak = (s, q) => { const hout = q.hak === 'hout', dx = q.x - s.b.p.x, dz = q.z - s.b.p.z, d = Math.hypot(dx, dz) || 1; q.dx = dx / d; q.dz = dz / d; q.schud = 1; q.hits = (q.hits || 0) + 1; bezig.add(q); const f = (hout ? .4 : .8) * q.s; spat(q.x - q.dx * f, q.y + (hout ? .95 : .55), q.z - q.dz * f, hout ? ['#e8bd84', '#c9945c', '#8a5a36'] : ['#c9bfdf', '#a49bbb', '#ffffff'], 7); if (hout) spat(q.x, q.y + 3.4 * q.s, q.z, BLAD[q.n] || BLAD.boom, 3, .6, 1.2); geluid(hout ? 'hak' : 'tik'); tril(s); raakt(s, .6);
     if (q.hits < nodig(q)) return; q.hits = 0; q.wie = s; if (hout) { q.val = .02; q.hw = .25; R.weg(q.bots); geluid('kraak'); } else { breek(q); } };
   const BLAD = { boom: ['#43b83a', '#6fd04a'], roze: ['#ff9ed2', '#ffd0ea'], den: ['#1f8a5a', '#2fa063'], herfst: ['#ff8a2c', '#ffc53d', '#e8543c'] };
   const breek = (q) => { q.weg = TERUG; q.groei = 0; R.weg(q.bots); q.schud = 0; spat(q.x, q.y + .5, q.z, ['#c9bfdf', '#a49bbb', '#8f86a8'], 22, 1.5, 2.2); gooi('steen', Math.round(1 + 2 * q.s), q.x, q.y + .7, q.z, q.wie); if (STREEK(q.x, q.z) === 'rots') gooi('kristal', 1 + Math.round(r()), q.x, q.y + .7, q.z, q.wie); if (r() < .35) gooi('ster', 1, q.x, q.y + .7, q.z, q.wie); geluid('breek'); tril(q.wie); };
