@@ -1,0 +1,32 @@
+// De kaart van de Speelgoedzolder: een modelspoorbaan. Een trein rijdt rondjes langs alle eilanden, ook langs de eilanden waar je nog niet in mag, en elk level dat je haalt hangt er een wagon bij. In het midden staat de toren van de Opwinder.
+import { DING } from './dingen.js'; import { e, r, kring, rij } from './bouwtaal.js'; import { MINI, REUS } from './maat.js'; import './zolder.js'; import { OPEN7 } from './open.js';
+const { PI, hypot, abs, sin, cos, ceil } = Math, H = PI / 2, MX = 30, MZ = -10, A = 21, B = 13.5, RS = 4.7, n2 = (x) => +x.toFixed(2);
+/// Plek op de spoorbaan, en een eiland dat er net naast ligt.
+const spoor = (g) => { const a = g * PI / 180; return [MX + cos(a) * A, MZ + sin(a) * B]; }, naast = (g, l) => { const a = g * PI / 180, nx = cos(a) / A, nz = sin(a) / B, m = hypot(nx, nz), [x, z] = spoor(g); return [n2(x + nx / m * l), n2(z + nz / m * l)]; };
+const HOEK = { z0: 180, z1: 137, z2: 97, z3: 57, zd: 14, z4: -31, z5: -73, z6: -116 }, HOOG = { z0: 0, z1: .4, z2: 1, z3: 1.8, zd: 2.8, z4: 3.8, z5: 4.6, z6: 4.6 }, LIG = Object.fromEntries(Object.keys(HOEK).map((k) => [k, [...naast(HOEK[k], (k === 'z0' ? 6.2 : RS) + 1.35), HOOG[k]]]));
+const TOP = [MX, MZ, 8.6];
+export const REIS6 = [['z1', '1'], ['z2', '2'], ['z3', '3'], ['zd', 0, 1], ['z4', '4'], ['z5', '5'], ['z6', '6'], ['zs', 0, 2]].map(([id, nr, baas], i, L) => { const [x, z, y] = LIG[id] || TOP; return { id, ...(nr ? { nr } : {}), ...(baas ? { baas } : {}), x, y, z: n2(z - .6), na: i ? [L[i - 1][0]] : undefined }; });
+/// Een rij bladen van eiland naar eiland, zo veel als er nodig zijn.
+const tussen = (a, b, ra = RS, rb = RS) => { const l = hypot(b[0] - a[0], b[1] - a[1]), van = ra + .7, tot = l - rb - .7, k = Math.max(1, ceil((tot - van) / 2.5) + 1); return Array.from({ length: k }, (_, i) => { const q = (k === 1 ? (van + tot) / 2 : van + (tot - van) * i / (k - 1)) / l; return [n2(a[0] + (b[0] - a[0]) * q), n2(a[2] + (b[2] - a[2]) * q + .12), n2(a[1] + (b[1] - a[1]) * q)]; }); };
+export const BRUG6 = [['z1', LIG.z1, LIG.z2], ['z2', LIG.z2, LIG.z3], ['z3', LIG.z3, LIG.zd], ['zd', LIG.zd, LIG.z4], ['z4', LIG.z4, LIG.z5], ['z5', LIG.z5, LIG.z6], ['z6', LIG.z6, TOP, RS, 5.6]].map(([id, a, b, ra, rb]) => [id, tussen(a, b, ra, rb)]);
+export const BEGINBRUG = tussen(LIG.z0, LIG.z1, 6.2, RS);
+export const open6 = (q, S) => !q.na || q.na.some((n) => S[n]?.af) || q.id === 'z3' && !!S.z1?.geheim, brugOpen6 = (id, S) => !!S[id]?.af;
+Object.assign(DING, {
+  /// Het krimpfluitje: gehurkt zwaaien maakt je zo klein als een muis, en nog eens weer gewoon. Overal.
+  fluitplek: { maak(K, d) { d.bereik = 2; K.R.bij({ x: d.x, z: d.z, y0: d.y, y1: d.y + .5, r: 1, ding: d, los: true }); }, begin: () => ({ t: -9 }), raak(K, d, P) { if (P.b.fluit || abs(P.b.y - d.y) > 2.4 || hypot(P.b.x - d.x, P.b.z - d.z) > 1.7) return; d.s.t = K.t; K.kracht(P, 'fluit'); } },
+});
+/// De rails: overal net zo hoog dat een wagon gelijk ligt met het eiland waar hij langs rijdt.
+const RAIL = [180, 158, 137, 117, 97, 77, 57, 35, 14, -8, -31, -52, -73, -95, -116, -134, -150, -165].map((g) => { const L = Object.keys(HOEK).map((k) => [HOEK[k] === 180 && g < 0 ? -180 : HOEK[k], HOOG[k]]).concat([[180, 0]]).filter((q) => q[0] !== 180 || g > 0).concat(g < 0 ? [[-180, 0]] : []).sort((a, b) => a[0] - b[0]); let y = 0; for (let i = 0; i < L.length - 1; i++) if (g >= L[i][0] && g <= L[i + 1][0]) { const q = (g - L[i][0]) / (L[i + 1][0] - L[i][0] || 1), s = q * q * (3 - 2 * q); y = L[i][1] + (L[i + 1][1] - L[i][1]) * s; } if (g === 180) y = 0; const [x, z] = spoor(g); return [n2(x), n2(y - 1.05), n2(z)]; });
+export function maakKaart6(S, bij = null, vers = {}) {
+  const w = bij && REIS6.find((q) => q.id === bij), af = (id) => !!S[id]?.af, [x0, z0] = LIG.z0, klaar = REIS6.filter((q) => af(q.id)).length, [xd, zd] = LIG.zd;
+  return { naam: ['De Speelgoedzolder', 'The Toy Attic'], nr: ['Wereld 6', 'World 6'], wereld: 'zolder', tint: 'munt', kaart: true, lied: 'kaart', wolken: -13, dicht: false, begin: w ? [w.x - .2, w.y + .3, w.z + 2.6, 0] : [x0 - 1, 0, z0 + 2, H], onder: -14,
+    oog: [['z0', .93], ['z1', .95], ['z2', .98], ['z3', 1.02], ['zd', 1.05], ['z4', 1.04], ['z5', 1], ['z6', .96]].map(([k, h]) => ({ x: LIG[k][0], y: LIG[k][2], z: LIG[k][1], h: PI * h, k: .6, a: 20 })).concat([{ x: TOP[0], y: TOP[2], z: TOP[1], h: PI, k: .6, a: 20 }]),
+    grond: [r(x0, z0, 0, 6.2, { d: 8 }), ...['z1', 'z2', 'z3', 'zd', 'z4', 'z5', 'z6'].map((k) => r(LIG[k][0], LIG[k][1], LIG[k][2], RS, { d: 9 + LIG[k][2] })), r(TOP[0], TOP[1], TOP[2], 5.6, { d: 15 }), /* alleen een reus springt zo hoog */ r(n2(xd + 8.4), n2(zd - 3.6), 7, 2.2, { d: 13 }), e(n2(x0 - 1.6), n2(z0 - 11.4), 1.2, 3, 2.4, { d: 7, rond: 1.4 })],
+    dingen: [{ n: 'reis', x: n2(x0 - 3.6), y: 0, z: n2(z0 - 3), naar: 5 }, { n: 'bord', x: n2(x0 + 1.4), y: 0, z: n2(z0 - 4.6), h: -.1, tekst: ['Een modelspoorbaan! Spring op de trein en rijd een rondje. Elk level dat je haalt, hangt er een wagon bij.', 'A model railway! Hop on the train for a ride. Every level you finish adds a carriage.'] },
+      { n: 'trein', route: RAIL, tal: 2 + klaar, v: 4.2 }, { n: 'spiegel', x: n2(xd + 2.6), y: LIG.zd[2], z: n2(zd + 2), h: PI * .8, naar: REUS, terug: 1 }, { n: 'spiegel', x: n2(x0 - 2.4), y: 0, z: n2(z0 + 3.2), h: PI * .75, naar: MINI, terug: 1 }, { n: 'dauw', x: n2(xd + 8.4), y: 7, z: n2(zd - 3.6) },
+      ...(OPEN7 && af('zs') ? [{ n: 'reis', x: n2(x0 - 3.4), y: 1.2, z: n2(z0 - 11.2), naar: 7 }] : []),
+      ...(af('zs') ? [{ n: 'fluitplek', x: n2(x0 - 1.6), y: 1.2, z: n2(z0 - 11.6) }, { n: 'bord', x: n2(x0 + .6), y: 1.2, z: n2(z0 - 12.6), h: -.2, tekst: ['Het krimpfluitje! Houd bukken vast en zwaai: je wordt een muis. Nog eens en je bent weer gewoon. Overal.', 'The shrinking whistle! Hold duck and swing: you turn mouse-sized. Again and you are back. Anywhere.'] }] : []),
+      ...REIS6.map((q) => ({ n: 'ingang', ...q, open: open6(q, S), af: af(q.id), klok: S[q.id]?.klok || [0, 0, 0], noot: !!S[q.id]?.noot, geheim: !!S[q.id]?.geheim, tijd: S[q.id]?.tijd })), { n: 'brug', id: 'z0', bladen: BEGINBRUG, open: true }, ...BRUG6.map(([id, bladen]) => ({ n: 'brug', id, bladen, open: brugOpen6(id, S) && !vers[id] }))],
+    beesten: [{ n: 'stofpluis', x: LIG.z2[0], y: LIG.z2[2], z: n2(LIG.z2[1] + 2.4), ver: 0 }, { n: 'stofpluis', x: LIG.z5[0], y: LIG.z5[2], z: n2(LIG.z5[1] - 2.4), ver: 0 }],
+    zaden: [...kring(n2(xd + 8.4), 7.5, n2(zd - 3.6), 1.3, 6), ...rij([n2(x0 - 1.2), .6, n2(z0 - 7.4)], [n2(x0 - 1.5), 1.4, n2(z0 - 9)], 2)], deco: [], route: [] };
+}

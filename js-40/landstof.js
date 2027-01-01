@@ -1,0 +1,37 @@
+// Wat je per land verzamelt, op één plek: naam, kleur, waarde en waar je het vindt. Alle lijsten (voorraad, menu, ruilkar, klank) halen het hiervandaan.
+// Elk land heeft eigen hout, een steen, een bloem, iets om van te koken (eet) en één zeldzame vondst.
+export const LANDSTOF = {
+  sneeuwhout: { land: 'sneeuw', naam: ['dennenhout', 'pine wood'], kleur: '#dbe8f6', waarde: 2, klank: 'hout', vind: ['bij de witte sparren op de sneeuwberg', 'by the white firs on the snow mountain'] },
+  ijssteen: { land: 'sneeuw', naam: ['ijskristal', 'ice crystal'], veel: ['ijskristallen', 'ice crystals'], kleur: '#7ad6ff', waarde: 3, klank: 'glas', vind: ['uit de blauwe ijspegels op de sneeuwberg', 'from the blue ice spikes on the snow mountain'] },
+  ijsbloem: { land: 'sneeuw', naam: ['ijsbloem', 'frost flower'], veel: ['ijsbloemen', 'frost flowers'], kleur: '#a9cdff', waarde: 3, klank: 'glas', vind: ['tussen de sneeuw rond de ijsvijver', 'in the snow around the ice pond'] },
+  vriesbes: { land: 'sneeuw', naam: ['vriesbes', 'frost berry'], veel: ['vriesbessen', 'frost berries'], kleur: '#4f86ff', waarde: 2, klank: 'klei', eet: 1, vind: ['schud aan de blauwe struiken op de sneeuwberg', 'shake the blue bushes on the snow mountain'] },
+  poolster: { land: 'sneeuw', naam: ['poolster', 'pole star'], veel: ['poolsterren', 'pole stars'], kleur: '#fff2a8', waarde: 20, klank: 'metaal', raar: 1, vind: ['’s nachts onder een lichtstraal op de sneeuwberg', 'at night, under a beam of light on the snow mountain'] },
+  esdoorn: { land: 'herfst', naam: ['esdoornhout', 'maple wood'], kleur: '#e0803f', waarde: 2, klank: 'hout', vind: ['van de bomen in het herfstbos', 'from the trees in the autumn forest'] },
+  barnsteen: { land: 'herfst', naam: ['barnsteen', 'amber'], kleur: '#ffb02e', waarde: 3, klank: 'glas', vind: ['uit de bruine keien met gouden bobbels in het herfstbos', 'from the brown boulders with golden lumps in the autumn forest'] },
+  heide: { land: 'herfst', naam: ['heide', 'heather'], kleur: '#d87af0', waarde: 3, klank: 'blad', vind: ['in paarse plukjes in het herfstbos', 'in purple tufts in the autumn forest'] },
+  kastanje: { land: 'herfst', naam: ['kastanje', 'chestnut'], veel: ['kastanjes', 'chestnuts'], kleur: '#9a4f22', waarde: 2, klank: 'hout', eet: 1, vind: ['duw tegen de kastanjebomen in het herfstbos', 'push the chestnut trees in the autumn forest'] },
+  boleet: { land: 'herfst', naam: ['boleet', 'penny bun'], veel: ['boleten', 'penny buns'], kleur: '#c98a4a', waarde: 3, klank: 'klei', eet: 1, vind: ['trek de dikke paddenstoelen in het herfstbos uit de grond', 'pull the fat mushrooms in the autumn forest out of the ground'] },
+  honing: { land: 'herfst', naam: ['pot honing', 'pot of honey'], veel: ['potten honing', 'pots of honey'], kleur: '#ffb21a', waarde: 4, klank: 'glas', eet: 1, vind: ['sluip naar de bijenkorven bij het pompoenhuis', 'sneak up to the beehives by the pumpkin house'] },
+  goudeikel: { land: 'herfst', naam: ['gouden eikel', 'golden acorn'], veel: ['gouden eikels', 'golden acorns'], kleur: '#ffd23b', waarde: 20, klank: 'metaal', raar: 1, vind: ['bij een eekhoorn die je te snel af bent', 'from a squirrel you manage to outrun'] },
+  drijfhout: { land: 'strand', naam: ['drijfhout', 'driftwood'], kleur: '#d9c6a4', waarde: 2, klank: 'hout', vind: ['aangespoeld op het strand', 'washed up on the beach'] },
+  koraal: { land: 'strand', naam: ['koraal', 'coral'], kleur: '#ff7f86', waarde: 3, klank: 'klei', vind: ['in het ondiepe water bij het strand', 'in the shallow water by the beach'] },
+  hibiscus: { land: 'strand', naam: ['strandbloem', 'beach flower'], veel: ['strandbloemen', 'beach flowers'], kleur: '#ff5c8a', waarde: 3, klank: 'stof', vind: ['tussen de palmen op het strand', 'among the palms on the beach'] },
+  kokosnoot: { land: 'strand', naam: ['kokosnoot', 'coconut'], veel: ['kokosnoten', 'coconuts'], kleur: '#8a5a36', waarde: 2, klank: 'hout', eet: 1, vind: ['duw tegen de volle palmen op het strand', 'push the full palms on the beach'] },
+  parel: { land: 'strand', naam: ['parel', 'pearl'], veel: ['parels', 'pearls'], kleur: '#f3e6ff', waarde: 20, klank: 'glas', raar: 1, vind: ['in de oesters op de zeebodem voor het strand', 'in the oysters on the sea bed off the beach'] },
+  zandsteen: { land: 'klif', naam: ['zandsteen', 'sandstone'], kleur: '#f0a566', waarde: 2, klank: 'steen', vind: ['van de gestreepte rotsblokken in het noorden', 'from the striped boulders in the north'] },
+  klokbloem: { land: 'klif', naam: ['klokjesbloem', 'bellflower'], veel: ['klokjesbloemen', 'bellflowers'], kleur: '#5a96ff', waarde: 3, klank: 'blad', vind: ['boven op de rotszuilen, over de hangbruggen', 'on top of the rock pillars, across the rope bridges'] },
+  edelweiss: { land: 'klif', naam: ['edelweiss', 'edelweiss'], kleur: '#fff6d8', waarde: 5, klank: 'blad', vind: ['aan de wand van de rotszuilen: je moet ervoor klimmen', 'on the walls of the rock pillars: you have to climb for it'] },
+  veer: { land: 'klif', naam: ['duikersveer', 'puffin feather'], veel: ['duikersveren', 'puffin feathers'], kleur: '#ff8a2a', waarde: 6, klank: 'blad', raar: 1, vind: ['doe drie verschillende dingen voor bij de papegaaiduikers', 'show the puffins three different moves'] },
+  regenboogsteen: { land: 'klif', naam: ['regenboogsteen', 'rainbow stone'], veel: ['regenboogstenen', 'rainbow stones'], kleur: '#ff6ad0', waarde: 12, klank: 'glas', raar: 1, vind: ['in de grot achter de waterval, steeds maar één', 'in the cave behind the waterfall, only ever one'] },
+  wolkenwol: { land: 'klif', naam: ['wolkenwol', 'cloud wool'], kleur: '#f4f8ff', waarde: 15, klank: 'blad', raar: 1, vind: ['op de wolk die komt als alle vier de klimklokken branden', 'on the cloud that comes when all four climbing bells are lit'] },
+  vlamhout: { land: 'vuur', naam: ['vlamhout', 'flame wood'], kleur: '#e8502c', waarde: 2, klank: 'hout', vind: ['van de vlambomen bij de vulkaan', 'from the flame trees by the volcano'] },
+  obsidiaan: { land: 'vuur', naam: ['obsidiaan', 'obsidian'], kleur: '#7a4ae0', waarde: 3, klank: 'glas', vind: ['uit de zwarte glasscherven bij de vulkaan, en na een niesbui', 'from the black glass spikes by the volcano, and after a sneeze'] },
+  vuurlelie: { land: 'vuur', naam: ['vuurlelie', 'fire lily'], veel: ['vuurlelies', 'fire lilies'], kleur: '#ff6a2a', waarde: 3, klank: 'blad', vind: ['in plukjes op de zwarte grond rond de vulkaan', 'in tufts on the black ground around the volcano'] },
+  vuurpeper: { land: 'vuur', naam: ['vuurpeper', 'fire pepper'], veel: ['vuurpepers', 'fire peppers'], kleur: '#f0281e', waarde: 2, klank: 'klei', eet: 1, vind: ['pluk de peperstruiken aan de voet van de vulkaan', 'pick the pepper bushes at the foot of the volcano'] },
+  vuuropaal: { land: 'vuur', naam: ['vuuropaal', 'fire opal'], veel: ['vuuropalen', 'fire opals'], kleur: '#ff9a5a', waarde: 20, klank: 'glas', raar: 1, vind: ['de vulkaan niest er soms een uit, en er ligt er een in zijn hart', 'the volcano sometimes sneezes one out, and one lies in its heart'] } };
+const maak = (f) => Object.fromEntries(Object.entries(LANDSTOF).map(([k, q]) => [k, f(q, k)]));
+/// [enkelvoud nl, en, kleur, [meervoud nl, en]]: voor de voorraad en het menu.
+export const LANDNAAM = maak((q) => [...q.naam, q.kleur, q.veel || q.naam]);
+/// [enkelvoud nl, en, meervoud nl, en]: voor de ruilkar.
+export const LANDRUIL = maak((q) => [...q.naam, ...(q.veel || q.naam)]);
+export const LANDWAARDE = maak((q) => q.waarde), LANDVIND = maak((q) => q.vind), LANDKLANK = maak((q) => q.klank);

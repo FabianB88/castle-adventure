@@ -1,0 +1,42 @@
+{
+ "id": "heuvel1",
+ "kaart": "heuvel1",
+ "naam": [
+  "De Grote Heuvel",
+  "The Great Barrow"
+ ],
+ "uitleg": "Zelfbouwkerker in de Koningsdalen, zie js/schaduwbouw.js, thema heuvel. Achter de laatste zaal gaat een trap naar heuvel2.",
+ "maker": {
+  "kop": [
+   "Het goud is warm als je het aanraakt",
+   "The gold is warm to the touch"
+  ],
+  "thema": "heuvel",
+  "kamers": 7,
+  "hoog": 5,
+  "zij": 3,
+  "zegels": 2,
+  "familie": "stoet",
+  "sterk": 1.32,
+  "onder": "heuvel2",
+  "leiders": [
+   "ruiter",
+   "vaandrig",
+   "hofwacht"
+  ],
+  "licht": {
+   "zon": "#ffd89a",
+   "z": 0.74,
+   "lucht": "#7a5e58",
+   "grond": "#2e2018",
+   "h": 1.05,
+   "mist": "#0c0805",
+   "hoek": [
+    -6,
+    13,
+    7
+   ],
+   "vuur": 1
+  }
+ }
+}

@@ -1,0 +1,11 @@
+// Wereld 6, tussenbaas: Lapje de lappenpoes. Voor een muis een monster dat je bespringt, voor een reus een poesje dat geaaid wil worden. Lok haar als muis, en wees groot als ze landt.
+import { e, r, rij, boog, kring } from '../bouwtaal.js'; import { MINI, REUS } from '../maat.js'; import '../bazen6.js';
+const { PI } = Math, H = PI / 2, X = 50, Y = 4, R = 13;
+export default { naam: ['Lapje de lappenpoes', 'Patch the Rag Cat'], wereld: 'zolder', tint: 'kersen', begin: [-4, 0, 1, H], tijd: 120, lied: 'zolder', onder: -16, wolken: -12,
+  arena: { x: X, z: 0, y: Y, r: R + 1, h: PI * .9, k: .6, a: 24, ruim: 5 },
+  oog: [{ x: -7, y: 0, z: 0, h: PI * .82, k: .36, a: 15 }, { x: 14, y: 1, z: 0, h: PI * .82, k: .38, a: 17 }, { x: 30, y: 4, z: 0, h: PI * .86, k: .44, a: 19 }, { x: X, y: Y, z: 0, h: PI * .9, k: .6, a: 24 }],
+  grond: [e(1, 0, 0, 9, 6, { d: 9, rond: 2.4 }), e(28, 0, 4, 6.4, 5.4, { d: 12, rond: 2.2 }), r(X, 0, Y, R, { d: 12 })],
+  dingen: [{ n: 'bord', x: 1.6, y: 0, z: -4.4, h: -.1, tekst: ['Op de zolder woont een poes van lapjes. Ze wil alleen maar een aai.', 'A cat made of patches lives in the attic. All she wants is a stroke.'] }, { n: 'karton', x: 12.6, y: .6, z: 0, hx: 1.6, hz: 1.8 }, { n: 'karton', x: 17.4, y: 2, z: .8, hx: 1.6, hz: 1.8 }, { n: 'wacht', x: 25, y: 4, z: 3.8, h: H }, { n: 'spiegel', x: 29, y: 4, z: 0, h: H, naar: MINI, terug: 1 }, { n: 'bord', x: 32, y: 4, z: -3.8, h: -.2, tekst: ['Ze springt alleen op wie klein is. Wie groot is mag haar aaien!', 'She only pounces on the small. The big may stroke her!'] },
+    { n: 'spiegel', x: X, y: Y, z: -7, h: .85, naar: REUS, terug: MINI }, { n: 'spiegel', x: X, y: Y, z: 7, h: PI - .85, naar: REUS, terug: MINI }, { n: 'poes', x: X, y: Y, z: 0, R }, { n: 'doel', x: X, y: Y + .1, z: 0, wacht: true, kort: true }, { n: 'dauw', x: X + 9, y: Y, z: -5 }, { n: 'dauw', x: X + 9, y: Y, z: 5 }],
+  beesten: [{ n: 'tuimel', x: 5, y: 0, z: -3 }], zaden: [...rij([-2, 0, 1], [6, 0, 0], 6), ...boog([13, 1.6, 0], [17.4, 2.8, .6], 4, 1.4), ...rij([24, 4, 0], [32, 4, 0], 6), ...kring(X, Y, 0, 10, 16)],
+  deco: [], route: [[1, 0, 0], [8, 0, 0], [12.6, .6, 0], [17.4, 2, .8], [24, 4, 0], [26.6, 4, 0, 'loop'], [31, 4, 0, 'loop'], [33.6, 4, 0], [39, Y, 0], [X, Y + .1, 0, 'baas']], zij: { klok0: [], klok1: [], klok2: [], geheim: [] } };

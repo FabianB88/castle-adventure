@@ -1,0 +1,12 @@
+// Gewelftover: de schoten van een toverstok. Een gloeiende kern met een schil en een staart in de kleur van de magie; de zware bol draait, groeit en ontploft.
+export function maakTover(G, S) {
+  const { T, fx } = G, N = 48, c = new T.Color(), m = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), v = new T.Vector3(), s = new T.Vector3();
+  const maak = (geo, op) => { const i = new T.InstancedMesh(geo, new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: op, blending: T.AdditiveBlending, depthWrite: false }), N); i.frustumCulled = false; i.count = 0; i.setColorAt(0, c); S.add(i); return i; };
+  const kern = maak(new T.IcosahedronGeometry(1, 2), 1), schil = maak(new T.IcosahedronGeometry(1, 2), .42), staart = maak(new T.ConeGeometry(1, 3.2, 10, 1, true).rotateX(-Math.PI / 2).translate(0, 0, -1.7), .5), delen = [kern, schil, staart]; let n = 0;
+  const begin = () => { n = 0; }, klaar = () => { for (const i of delen) { i.count = n; i.instanceMatrix.needsUpdate = true; if (i.instanceColor) i.instanceColor.needsUpdate = true; } };
+  const zet = (o, t) => { if (n >= N) return; const g = o.dik === 2 ? .34 + .1 * Math.min(1, o.t * 1.6) + .03 * Math.sin(t * 22) : o.laatst ? .17 : .135, h = Math.atan2(o.vx, o.vz), [a, b] = o.kl || ['#b48cff', '#efe4ff']; q.setFromEuler(e.set(0, h, 0)); v.set(o.x, o.y, o.z); m.compose(v, q, s.setScalar(g)); kern.setMatrixAt(n, m); kern.setColorAt(n, c.set(b)); m.compose(v, q, s.setScalar(g * (1.9 + .2 * Math.sin(t * 17 + n)))); schil.setMatrixAt(n, m); schil.setColorAt(n, c.set(a)); m.compose(v, q, s.set(g * .95, g * .95, g * 1.15)); staart.setMatrixAt(n, m); staart.setColorAt(n, c.set(a)); n++; if (Math.random() < (o.dik === 2 ? .9 : .4)) fx.spat('vonk', o.x, o.y, o.z, [a, b], 1, .9, o.dik === 2 ? .11 : .06, .4, 0); };
+  /// Wat er gebeurt als een schot iets raakt.
+  const raak = (o) => { const [a, b] = o.kl || ['#b48cff', '#efe4ff']; if (!o.knal) { fx.spat('vonk', o.x, o.y, o.z, [a, b, '#ffffff'], 8, 4, .08, .32); fx.flits(o.x, o.y + .2, o.z, a, 12, .1, 4); return; }
+    G.geluid('toverknal'); G.schok(.26); const y = Number.isNaN(G.L.hoogte(o.x, o.z)) ? o.y - .7 : G.L.hoogte(o.x, o.z); fx.golf(o.x, y, o.z, o.knal * 1.15, a, .42, .3); fx.golf(o.x, y + .05, o.z, o.knal * .7, b, .3, .24); fx.flits(o.x, o.y + .6, o.z, a, 80, .28, 10); fx.spat('vonk', o.x, o.y, o.z, [a, b, '#ffffff'], 26, 7, .12, .6, 6); G.raakRond(o.x, y, o.z, o.knal, o.d, { soort: 'zwaar', P: o.P, crit: o.crit, duw: o.duw, breekt: true, laatst: true }); };
+  return { begin, zet, klaar, raak, delen };
+}

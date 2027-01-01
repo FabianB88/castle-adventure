@@ -40,6 +40,7 @@ h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(36px,6vw,92px);line-
 .loopt #voorraad{opacity:1}
 #voorraad span{display:flex;align-items:center;gap:8px;padding:5px 16px 6px 10px;border-radius:14px;background:#141a48d9;border:2px solid var(--k);font:800 clamp(17px,1.5vw,26px) Nunito,sans-serif}
 #voorraad i{width:1.1em;height:1.1em;background:var(--k);border-radius:4px}
+#voorraad i.pl{width:1.7em;height:1.7em;margin:-.35em -.1em -.35em -.35em;background:var(--p) center/contain no-repeat;border-radius:0;clip-path:none}
 #voorraad .hout{border-radius:50%;box-shadow:inset 0 0 0 .22em #8a5a36}
 #voorraad .steen{border-radius:46% 54% 40% 60%}
 #voorraad .ster{border-radius:0;clip-path:polygon(50% 0,62% 35%,100% 38%,70% 60%,80% 100%,50% 77%,20% 100%,30% 60%,0 38%,38% 35%)}
@@ -49,7 +50,7 @@ h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(36px,6vw,92px);line-
 .gesplitst .vak{box-shadow:inset 0 0 0 3px #141a48}
 .naam{z-index:2}
 .padmenu{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);display:grid;grid-template-columns:auto auto auto;align-items:end;gap:6px 14px;padding:14px 20px 10px;border-radius:22px;border:3px solid var(--k);background:#0d1236e6;color:#fff6e0;font:800 18px Nunito,sans-serif;text-align:center;z-index:4}
-.padkaart{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;background:#0d1236b8;color:#fff6e0;font:700 15px Nunito,sans-serif;text-align:center;z-index:4}.padkaart p{margin:0;padding:0 10px}.padkaart .kaartvak{display:block;position:static}.padkaart .lagen{display:none}.padkaart canvas{width:min(calc(var(--kb,900px) - 40px),calc((var(--kh,600px) - 96px)*1.27))}.padkaart i{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:5px solid var(--k);box-shadow:0 0 0 3px #fff,inset 0 0 0 3px #fff,0 4px 10px #000a;pointer-events:none}.padkaart i::after{content:'';position:absolute;inset:13px;border-radius:50%;background:#fff}
+.padkaart{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;background:#0d1236b8;color:#fff6e0;font:700 15px Nunito,sans-serif;text-align:center;z-index:4}.padkaart p{margin:0;padding:0 10px}.padkaart .kaartvak{display:block;position:static}.padkaart .kaartvak .lagen{display:none}.padkaart canvas{width:min(calc(var(--kb,900px) - 40px),calc((var(--kh,600px) - 96px)*1.27))}.padkaart i{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:5px solid var(--k);box-shadow:0 0 0 3px #fff,inset 0 0 0 3px #fff,0 4px 10px #000a;pointer-events:none}.padkaart i::after{content:'';position:absolute;inset:13px;border-radius:50%;background:#fff}
 .padmenu div{display:grid;justify-items:center;gap:4px;width:128px}
 .padmenu .zij{opacity:.5;font-size:14px;width:96px}
 .padmenu img{width:104px;height:104px;object-fit:contain}
@@ -63,6 +64,7 @@ h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(36px,6vw,92px);line-
 #muziek svg{width:100%;height:100%;fill:none;stroke:#fff6e0;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #muziek.uit{opacity:.5;border-style:dashed}
 .tel #muziek{display:none}
+.spelmenu{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;gap:8px;width:min(340px,86%);max-height:92%;overflow:auto;box-sizing:border-box;padding:16px 18px 12px;border-radius:22px;border:3px solid var(--k);background:#0d1236f2;color:#fff6e0;font:800 19px/1.15 Nunito,sans-serif;text-align:center;z-index:24}.spelmenu h3{margin:0 0 2px;font:900 20px Cinzel,serif;color:#ffd97a}.spelmenu div{display:flex;align-items:center;justify-content:center;gap:10px;min-height:26px;padding:9px 12px;border-radius:13px;background:#ffffff14}.spelmenu div.aan{background:#ffd97a;color:#1a1240}.spelmenu div i{padding:2px 10px;border-radius:99px;font:900 14px Nunito,sans-serif;background:#ffffff26}.spelmenu div i.ja{background:#4fc36a;color:#0b2412}.spelmenu p{margin:2px 0 0;font-size:14px;font-weight:700;color:#cfd2f4}.speltip{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:4px 14px;border-radius:99px;background:#0d1236d9;color:#fff6e0;font:800 15px Nunito,sans-serif;z-index:5;white-space:nowrap}
 .padmenu h4{position:absolute;left:0;right:0;top:-40px;margin:0 auto;width:fit-content;padding:4px 16px;border-radius:14px;background:#0d1236;border:2px solid var(--k);font-size:17px;color:#ffd97a}
 #beeld{position:fixed;bottom:20px;right:76px;z-index:3;width:46px;height:44px;padding:8px;border-radius:14px;border:2px solid #ffd97a;background:#141a48cc;cursor:pointer}
 #beeld svg{width:100%;height:100%;fill:none;stroke:#fff6e0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -139,9 +141,9 @@ body:not(.loopt):not(.tel) #meedoen p{font-size:clamp(18px,1.55vw,30px);margin-b
 body:not(.loopt) #doel,body:not(.loopt) #kaartknop,body:not(.loopt) #namen{opacity:0!important;pointer-events:none}
 /* tijdens een gesprek is alles stil behalve het gesprek */
 #doel,#meedoen,#taal,#voorraad,#muziek,#beeld,#kaartknop{transition:opacity .35s,width .4s}.praat #doel,.praat #meedoen,.praat #taal,.praat #voorraad,.praat #muziek,.praat #beeld,.praat #kaartknop{opacity:0!important;pointer-events:none}
-.gwpoort { position: absolute; transform: translate(-50%, -50%); text-align: center; pointer-events: none; color: #fff; font-family: inherit; text-shadow: 0 .06em .18em #1a1040, 0 0 .5em #1a1040cc; transition: opacity .2s; white-space: nowrap; }
-.gwpoort b { display: block; font: 700 calc(var(--u, 1vmin) * 3.1) Cinzel, serif; letter-spacing: .01em; }
-.gwpoort i { display: block; font-style: normal; font-weight: 800; font-size: calc(var(--u, 1vmin) * 2.5); color: var(--k); }
+.gwpoort { position: absolute; transform: translate(-50%, -50%); text-align: center; pointer-events: none; color: #fff; font-family: inherit; text-shadow: 0 .06em .18em #1a1040, 0 0 .5em #1a1040cc; transition: opacity .2s; white-space: nowrap; line-height: 1.12; }
+.gwpoort b { display: block; font: 700 calc(var(--u, 1vmin) * 2.1)/1.1 Cinzel, serif; letter-spacing: .01em; }
+.gwpoort i { display: block; font-style: normal; font-weight: 800; font-size: calc(var(--u, 1vmin) * 1.8); color: var(--k); }
 /* stoffen uit de gewelven */
 #voorraad .ijshart{border-radius:2px;transform:rotate(45deg) scale(.82);box-shadow:inset .18em .18em 0 #ffffffb0} #voorraad .honing{border-radius:0;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)} #voorraad .sterwiel{border-radius:50%;background:radial-gradient(circle,#141a48 0 24%,var(--k) 26% 62%,transparent 64%),conic-gradient(var(--k) 0 8%,transparent 0 16.6%,var(--k) 0 24.6%,transparent 0 33.3%,var(--k) 0 41.3%,transparent 0 50%,var(--k) 0 58%,transparent 0 66.6%,var(--k) 0 74.6%,transparent 0 83.3%,var(--k) 0 91.3%,transparent 0)}
 /* een prijs op je telefoon */
@@ -167,4 +169,6 @@ body:not(.loopt) #doel,body:not(.loopt) #kaartknop,body:not(.loopt) #namen{opaci
 #sprong{position:fixed;inset:0;z-index:28;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:0 7%;color:var(--l);background:radial-gradient(circle at 50% 46%,var(--l) 0,var(--m) 12%,var(--d) 66%)}
 #sprong[hidden]{display:none}#sprong b{font:900 34px/1.1 Cinzel,serif;text-shadow:0 0 14px var(--d),0 2px 0 var(--d)}#sprong small{font:800 16px Nunito,sans-serif;color:#fff;text-shadow:0 0 8px var(--d)}
 /* een los spel met eigen knoppen: de actie groot onder je duim, springen ernaast, dash klein erboven */
-#pad.spel .k3{--x:21;--y:23;--d:38;opacity:1}#pad.spel .k3 b{font-size:calc(5.2*var(--u))}#pad.spel .k0{--x:58;--y:16;--d:26}#pad.spel .k2{--x:53;--y:43;--d:17}@media (orientation:portrait){#pad.spel .k3{--x:23;--y:26;--d:42}#pad.spel .k0{--x:20;--y:67;--d:27}#pad.spel .k2{--x:50;--y:58;--d:17}}
+#pad.spel .k3{--x:21;--y:23;--d:38;opacity:1}#pad.spel .k3 b{font-size:calc(5.2*var(--u))}#pad.spel .k0{--x:58;--y:16;--d:26}#pad.spel .k2{--x:53;--y:43;--d:17}#pad.spel .k1{--x:30;--y:58;--d:26}@media (orientation:portrait){#pad.spel .k3{--x:23;--y:26;--d:42}#pad.spel .k0{--x:20;--y:67;--d:27}#pad.spel .k2{--x:51;--y:56;--d:17}#pad.spel .k1{--x:49;--y:84;--d:27}}
+/* knoppen doorzichtig over het spel, als alles op één telefoon zit (js/solo.js) */
+.tel.solo{background:transparent}.tel.solo #pad,.tel.solo #pad.spel{background:none!important}.tel.solo #kies{max-width:none;background:radial-gradient(120% 90% at 50% 0,#2f3a8c,#141a48 70%)}.tel.solo #pad .k{backdrop-filter:none;opacity:.82}

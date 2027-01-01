@@ -1,0 +1,61 @@
+{
+  "id": "grenswouden", "naam": ["De Grenswouden", "The Border Woods"], "maat": 200, "zaad": 7, "rand": 11, "randhoog": 8,
+  "uitleg": "Alles in meters. x loopt naar het oosten, z naar het zuiden (naar de camera). wegen: b = breedte. hoog: vlak stuk met rotswand eromheen. plekken: vlakke open plek met straal r; soort zegt wat er staat.",
+  "begin": [100, 175],
+  "wegen": [
+    { "b": 2.8, "p": [[116, 56], [127, 47], [131, 36], [132, 24], [132, 15]] },
+    { "b": 4.2, "p": [[100, 184], [100, 170], [100, 148], [102, 138], [98, 124], [102, 112], [107, 99], [108, 90], [108, 72], [103, 60], [95, 46], [92, 32]] },
+    { "b": 3.2, "p": [[98, 124], [112, 121], [128, 117], [140, 113], [152, 110]] },
+    { "b": 3.2, "p": [[98, 124], [84, 120], [70, 112], [61, 105], [52, 97], [47, 88]] },
+    { "b": 2.8, "p": [[84, 120], [74, 130], [64, 140], [54, 145]] },
+    { "b": 2.8, "p": [[103, 60], [118, 56], [134, 55], [148, 52], [160, 47]] },
+    { "b": 1.8, "p": [[134, 55], [150, 64], [166, 69]] },
+    { "b": 1.8, "p": [[118, 120], [122, 110], [123, 99]] }
+  ],
+  "rivier": { "b": 9, "p": [[-4, 42, 1.9], [22, 47, 1.75], [46, 50, 1.55], [68, 62, 1.35], [86, 76, 1.15], [108, 81, 1.0], [138, 84, 0.8], [162, 80, 0.7], [172, 79, 0.6], [178, 80, -2.4], [204, 78, -2.6]] },
+  "hoog": [
+    { "h": 3.6, "p": [[22, 70], [40, 65], [60, 70], [68, 84], [64, 99], [46, 107], [27, 101], [19, 86]] },
+    { "h": 4.6, "p": [[113, 90], [124, 87], [134, 92], [135, 103], [126, 109], [115, 106]] },
+    { "h": 4.2, "p": [[142, 33], [160, 29], [178, 35], [180, 54], [164, 62], [146, 58]] },
+    { "h": 3.0, "p": [[70, 10], [92, 8], [120, 12], [122, 33], [109, 40], [84, 38], [73, 28]] },
+    { "h": 5.5, "p": [[170, 94], [190, 90], [192, 144], [174, 140], [168, 120]] },
+    { "h": 4.0, "p": [[8, 140], [30, 150], [40, 170], [36, 190], [8, 190]] },
+    { "h": 3.4, "p": [[140, 146], [166, 150], [176, 166], [166, 178], [144, 174], [136, 160]] }
+  ],
+  "heuvels": [[70, 150, 16, 1.6], [130, 136, 18, 1.8], [128, 70, 13, 1.4], [76, 56, 14, 1.5], [40, 40, 20, 2.4], [160, 128, 16, 1.4], [30, 124, 18, 1.7], [120, 160, 12, 0.9], [78, 178, 12, 0.8]],
+  "plekken": [
+    { "id": "kamp", "soort": "kamp", "naam": ["Laatste Haard", "Last Hearth"], "onder": ["Het laatste kamp aan de rand van het woud", "The last camp at the edge of the woods"], "x": 100, "z": 170, "r": 17, "aarde": 0.8, "paden": [[0,-17,0,-3],[0,-3,-8.8,-2.2],[0,-3,8.2,-3],[-1,2,-6.8,5],[1,2,4,3.4],[0,-9,5,-8.2],[0,-9,-5,-9.4],[2,2,8,7],[0,3,1,11]], "veilig": true },
+    { "id": "kruispunt", "soort": "kruispunt", "x": 98, "z": 124, "r": 6, "aarde": 0.7 },
+    { "id": "rovers", "soort": "rovers", "naam": ["De Kraaienkuil", "Crow's Hollow"], "x": 153, "z": 110, "r": 15, "aarde": 0.75 },
+    { "id": "kerkhof", "soort": "kerkhof", "naam": ["Het Stille Kerkhof", "The Silent Graveyard"], "x": 45, "z": 86, "r": 16, "aarde": 0.25 },
+    { "id": "boerderij", "soort": "boerderij", "naam": ["De Verbrande Hoeve", "The Burned Farmstead"], "x": 54, "z": 146, "r": 12, "aarde": 0.45 },
+    { "id": "toren", "soort": "toren", "naam": ["De Gebroken Wacht", "The Broken Watch"], "x": 124, "z": 97, "r": 7, "aarde": 0.35 },
+    { "id": "stenen", "soort": "stenen", "naam": ["De Negen Zusters", "The Nine Sisters"], "x": 161, "z": 46, "r": 11, "aarde": 0.2 },
+    { "id": "graf", "soort": "graf", "naam": ["De Koningsheuvel", "The King's Mound"], "x": 92, "z": 30, "r": 11, "aarde": 0.4, "bult": [92, 13, 14, 7] },
+    { "id": "kroonpoort", "soort": "kroonpoort", "doel": "kroonpoort", "kant": 1, "naam": ["De Kroonpoort", "The Crown Gate"], "onder": ["Hierachter begint het woud van de koningen", "Beyond this lie the woods of the kings"], "x": 132, "z": 19, "r": 6, "aarde": 0.6 },
+    { "id": "waterval", "soort": "waterval", "x": 168, "z": 70, "r": 5, "aarde": 0.3 },
+    { "id": "kapel", "soort": "kapel", "naam": ["De Dakloze Kapel", "The Roofless Chapel"], "x": 70, "z": 41, "r": 9, "aarde": 0.3 }
+  ],
+  "roedels": [
+    { "id": "weg1", "sterk": 0.6, "x": 104, "z": 134, "r": 2.5, "wie": { "wacht": 2 }, "eenmaal": true, "ziet": 8 },
+    { "id": "kruis", "sterk": 0.75, "x": 92, "z": 118, "r": 4, "wie": { "wacht": 2, "schutter": 1 }, "route": [[92, 118], [74, 112], [84, 121], [104, 122], [120, 118], [100, 120]] },
+    { "id": "kerk1", "sterk": 0.75, "x": 47, "z": 92, "r": 4, "wie": { "wacht": 3, "speer": 1 } },
+    { "id": "kerk2", "sterk": 0.92, "x": 38, "z": 82, "r": 4, "wie": { "wacht": 2, "schutter": 2, "roeper": 1 } },
+    { "id": "kerk3", "sterk": 0.98, "x": 52, "z": 80, "r": 3, "wie": { "speer": 2, "roeper": 1 }, "kampioen": "wacht" },
+    { "id": "asmund", "sterk": 0.95, "x": 40.6, "z": 80.6, "r": 2.5, "wie": { "wacht": 1, "speer": 1 }, "leider": "roeper", "naam": ["Asmund de Zegelbewaarder", "Asmund the Seal Keeper"], "als": "kerk:1", "tot": "kerk:2", "eenmaal": true, "ziet": 24 },
+    { "id": "hoeve", "sterk": 0.75, "x": 60, "z": 139, "r": 4, "wie": { "houwer": 2, "boogman": 1 } },
+    { "id": "kapel", "sterk": 1.05, "x": 70, "z": 42, "r": 3, "wie": { "speer": 2, "roeper": 1, "wacht": 1 } },
+    { "id": "laan", "sterk": 1.05, "x": 97, "z": 50, "r": 4, "wie": { "wacht": 3, "schutter": 2 } },
+    { "id": "heuvel", "sterk": 1.1, "x": 92, "z": 32, "r": 4, "wie": { "speer": 2, "wacht": 2, "reus": 1 } },
+    { "id": "stenen", "sterk": 1.1, "x": 158, "z": 50, "r": 5, "wie": { "roeper": 2, "wacht": 3 } },
+    { "id": "post", "sterk": 0.85, "x": 134, "z": 114, "r": 3, "wie": { "houwer": 2, "boogman": 1 } },
+    { "id": "kuil1", "sterk": 0.95, "x": 146, "z": 107, "r": 3, "wie": { "houwer": 2, "boogman": 1, "wolf": 1 } },
+    { "id": "kuil2", "x": 154, "z": 103, "r": 3, "wie": { "houwer": 1, "boogman": 2, "beul": 1 } },
+    { "id": "roekhart", "x": 157, "z": 113, "r": 2, "wie": { "houwer": 2 }, "leider": "kapitein", "naam": ["Kapitein Roekhart", "Captain Rookheart"], "eenmaal": true },
+    { "id": "wolf1", "sterk": 0.65, "x": 118, "z": 134, "r": 4, "wie": { "wolf": 3 }, "route": [[118, 134], [128, 142], [138, 134], [128, 126]] },
+    { "id": "wolf2", "sterk": 0.75, "x": 74, "z": 134, "r": 4, "wie": { "wolf": 3 }, "nacht": true },
+    { "id": "grijsmuil", "x": 158, "z": 134, "r": 3, "wie": { "wolf": 3 }, "leider": "wolf", "naam": ["Grijsmuil", "Greymaw"], "eenmaal": true },
+    { "id": "weg2", "sterk": 0.85, "x": 106, "z": 92, "r": 4, "wie": { "houwer": 2, "boogman": 1 }, "route": [[106, 92], [107, 74], [103, 60], [108, 84]] },
+    { "id": "nachtweg", "sterk": 0.9, "x": 108, "z": 108, "r": 4, "wie": { "wacht": 2, "speer": 1, "roeper": 1 }, "nacht": true }
+  ]
+}

@@ -1,0 +1,603 @@
+{
+ "naam": [
+  "De Schimmelkelder",
+  "The Mushroom Cellar"
+ ],
+ "uitleg": "Zie js/gewelfkaart.js voor de letters. j = springhoed, q = slaapbol. Elke zaal heeft drie hoogtes.",
+ "huid": "sk",
+ "zalenPerKeer": 5,
+ "sfeer": {
+  "mist": "#5a3a9a",
+  "diep": "#3a2478",
+  "lucht": "#ffe6fa",
+  "grond": "#a07ae0",
+  "zon": "#fff0dc",
+  "vuur": "#ffb45a",
+  "gloed": "#8affe0"
+ },
+ "volk": {
+  "stuiter": {
+   "kost": 1,
+   "vanaf": 1,
+   "max": 5
+  },
+  "draad": {
+   "kost": 1.2,
+   "vanaf": 1,
+   "max": 4
+  },
+  "snuit": {
+   "kost": 1.5,
+   "vanaf": 2,
+   "max": 3
+  },
+  "lampzwam": {
+   "kost": 1.8,
+   "vanaf": 2,
+   "max": 1
+  },
+  "hoeder": {
+   "kost": 2.2,
+   "vanaf": 3,
+   "max": 2
+  }
+ },
+ "stukken": {
+  "begin": {
+   "id": "voorhal",
+   "naam": [
+    "De Keldertrap",
+    "The Cellar Steps"
+   ],
+   "verf": {
+    "vloer": [
+     "#ffd9f0",
+     "#ffb3dd",
+     "#fff0b8"
+    ],
+    "muur": "#b98cff",
+    "patroon": "baan"
+   },
+   "muur": "nw",
+   "rust": true,
+   "noord": 3,
+   "open_": "keuze",
+   "start": [
+    4,
+    4
+   ],
+   "zeg": [
+    "Er borrelt iets onder de keuken, en het groeit. Sla op een steen om te kiezen hoe spannend het wordt.",
+    "Something is bubbling under the kitchen, and it’s growing. Hit a stone to choose how exciting it gets."
+   ],
+   "hoog": [
+    "22222222",
+    "22222222",
+    "22222222",
+    "22222222",
+    "22222222",
+    "22222222"
+   ],
+   "wat": [
+    "f..{}..f",
+    "p......s",
+    "........",
+    "1.2..3.4",
+    "........",
+    "x......p"
+   ]
+  },
+  "strijd": [
+   {
+    "id": "stelenbos",
+    "naam": [
+     "Het Stelenbos",
+     "The Stalk Wood"
+    ],
+    "verf": {
+     "vloer": [
+      "#ffd9f0",
+      "#ffb3dd",
+      "#fff0b8"
+     ],
+     "muur": "#b98cff",
+     "patroon": "ring"
+    },
+    "muur": "nw",
+    "zeg": [
+     "Spring op een hoed en je vliegt een verdieping omhoog.",
+     "Jump on a cap and you fly up a floor."
+    ],
+    "hoog": [
+     "2222222222222",
+     "2223333333222",
+     "2223344433222",
+     "2223344433222",
+     "222334^433222",
+     "2223333333222",
+     "222^^33333222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222"
+    ],
+    "wat": [
+     "f...{}......f",
+     ".............",
+     "...c..C......",
+     ".............",
+     ".............",
+     ".........p...",
+     ".............",
+     ".........j...",
+     ".j...........",
+     "Z...........Z",
+     "b..........pp"
+    ],
+    "volk": {
+     "stuiter": 2
+    },
+    "noord": 8,
+    "west": 7,
+    "zuid": 5,
+    "oost": 7,
+    "spleet": 2
+   },
+   {
+    "id": "terrassen",
+    "naam": [
+     "De Hoedenterrassen",
+     "The Cap Terraces"
+    ],
+    "verf": {
+     "vloer": [
+      "#c8fff0",
+      "#96f0dc",
+      "#ffd9f0"
+     ],
+     "muur": "#5fd0c8",
+     "patroon": "rand"
+    },
+    "muur": "nw",
+    "zeg": [
+     "Wie boven staat, slaat harder. Zorg dat jij dat bent.",
+     "Whoever stands higher hits harder. Make sure that’s you."
+    ],
+    "hoog": [
+     "44444<33333333",
+     "44444<33333333",
+     "44444433333333",
+     "4444443333^^33",
+     "22222222222222",
+     "22222222222222",
+     "22222222222222",
+     "22222222222222",
+     "22222222222222",
+     "22222222222222"
+    ],
+    "wat": [
+     "X...........c.",
+     "..............",
+     "..............",
+     "....p.........",
+     "..............",
+     "...j...j......",
+     "..............",
+     "..............",
+     "Z............Z",
+     "bb..........kk"
+    ],
+    "volk": {
+     "snuit": 2
+    },
+    "noord": 9,
+    "west": 6,
+    "zuid": 6,
+    "oost": 6,
+    "spleet": 1
+   },
+   {
+    "id": "sporenput",
+    "naam": [
+     "De Sporenput",
+     "The Spore Pit"
+    ],
+    "verf": {
+     "vloer": [
+      "#ffe2b0",
+      "#ffcb82",
+      "#ff9fd2"
+     ],
+     "muur": "#ff9a78",
+     "patroon": "baan"
+    },
+    "muur": "nw",
+    "zeg": [
+     "In de put slaap je zo in. Lok ze erin en blijf zelf boven.",
+     "The pit makes you drowsy. Lure them in and stay up yourself."
+    ],
+    "hoog": [
+     "222222222222",
+     "222222222222",
+     "221111111122",
+     "221111111122",
+     "221111111>22",
+     "221111111>22",
+     "221111111122",
+     "221111111122",
+     "222222222222",
+     "3333<2222222",
+     "3333<2222222",
+     "333322222222"
+    ],
+    "wat": [
+     "f...{}.....f",
+     "............",
+     "............",
+     "....q..q....",
+     "............",
+     "............",
+     "...q....j...",
+     "............",
+     "............",
+     "C...........",
+     "............",
+     "p.........bb"
+    ],
+    "volk": {
+     "draad": 2
+    },
+    "noord": 8,
+    "west": 4,
+    "zuid": 6,
+    "oost": 8,
+    "spleet": 1
+   },
+   {
+    "id": "broeikamer",
+    "naam": [
+     "De Broeikamer",
+     "The Warm Room"
+    ],
+    "verf": {
+     "vloer": [
+      "#e2ffb8",
+      "#c2f58a",
+      "#fff0b8"
+     ],
+     "muur": "#7fd86a",
+     "patroon": "ring"
+    },
+    "muur": "nw",
+    "zeg": [
+     "Hier groeien ze. Sla de lampzwam eerst uit!",
+     "This is where they grow. Put out the lamp shroom first!"
+    ],
+    "hoog": [
+     "44<333222222",
+     "44<333222222",
+     "33333<222222",
+     "33333<222222",
+     "333333222222",
+     "222222222222",
+     "222222222vv2",
+     "222222223333",
+     "222222223333",
+     "222222222222"
+    ],
+    "wat": [
+     "c....p......",
+     "............",
+     "............",
+     "............",
+     "............",
+     "....j.....j.",
+     "............",
+     "...........C",
+     "............",
+     "f..........p"
+    ],
+    "volk": {
+     "lampzwam": 2,
+     "stuiter": 1.4
+    },
+    "noord": 8,
+    "west": 5,
+    "zuid": 4,
+    "oost": 3,
+    "spleet": 5
+   },
+   {
+    "id": "hoedenbrug",
+    "naam": [
+     "Het Hoge Plein",
+     "The High Square"
+    ],
+    "verf": {
+     "vloer": [
+      "#cfd8ff",
+      "#a8b8ff",
+      "#ffe2b0"
+     ],
+     "muur": "#7f8cff",
+     "patroon": "rand"
+    },
+    "muur": "nw",
+    "zeg": [
+     "Drie verdiepingen, vier hoeden. De kortste weg is niet altijd de trap.",
+     "Three floors, four caps. The stairs are not always the shortest way."
+    ],
+    "hoog": [
+     "3333333333333",
+     "3333333333333",
+     "3333444443333",
+     "3333444443333",
+     "333344^443333",
+     "3333333333333",
+     "33^^333333333",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222"
+    ],
+    "wat": [
+     "f...........f",
+     ".............",
+     "......K......",
+     ".............",
+     ".............",
+     "..j.......j..",
+     ".............",
+     "......j...j..",
+     ".............",
+     "Z...........Z",
+     ".............",
+     "kk.........bb"
+    ],
+    "volk": {
+     "snuit": 1.6,
+     "draad": 1.4
+    },
+    "noord": 5,
+    "west": 7,
+    "zuid": 6,
+    "oost": 7,
+    "spleet": 1
+   },
+   {
+    "id": "kweekbedden",
+    "naam": [
+     "De Kweekbedden",
+     "The Growing Beds"
+    ],
+    "verf": {
+     "vloer": [
+      "#ffd0c0",
+      "#ffae98",
+      "#c8fff0"
+     ],
+     "muur": "#ff7f9a",
+     "patroon": "baan"
+    },
+    "muur": "nw",
+    "zeg": [
+     "Tussen de bedden is het smal. Blijf niet staan!",
+     "It’s narrow between the beds. Keep moving!"
+    ],
+    "hoog": [
+     "222222222222",
+     "222222222222",
+     "2233332233>4",
+     "2233332233>4",
+     "223333223333",
+     "223^^322^^33",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222"
+    ],
+    "wat": [
+     "f..........f",
+     "............",
+     "....C.......",
+     "............",
+     "............",
+     "............",
+     ".j....j.....",
+     "............",
+     "............",
+     "pp........bb"
+    ],
+    "volk": {
+     "stuiter": 1.6,
+     "draad": 1.6
+    },
+    "noord": 6,
+    "west": 7,
+    "zuid": 5,
+    "oost": 7,
+    "spleet": 2
+   },
+   {
+    "id": "regenton",
+    "naam": [
+     "De Regentonnen",
+     "The Rain Barrels"
+    ],
+    "verf": {
+     "vloer": [
+      "#c0f0ff",
+      "#92dcff",
+      "#ffd9f0"
+     ],
+     "muur": "#5fb0ff",
+     "patroon": "ring"
+    },
+    "muur": "nw",
+    "zeg": [
+     "Water maakt hoeden glad en bliksem gevaarlijk. Voor hen ook.",
+     "Water makes caps slippery and lightning dangerous. For them too."
+    ],
+    "hoog": [
+     "3333333333>444",
+     "3333333333>444",
+     "3333^^33333444",
+     "22222222222222",
+     "22222222222222",
+     "22222222222222",
+     "22222222222222",
+     "22222222222222",
+     "22222222222222"
+    ],
+    "wat": [
+     "f...........C.",
+     "..............",
+     "..............",
+     ".........j....",
+     "...W..........",
+     ".....w..w.....",
+     "......ww..W...",
+     "..............",
+     "b...........pp"
+    ],
+    "volk": {
+     "snuit": 1.5,
+     "lampzwam": 1.4
+    },
+    "noord": 6,
+    "west": 5,
+    "zuid": 6,
+    "oost": 5
+   }
+  ],
+  "rust": {
+   "id": "rust",
+   "naam": [
+    "Droge Voeten",
+    "Dry Feet"
+   ],
+   "verf": {
+    "vloer": [
+     "#c8fff0",
+     "#96f0dc",
+     "#fff0b8"
+    ],
+    "muur": "#5fd0c8",
+    "patroon": "ring"
+   },
+   "muur": "nw",
+   "rust": true,
+   "zuid": 2,
+   "oost": 2,
+   "noord": 2,
+   "uitgang": "baasdeur",
+   "open_": "duw",
+   "zeg": [
+    "Achter die deur zucht iets heel groots en heel zachts. De bron maakt je helemaal beter.",
+    "Something very big and very soft is sighing behind that door. The spring heals you completely."
+   ],
+   "hoog": [
+    "222222",
+    "222222",
+    "222222",
+    "222222",
+    "222222"
+   ],
+   "wat": [
+    "f....f",
+    "......",
+    "x..F..",
+    "......",
+    "p....C"
+   ]
+  },
+  "geheim": {
+   "id": "geheim",
+   "naam": [
+    "Een geheime kamer!",
+    "A secret room!"
+   ],
+   "verf": {
+    "vloer": [
+     "#ffd36a",
+     "#ffc04a",
+     "#c8fff0"
+    ],
+    "muur": "#ff8ad0",
+    "patroon": "ring"
+   },
+   "muur": "nw",
+   "geheim": true,
+   "rust": true,
+   "vrij": true,
+   "oostin": 2,
+   "golven": [
+    {
+     "goud": 1
+    }
+   ],
+   "hoog": [
+    "222222",
+    "222222",
+    "222222",
+    "222222",
+    "222222"
+   ],
+   "wat": [
+    "X.c..X",
+    "......",
+    "...T..",
+    "......",
+    "p.C..p"
+   ]
+  },
+  "baas": {
+   "id": "baashal",
+   "naam": [
+    "De Slaapkamer van Moeder Zwam",
+    "Mother Mushroom’s Bedroom"
+   ],
+   "verf": {
+    "vloer": [
+     "#ffd9f0",
+     "#ffb3dd",
+     "#fff0b8"
+    ],
+    "muur": "#a878f0",
+    "patroon": "ring"
+   },
+   "muur": "nw",
+   "baas": "moeder",
+   "zuid": 6,
+   "hoog": [
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222"
+   ],
+   "wat": [
+    "X....{}....f.X",
+    "..............",
+    "..Z........Z..",
+    "..............",
+    ".....j..j.....",
+    "f............f",
+    "..............",
+    ".....j..j.....",
+    "..............",
+    "..Z........Z..",
+    "..............",
+    "f.b........b.f"
+   ]
+  }
+ }
+}

@@ -1,0 +1,24 @@
+// Tegen de tijd: alleen jij (en je vrienden), de baan en de klok. Het rondje van de recordhouder rijdt als geest mee, en elke baan heeft drie medailles. Hier het rekenwerk; het beeld van de geest staat onderaan.
+import { bewaar } from '../basis.js';
+const { floor, round, min, max, sin, cos, atan2, PI } = Math, TEL = .1;
+/// Hoe hard iedereen gaat. Geldt voor de hele groep, ook voor de bewoners; medailles zijn er per snelheid.
+export const KLASSE = { rustig: { naam: ['Rustig', 'Easy'], k: .84 }, vlot: { naam: ['Vlot', 'Swift'], k: 1 }, razend: { naam: ['Razend', 'Furious'], k: 1.14 } };
+/// Seconden voor goud op snelheid Vlot, gemeten met een foutloze robot (proef/ren-medaille.mjs). Zilver en brons liggen daarboven.
+export const GOUD = { weide: 159.5, haven: 167, herfst: 171, kaap: 166.5, keuken: 196, paleis: 165.7, kermis: 160, kasteel: 129.5 };
+export const grens = (baan, klasse = 'vlot') => { const g = GOUD[baan]; if (!g) return null; const f = 1 / KLASSE[klasse].k ** .93; return [g * f * 1.16, g * f * 1.07, g * f].map((t) => round(t * 10) / 10); };
+/// 3 = goud, 2 = zilver, 1 = brons, 0 = nog geen.
+export const medaille = (baan, klasse, t) => { const g = grens(baan, klasse); return !g || !t ? 0 : t <= g[2] ? 3 : t <= g[1] ? 2 : t <= g[0] ? 1 : 0; };
+/// Het rondje opnemen: tien keer per seconde waar je bent en hoe je staat, in centimeters. Een race van drie minuten is zo'n 30 kB.
+export function maakBand() { const D = []; let n = 0; return { D, neem(k, t) { if (t < 0 || t < n * TEL) return; n++; D.push(round(k.p.x * 100), round(k.p.y * 100), round(k.p.z * 100), round(((k.h % (2 * PI)) + 2 * PI) % (2 * PI) * 1000)); } }; }
+export const pakIn = (D) => { const U = [], o = [0, 0, 0, 0]; for (let i = 0; i < D.length; i++) { U.push((D[i] - o[i % 4]).toString(36)); o[i % 4] = D[i]; } return U.join(' '); };
+export const pakUit = (s) => { const o = [0, 0, 0, 0]; return s ? s.split(' ').map((w, i) => o[i % 4] += parseInt(w, 36)) : []; };
+/// Waar is de geest op tijd t? Vloeiend tussen twee opnamen in.
+export function opTijd(D, t) { const n = D.length / 4; if (!n || t < 0) return null; const u = t / TEL, i = min(n - 1, floor(u)), j = min(n - 1, i + 1), f = min(1, max(0, u - i)), m = (q) => D[i * 4 + q] + (D[j * 4 + q] - D[i * 4 + q]) * f, a = D[i * 4 + 3] / 1000, b = D[j * 4 + 3] / 1000, d = atan2(sin(b - a), cos(b - a)); return { x: m(0) / 100, y: m(1) / 100, z: m(2) / 100, h: a + d * f, klaar: u >= n - 1 }; }
+/// Het familiebord: per baan en snelheid de vijf beste tijden, elke naam één keer. Alleen het record bewaart zijn geest.
+const sleutel = (baan, klasse) => baan + '/' + klasse;
+export const bord = (baan, klasse) => bewaar.pak('rentijd', {})[sleutel(baan, klasse)] || [];
+export function schrijf(baan, klasse, r, D) { const A = bewaar.pak('rentijd', {}), k = sleutel(baan, klasse), L = A[k] || [], eigen = L.find((q) => q.naam === r.naam), eerst = L[0]?.t ?? Infinity; if (eigen && eigen.t <= r.t) return { record: false, beter: false, plek: L.indexOf(eigen) + 1, L }; const N = [...L.filter((q) => q.naam !== r.naam), { ...r, geest: pakIn(D || []) }].sort((a, b) => a.t - b.t).slice(0, 5); N.forEach((q, i) => { if (i) delete q.geest; }); A[k] = N; bewaar.leg('rentijd', A); return { record: r.t < eerst, beter: true, was: eigen?.t, plek: N.findIndex((q) => q.naam === r.naam) + 1, L: N }; }
+/// Stuurhulp: dicht bij de rand draait je stuur vanzelf mee met de weg. Je blijft zelf de baas in het midden.
+export function hulp(k, I, baan) { const q = baan.vlak?.(k.p, k.wijs); if (!q || !q.op || !k.grond) return I; const w = q.w || 8, over = (Math.abs(q.u) / w - .5) / .42; if (over <= 0 || k.v < 6) return I; const v = baan.plek(k.s + 9 + k.v * .32), wil = atan2(v.x - k.p.x, v.z - k.p.z) - k.h, d = atan2(sin(wil), cos(wil)), n = max(-1, min(1, -d * 2.4)), m = min(1, over) * .85; return { ...I, stuur: I.stuur * (1 - m) + n * m }; }
+/// De geest in beeld: het voertuig en de rijder van het record, doorschijnend. `maak(soort, kleur, dier)` geeft het model.
+export function maakGeest(T, S, maak) { let g = null, D = null, wat = ''; const weg = () => { if (g) S.remove(g); g = null; D = null; wat = ''; }; return { get aan() { return !!g; }, weg, zet(r) { const n = r?.geest ? r.naam + r.t + r.soort : ''; if (n === wat) return; weg(); if (!n) return; D = pakUit(r.geest); wat = n; g = maak(r.soort, r.kleur, r.dier); g.traverse((o) => { if (!o.isMesh) return; o.castShadow = false; o.renderOrder = 3; const een = (m) => { const q = m.clone(); q.transparent = true; q.opacity = .34; q.depthWrite = false; if (q.emissive) { q.emissive = new T.Color('#9fd8ff'); q.emissiveIntensity = .35; } return q; }; o.material = Array.isArray(o.material) ? o.material.map(een) : een(o.material); }); S.add(g); }, stap(t) { if (!g) return null; const q = opTijd(D, max(0, t)); if (!q) return null; g.visible = !q.klaar; g.position.set(q.x, q.y, q.z); g.rotation.set(0, q.h, 0); return q; } }; }

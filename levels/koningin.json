@@ -1,0 +1,53 @@
+{
+ "id": "koningin",
+ "kaart": "koningin",
+ "naam": [
+  "Het Graf van Aldis",
+  "The Tomb of Aldith"
+ ],
+ "uitleg": "Zelfbouwkerker in de Koningsdalen, zie js/schaduwbouw.js, thema koningin. De eerste keer waakt de koningin zelf.",
+ "maker": {
+  "kop": [
+   "Iemand heeft hier elke dag de kaarsen vervangen",
+   "Someone has changed the candles here every day"
+  ],
+  "thema": "koningin",
+  "kamers": 6,
+  "hoog": 5,
+  "zij": 2,
+  "zegels": 0,
+  "familie": "stoet",
+  "sterk": 1.24,
+  "leiders": [
+   "klaagster",
+   "vaandrig",
+   "hofwacht"
+  ],
+  "leider": {
+   "soort": "koningin",
+   "wie": {},
+   "naam": [
+    "Koningin Aldis",
+    "Queen Aldith"
+   ],
+   "kreet": [
+    "\"Heeft hij je gestuurd? Zeg hem dat ik slaap.\"",
+    "\"Did he send you? Tell him I am asleep.\""
+   ]
+  },
+  "licht": {
+   "zon": "#ffd0dc",
+   "z": 0.72,
+   "lucht": "#7a6a9c",
+   "grond": "#2e2028",
+   "h": 1.05,
+   "mist": "#0c0710",
+   "hoek": [
+    -6,
+    13,
+    7
+   ],
+   "vuur": 1
+  }
+ }
+}

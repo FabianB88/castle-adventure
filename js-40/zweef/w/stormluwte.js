@@ -1,0 +1,14 @@
+// Wereld 7, eindbaas: Kapitein Luwte. Hij heeft de wind ingeslikt om eindelijk eens te kunnen slapen: geen wind, geen weg. Laat hem niezen, en de vlag achter hem waait uit tot boven zijn hoed. Elke vlag houdt het één keer, dus elke nies moet een andere kant op.
+import { e, r, rij, boog, kring } from '../bouwtaal.js'; import { LUWTE } from '../bazen7.js';
+const { PI } = Math, H = PI / 2, X = 50, Y = 1, R = 14.6, KANT = [[1, 0], [0, 1], [-1, 0], [0, -1]], OP = [2.1, 4.35, 6.6];
+/// Een mast: drie vlaggen als wenteltrap. Waait het van de mast naar de kapitein, dan wijst de onderste naar buiten, de middelste opzij en de bovenste naar hem toe.
+const mast = ([x, z]) => OP.map((y, i) => ({ n: 'vlag', x: X + x * LUWTE.mast, y: Y + y, z: z * LUWTE.mast, om: 2 - i, l: i === 2 ? 6.4 : 3.6, voet: i ? 1 : y, ...(i === 2 ? { top: 1 } : {}) }));
+export default { naam: ['Kapitein Luwte', 'Captain Lull'], wereld: 'storm', tint: 'nachtstorm', begin: [-6, 0, 1, H], tijd: 160, lied: 'stormbaas', onder: -16, wolken: -14,
+  arena: { x: X, z: 0, y: Y + 2, r: R + 1, h: PI * .9, k: .56, a: 30, ruim: 6 },
+  oog: [{ x: -9, y: 0, z: 0, h: PI * .82, k: .42, a: 17 }, { x: 12, y: 0, z: 0, h: PI * .82, k: .46, a: 18 }, { x: 26, y: 0, z: 0, h: PI * .86, k: .5, a: 21 }, { x: X, y: Y + 2, z: 0, h: PI * .9, k: .56, a: 30 }],
+  grond: [e(0, 0, 0, 10, 6.4, { d: 8, rond: 2.4 }), e(23.4, 0, 0, 6, 6, { d: 9, rond: 2.4 }), r(X, 0, Y, R, { d: 12 })],
+  dingen: [{ n: 'weer', streek: 0, oog: true }, { n: 'bord', x: -2, y: 0, z: -4.8, h: -.1, tekst: ['Geen zuchtje wind meer. Alleen deze gong weet nog hoe het moet.', 'Not a breath of wind left. Only this gong still remembers how.'] }, { n: 'stormgong', x: 4.6, y: 0, z: 0, lied: [0], beurt: 5 }, { n: 'vlag', x: 10.7, y: 0, z: 0, l: 6.2 }, { n: 'wacht', x: 20, y: 0, z: 3.8, h: H },
+    { n: 'bord', x: 26, y: 0, z: -3.8, h: -.2, tekst: ['De kapitein heeft de wind ingeslikt! Peper in zijn neus, en achter hem langs omhoog.', 'The captain swallowed the wind! Pepper up his nose, then climb up behind him.'] },
+    { n: 'kapitein', x: X, y: Y, z: 0, R }, ...KANT.map(([x, z]) => ({ n: 'pepervat', x: X + x * LUWTE.peper, y: Y, z: z * LUWTE.peper })), ...KANT.flatMap(mast), { n: 'doel', x: X, y: Y + .1, z: 0, wacht: true, kort: true }, { n: 'dauw', x: X + 8, y: Y, z: -8 }, { n: 'dauw', x: X + 8, y: Y, z: 8 }],
+  beesten: [], zaden: [...rij([-3, .8, 0], [2, .8, 0], 4), ...rij([12, .8, 0], [16.4, .8, 0], 4), ...boog([29, 1, 0], [36, 1.8, 0], 5, 2.6), ...kring(X, Y + .8, 0, 8.4, 20), ...KANT.flatMap(([x, z]) => [[X + x * 8.4, Y + OP[2] + .8, z * 8.4], [X + x * 6.4, Y + OP[2] + .8, z * 6.4]])],
+  deco: [], route: [[2, 0, 0], [4.6, 0, 0, 'gong'], [15, 0, 0], [20, 0, 0], [28.6, 0, 0], [37, Y, 0], [X, Y + .1, 0, 'baas']], zij: { klok0: [], klok1: [], klok2: [], geheim: [] } };

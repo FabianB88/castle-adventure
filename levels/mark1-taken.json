@@ -1,0 +1,99 @@
+{
+  "uitleg": "Mensen, gesprekken en taken van de Grenswouden. Teksten altijd [Nederlands, Engels]. als/tot: voorwaarden, bv. 'kerk' (aangenomen), 'kerk!' (klaar), 'kerk:2' (minstens stap 2), '-kerk' (nog niet), spatie = en.",
+  "mensen": [
+    { "id": "runa", "m": "mp_runa", "naam": ["Wachtmeesteres Runa", "Warden Runa"], "plek": "aanvoerder", "doe": "heup", "zeg": [
+      { "als": "heuvel!", "t": ["Odulf slaapt. Voor het eerst sinds de ster viel was het vannacht stil. Rust uit, je hebt het verdiend. Dieper in het woud wacht nog een koning.", "Odulf sleeps. For the first time since the star fell, last night was quiet. Rest, you have earned it. Deeper in the woods, a king is still waiting."] },
+      { "als": "heuvel", "t": ["De Koningsheuvel ligt helemaal in het noorden, voorbij de brug. Neem drankjes mee. Onder de grond hoort niemand je roepen.", "The King's Mound lies far to the north, past the bridge. Take potions with you. Below ground, no one will hear you call."] },
+      { "als": "kerk", "t": ["Het Stille Kerkhof ligt in het westen. Volg bij de wegwijzer het linkerpad.", "The Silent Graveyard lies to the west. At the signpost, take the path to the left."] },
+      { "t": ["Je staat in Laatste Haard, het laatste kamp dat nog licht heeft. Achter die poort is het donkere land.", "This is Last Hearth, the last camp that still has a light burning. Beyond that gate lies the dark land."] } ] },
+    { "id": "gerrik", "m": "mp_smid", "naam": ["Gerrik de smid", "Gerrik the Smith"], "plek": "smid", "doe": "smeed", "winkel": "smid", "zeg": [
+      { "als": "ijzer!", "t": ["Hoor je dat? Sterijzer zingt als je erop slaat. Kom langs als je iets sterker wilt hebben.", "Hear that? Star iron sings when you strike it. Come by when you want something made stronger."] },
+      { "t": ["Een wapen is maar zo goed als de hand die het vasthoudt. Maar een goed wapen helpt wel.", "A weapon is only as good as the hand that holds it. Still, a good weapon helps."] } ] },
+    { "id": "tamsin", "m": "mp_koopvrouw", "naam": ["Oude Tamsin", "Old Tamsin"], "plek": "koopman", "doe": "sta", "winkel": "koopman", "zeg": [
+      { "t": ["Alles eerlijk gevonden, liefje. Bijna alles. Kijk gerust rond.", "All of it honestly found, dear. Nearly all of it. Have a look around."] } ] },
+    { "id": "merle", "m": "mp_genezeres", "naam": ["Zuster Merle", "Sister Merle"], "plek": "genezer", "doe": "roer", "winkel": "genezer", "zeg": [
+      { "als": "kruid!", "t": ["Met jouw maankruid slapen de gewonden eindelijk zonder boze dromen.", "Thanks to your moonwort, the wounded finally sleep without bad dreams."] },
+      { "t": ["Laat me die schram eens zien. Zo. Hier ben je veilig, zolang het vuur brandt.", "Let me see that scratch. There. You are safe here, as long as the fire burns."] } ] },
+    { "id": "aleid", "m": "mp_boerin", "naam": ["Aleid", "Alda"], "plek": "boerin", "doe": "treur", "tot": "wout!", "zeg": [
+      { "als": "wout", "t": ["De Kraaienkuil ligt in het oosten, achter de rotsen. Pas op voor hun kapitein. Hij lacht als hij vecht.", "Crow's Hollow lies to the east, behind the rocks. Beware of their captain. He laughs when he fights."] },
+      { "t": ["Dit was onze hoeve. Kijk nu eens.", "This was our farm. Look at it now."] } ] },
+    { "id": "wout", "m": "mp_wout", "naam": ["Wout", "Walt"], "plek": "kooi", "h": 0, "maat": 0.88, "doe": "tralie", "bots": false, "tot": "wout:2", "zeg": [
+      { "t": ["Psst! Ze hebben mij meegenomen! De kapitein heeft de sleutel, hij draagt hem om zijn nek.", "Psst! They took me! The captain has the key, he wears it around his neck."] } ] },
+    { "id": "aleid2", "m": "mp_boerin", "naam": ["Aleid", "Alda"], "x": 105.4, "z": 174.6, "h": -2.2, "doe": "warm", "als": "wout!", "zeg": [
+      { "t": ["Hij is terug. Hij is gewoon terug. Ik weet niet hoe ik je moet bedanken.", "He is back. He is really back. I do not know how to thank you."] } ] },
+    { "id": "wout2", "m": "mp_wout", "naam": ["Wout", "Walt"], "x": 106.9, "z": 173.2, "h": -2.0, "maat": 0.88, "doe": "sta", "als": "wout!", "zeg": [
+      { "t": ["Als ik groot ben, word ik ook wachter. Mag ik je wapen even vasthouden? Heel even maar?", "When I grow up, I will be a guard too. May I hold your weapon? Just for a moment?"] } ] },
+    { "id": "wacht1", "m": "mp_wachter", "naam": ["Poortwachter", "Gate Guard"], "x": 97.6, "z": 156.6, "h": 3.0, "doe": "wacht", "zeg": [
+      { "als": "heuvel!", "t": ["Dat was jij, daar in die heuvel? Sta mij toe dat ik salueer.", "That was you, down in that mound? Allow me to salute."] },
+      { "t": ["Blijf op de weg. En als je 's nachts groen licht ziet: niet ernaartoe lopen.", "Stay on the road. And if you see green light at night: do not walk towards it."] } ] },
+    { "id": "wacht2", "m": "mp_wachter", "naam": ["Poortwachter", "Gate Guard"], "x": 102.4, "z": 156.6, "h": 3.3, "doe": "wacht", "stom": true },
+    { "id": "wacht3", "m": "mp_wachter", "naam": ["Wachter", "Guard"], "x": 110, "z": 165, "doe": "wacht", "stom": true, "route": [[110.4, 166, 1.7, 5], [112.2, 171.4, 1.6, 6], [110.4, 177, 0.9, 5], [112.2, 171.4]] },
+    { "id": "man", "m": "mp_man", "naam": ["Houthakker Joris", "Joris the Woodcutter"], "x": 97, "z": 172.6, "h": 2.2, "doe": "warm", "zeg": [
+      { "als": "wolf!", "t": ["Grijsmuil dood? Dan durf ik morgen weer hout te halen.", "Greymaw, dead? Then tomorrow I dare to fetch wood again."] },
+      { "t": ["Vroeger hoorde je hier vogels. Nu hoor je alleen nog kraaien.", "You used to hear birds here. Now you only hear crows."] } ] },
+    { "id": "vrouw", "m": "mp_vrouw", "naam": ["Lijsbet", "Lisbeth"], "x": 95, "z": 178, "doe": "sta", "route": [[94.6, 172, -1.6, 4], [95.6, 178.4, 0.2, 5], [101.6, 178.6, 0.6, 4], [95.6, 178.4]], "zeg": [
+      { "t": ["Er is soep. Het is altijd dezelfde soep, maar hij is warm.", "There is soup. It is always the same soup, but it is warm."] } ] }
+  ],
+  "taken": [
+    { "id": "kerk", "soort": "hoofd", "van": "runa", "naam": ["Stilte op het kerkhof", "Silence in the Graveyard"],
+      "aanbod": ["Je komt als geroepen. Sinds de ster viel, staan de doden van het Stille Kerkhof weer op. Elke nacht komen ze dichter bij onze poort. Breng ze tot rust, voor wij aan de beurt zijn.", "You are just in time. Since the star fell, the dead of the Silent Graveyard have been rising. Every night they come closer to our gate. Lay them to rest before it is our turn."],
+      "stappen": [
+        { "k": "pakken", "pakken": ["kerk1", "kerk2", "kerk3"], "t": ["Versla de doden op het Stille Kerkhof", "Defeat the dead in the Silent Graveyard"] },
+        { "k": "pakken", "pakken": ["asmund"], "zeg": ["De deur van de crypte gaat open…", "The door of the crypt opens…"], "t": ["Versla Asmund, die uit de crypte kwam", "Defeat Asmund, who came out of the crypt"] },
+        { "k": "praat", "wie": "runa", "zeg": ["Asmund droeg een zegel met een open oog.", "Asmund carried a seal with an open eye."], "t": ["Breng het Eedzegel naar Runa", "Bring the Oath Seal to Runa"] } ],
+      "slot": ["Een open oog… Dit is het teken van de Eerste Wacht. Ridders die zwoeren nooit te slapen, zelfs niet in de dood. Hun graf ligt in de Koningsheuvel. Iemand heeft ze wakker gemaakt.", "An open eye… This is the mark of the First Watch. Knights who swore never to sleep, not even in death. Their tomb lies in the King's Mound. Someone has woken them."],
+      "loon": { "goud": 120, "xp": 90, "ding": { "plek": "hoed", "minst": 2 } } },
+    { "id": "heuvel", "soort": "hoofd", "van": "runa", "als": "kerk!", "naam": ["De Eerste Eed", "The First Oath"],
+      "aanbod": ["Met dit zegel gaat de Koningsheuvel open. Daar beneden ligt Heer Odulf, die de eed als eerste zwoer. Zolang hij waakt, waken ze allemaal. Ga naar beneden en geef hem zijn rust terug.", "This seal opens the King's Mound. Down there lies Lord Odulf, the first to swear the oath. As long as he keeps watch, they all do. Go down and give him back his rest."],
+      "stappen": [
+        { "k": "ga", "kaart": "graf1", "bij": "grafingang", "t": ["Open de Koningsheuvel in het noorden", "Open the King's Mound in the north"] },
+        { "k": "pakken", "pakken": ["odulf"], "kaart": "graf2", "t": ["Daal af en versla Heer Odulf", "Go down and defeat Lord Odulf"] },
+        { "k": "praat", "wie": "runa", "t": ["Vertel het Runa", "Tell Runa"] } ],
+      "slot": ["Hij slaapt? Echt? Dan heeft dit land vannacht één ding minder om bang voor te zijn. Neem dit. Het was van mijn vader, en hij had gewild dat iemand als jij het droeg.", "He sleeps? Truly? Then tonight this land has one thing less to fear. Take this. It was my father's, and he would have wanted someone like you to wear it."],
+      "loon": { "goud": 260, "xp": 180, "ding": { "plek": "gewaad", "minst": 3 } } },
+    { "id": "wout", "soort": "zij", "van": "aleid", "naam": ["De jongen in de kooi", "The Boy in the Cage"],
+      "aanbod": ["De Kraaien hebben onze hoeve verbrand en mijn zoon Wout meegenomen. Hij zit in een kooi in de Kraaienkuil, ten oosten van de wegwijzer. Alsjeblieft. Hij is alles wat ik nog heb.", "The Crows burned our farm and took my son Walt. He is in a cage in Crow's Hollow, east of the signpost. Please. He is all I have left."],
+      "stappen": [
+        { "k": "pakken", "pakken": ["roekhart"], "t": ["Versla kapitein Roekhart in de Kraaienkuil", "Defeat Captain Rookheart in Crow's Hollow"] },
+        { "k": "doe", "bij": "kooi", "t": ["Maak de kooi van Wout open", "Open Walt's cage"] },
+        { "k": "praat", "wie": "aleid", "zeg": ["Wout is vrij! Hij rent naar zijn moeder.", "Walt is free! He runs to his mother."], "t": ["Ga terug naar Aleid bij de Verbrande Hoeve", "Go back to Alda at the Burned Farmstead"] } ],
+      "slot": ["Wout! O, jongen… We gaan naar het kamp, daar is het veilig. Hier. Ik had dit verstopt voor de Kraaien. Nu is het van jou.", "Walt! Oh, my boy… We will go to the camp, it is safe there. Here. I hid this from the Crows. Now it is yours."],
+      "loon": { "goud": 140, "xp": 110, "ding": { "plek": "amulet", "minst": 2 } } },
+    { "id": "hoorn", "soort": "zij", "van": "wacht1", "als": "kerk!", "naam": ["De hoorn van mijn broer", "My Brother's Horn"],
+      "aanbod": ["Jij hebt het kerkhof stil gekregen. Maar onder de crypte is het nog niet stil. Mijn broer Ruben ging daar naar beneden met de wachthoorn, en kwam niet terug. Hun aanvoerder heeft de hoorn nu. Wil jij hem halen? Let op: elke nacht graven ze nieuwe gangen.", "You brought silence to the graveyard. But under the crypt, it is not silent yet. My brother Ruben went down there with the watch horn and never came back. Their leader has the horn now. Will you fetch it? Be warned: every night they dig new passages."],
+      "stappen": [
+        { "k": "kerker", "kerker": "crypte", "deur": "crypte", "t": ["Versla de aanvoerder in de Crypte van het Stille Kerkhof", "Defeat the leader in the Crypt of the Silent Graveyard"] },
+        { "k": "praat", "wie": "wacht1", "zeg": ["Tussen de botten ligt een hoorn met een naam erin gekrast: Ruben.", "Among the bones lies a horn with a name scratched into it: Ruben."], "t": ["Breng de hoorn naar de poortwachter", "Bring the horn to the gate guard"] } ],
+      "slot": ["Zijn hoorn… Vanavond blaas ik hem, over het hele woud. Dan weet hij dat hij naar huis mag. Neem zijn schild. Hij zou jou hebben gemogen.", "His horn… Tonight I will blow it, across all the woods. Then he will know he may come home. Take his shield. He would have liked you."],
+      "loon": { "goud": 150, "punt": 1, "xp": 130, "ding": { "plek": "hand", "minst": 3 } } },
+    { "id": "ijzer", "soort": "zij", "van": "gerrik", "naam": ["Sterijzer", "Star Iron"],
+      "aanbod": ["Toen de ster viel, vielen er brokken ijzer uit de lucht. Eén bij de Gebroken Wacht, één bij de Negen Zusters en één bij de waterval. Breng ze me, en ik smeed een wapen dat bij je past.", "When the star fell, lumps of iron fell from the sky. One near the Broken Watch, one near the Nine Sisters and one by the waterfall. Bring them to me and I will forge a weapon that suits you."],
+      "stappen": [
+        { "k": "vind", "ding": "sterijzer", "n": 3, "t": ["Zoek sterijzer", "Find star iron"] },
+        { "k": "praat", "wie": "gerrik", "t": ["Breng het sterijzer naar Gerrik", "Bring the star iron to Gerrik"] } ],
+      "slot": ["Voel eens hoe koud het is. Zeg maar wat het moet worden. Ik heb er de hele nacht voor.", "Feel how cold it is. Just tell me what it should become. I have all night."],
+      "keus": [
+        { "soort": "zwaard", "t": ["Zwaard en schild", "Sword and shield"], "sub": ["Sterk van dichtbij. Je houdt klappen tegen.", "Strong up close. You block blows."] },
+        { "soort": "boog", "t": ["Boog", "Bow"], "sub": ["Raak ze voor ze bij je zijn.", "Hit them before they reach you."] },
+        { "soort": "toverstok", "t": ["Toverstok en bol", "Wand and orb"], "sub": ["Magische schoten die nooit opraken.", "Magic bolts that never run out."] } ],
+      "loon": { "goud": 60, "xp": 90, "keus": { "minst": 3 } } },
+    { "id": "kruid", "soort": "zij", "van": "merle", "naam": ["Maankruid", "Moonwort"],
+      "aanbod": ["Er groeit een kruid dat alleen 's nachts bloeit, rond de Dakloze Kapel. Het geeft blauw licht. Met vier takjes kan ik de gewonden laten slapen. Wil je het voor me plukken? Bij het kampvuur kun je wachten tot het donker is.", "There is a herb that only blooms at night, around the Roofless Chapel. It gives off a blue light. With four sprigs I can help the wounded sleep. Would you pick it for me? You can wait by the campfire until it is dark."],
+      "stappen": [
+        { "k": "vind", "ding": "maankruid", "n": 4, "t": ["Pluk 's nachts maankruid bij de Dakloze Kapel", "Pick moonwort at night near the Roofless Chapel"] },
+        { "k": "praat", "wie": "merle", "t": ["Breng het maankruid naar Merle", "Bring the moonwort to Merle"] } ],
+      "slot": ["Het gloeit nog. Dank je. Ik heb ook iets voor jou gebrouwen: voortaan passen er twee drankjes meer in je riem.", "It is still glowing. Thank you. I brewed something for you too: from now on, your belt holds two more potions."],
+      "loon": { "goud": 80, "xp": 80, "riem": 2 } },
+    { "id": "wolf", "soort": "zij", "van": "prikbord", "naam": ["Gezocht: Grijsmuil", "Wanted: Greymaw"],
+      "aanbod": ["GEZOCHT. Grijsmuil, een wolf zo groot als een paard. Slaapt in het oosten, bij de berken onder de Kraaienkuil. Beloning: honderd goudstukken. Getekend, Runa.", "WANTED. Greymaw, a wolf the size of a horse. Sleeps in the east, among the birches below Crow's Hollow. Reward: one hundred gold pieces. Signed, Runa."],
+      "stappen": [
+        { "k": "pakken", "pakken": ["grijsmuil"], "t": ["Versla Grijsmuil", "Defeat Greymaw"] },
+        { "k": "praat", "wie": "prikbord", "t": ["Haal je beloning bij het prikbord", "Collect your reward at the notice board"] } ],
+      "slot": ["Er hangt een zakje goud aan het briefje, met een krul eronder: dank je. J.", "A small bag of gold hangs from the note, with a flourish below it: thank you. J."],
+      "loon": { "goud": 100, "punt": 1, "xp": 90 } }
+  ],
+  "vondsten": [
+    { "k": "sterijzer", "x": 120.6, "z": 101.4, "taak": "ijzer" }, { "k": "sterijzer", "x": 166.4, "z": 42.6, "taak": "ijzer" }, { "k": "sterijzer", "x": 165.4, "z": 72.2, "taak": "ijzer" },
+    { "k": "maankruid", "x": 64.6, "z": 46.4, "taak": "kruid", "nacht": true }, { "k": "maankruid", "x": 76.4, "z": 47.6, "taak": "kruid", "nacht": true }, { "k": "maankruid", "x": 78.4, "z": 38, "taak": "kruid", "nacht": true }, { "k": "maankruid", "x": 62.4, "z": 37.6, "taak": "kruid", "nacht": true }, { "k": "maankruid", "x": 71, "z": 48.6, "taak": "kruid", "nacht": true }
+  ]
+}

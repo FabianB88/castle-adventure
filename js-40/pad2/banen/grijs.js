@@ -1,0 +1,5 @@
+// Het grijze oefenveld: alles waaraan je kunt voelen of lopen, springen en ontwijken goed zijn. Niet voor spelers.
+export const GRIJS = { naam: ['Oefenveld', 'Practice field'], begin: [2, 1], eind: 196, bodem: -14, golf: [[150, 16, .7, 5.2, 0]],
+  grond: [{ p: [[-8, 14], [-6, 14], [-5.99, 0], [22, 0], [30, 3], [38, 3], [44, 0], [52, 0]] }, /* gat van 5 */ { p: [[57, 0], [66, 0]] }, /* gat van 7,5 */ { p: [[73.5, 0], [84, 0]] }, /* trap van 3 m */ { p: [[84, 3], [90, 3]] },
+    { p: [[90, 0], [98, 0]] }, /* schacht: twee muren, 10 m omhoog */ { p: [[98, 13], [100, 13]], o: 3.4 }, { p: [[103.4, 10], [118, 10]] }, { p: [[90, 0], [103.4, 0]], o: -20 }, /* planken boven elkaar */ { p: [[118, 0], [134, 0]] }, { p: [[106, 13], [110, 13]], s: 'plank' }, { p: [[120, 2.6], [124, 2.6]], s: 'plank' }, { p: [[120, 5.2], [124, 5.2]], s: 'plank' }, { p: [[134, 0], [166, 0]] }, /* ademend stuk */
+    { p: [[169, 0], [172, 0]], s: 'plank', vaar: { x: 2.2, tel: 5 } }, { p: [[177, 0], [200, 0], [200.01, 14], [203, 14]] }, { p: [[186, 9], [192, 9]], s: 'plank' }, { p: [[60, 3], [63, 3]], o: 2.4 }], wind: [{ x0: 186, x1: 192, y0: 0, y1: 10, v: 12, ritme: [2.4, 1.2] }] };

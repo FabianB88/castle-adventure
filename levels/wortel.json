@@ -1,0 +1,37 @@
+{
+  "id": "wortel",
+  "kaart": "wortel",
+  "naam": [
+    "Onder de Holle Eik",
+    "Beneath the Hollow Oak"
+  ],
+  "uitleg": "Zelfbouwkerker in het Kroonwoud, zie js/schaduwbouw.js, thema wortel.",
+  "maker": {
+    "kop": [
+      "De wortels wijzen allemaal dezelfde kant op.",
+      "All the roots point the same way."
+    ],
+    "thema": "wortel",
+    "kamers": 6,
+    "hoog": 5,
+    "zij": 2,
+    "zegels": 2,
+    "familie": "hout",
+    "sterk": 1.15,
+    "leiders": ["gehoornd", "bast", "klok"],
+    "licht": {
+      "zon": "#8fe8d0",
+      "z": 0.6,
+      "lucht": "#2f6a6c",
+      "grond": "#1c2a20",
+      "h": 1.0,
+      "mist": "#04100f",
+      "hoek": [
+        -6,
+        13,
+        7
+      ],
+      "vuur": 1
+    }
+  }
+}

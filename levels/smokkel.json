@@ -1,0 +1,39 @@
+{
+  "id": "smokkel",
+  "kaart": "smokkel",
+  "naam": [
+    "De Smokkelkelder",
+    "The Smugglers' Cellar"
+  ],
+  "uitleg": "Zelfbouwkerker onder de Houthakkerskeet, zie js/schaduwbouw.js, thema smokkel.",
+  "maker": {
+    "kop": [
+      "Hier lag de wijn van de koning. De Kraaien dronken hem op.",
+      "Here lay the king's wine. The Crows drank it all."
+    ],
+    "thema": "smokkel",
+    "kamers": 5,
+    "zij": 2,
+    "zegels": 0,
+    "familie": "rovers",
+    "sterk": 1.1,
+    "leiders": [
+      "kapitein",
+      "beul"
+    ],
+    "licht": {
+      "zon": "#ffb870",
+      "z": 0.7,
+      "lucht": "#6a4a50",
+      "grond": "#2c1c14",
+      "h": 1.0,
+      "mist": "#0c0705",
+      "hoek": [
+        -6,
+        13,
+        7
+      ],
+      "vuur": 1
+    }
+  }
+}

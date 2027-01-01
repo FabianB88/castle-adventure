@@ -1,0 +1,2 @@
+// Gemaakt door gereedschap/pad-platen.mjs, niet met de hand wijzigen: waar elke tocht op de kaartplaten van de telefoon staat, in procenten van de plaat (1600 bij 900).
+export const PLAAT = {"0":{"staart":[6.1,65.7],"woud":[38.8,37.6],"kloof":[70,40.3],"kruin":[88.2,33.3]},"1":{"kolenklauw":[5.2,69.9],"blaasbalgen":[39.4,44.5],"smidse":[68,40.8],"haard":[87.8,42.3]},"2":{"kerkhof":[22.7,50.2],"ijspijpen":[48.2,43.1],"onderkant":[72.7,66.4],"rijp":[81.5,32.1]}};

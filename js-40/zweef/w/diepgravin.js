@@ -1,0 +1,13 @@
+// Wereld 4, eindbaas: Gravin Mot. Zij heeft het licht van het Diep opgegeten. Geef haar nog meer: drie happen achter elkaar, en ze is te zwaar om te vliegen.
+import { e, r, rij, kring } from '../bouwtaal.js'; import '../donker.js'; import '../bazen4.js';
+const { PI, sin, cos } = Math, H = PI / 2, X = 66, Y = 9, R = 14.5, hoed = (x, y, z, o = {}) => ({ n: 'hoed', x, y, z, ...o }), LAMP = [0, 1, 2, 3].map((i) => { const a = -H + PI / 4 + i * H; return { n: 'lampzwam', x: X + sin(a) * 10, y: Y, z: cos(a) * 10, duur: 14, r: 7, maat: 1.25 }; });
+export default { naam: ['Gravin Mot', 'Countess Moth'], wereld: 'diep', begin: [-4, 2, 1, H], tijd: 150, lied: 'diepbaas', onder: -12, wolken: -14,
+  arena: { x: X, z: 0, y: Y + 1.6, r: R + 1.4, h: PI * .9, k: .6, a: 26, ruim: 6 },
+  oog: [{ x: -7, y: 2, z: 0, h: PI * .84, k: .36, a: 15 }, { x: 16, y: 3, z: 0, h: PI * .8, k: .4, a: 19 }, { x: 36, y: 7, z: 0, h: PI * .84, k: .4, a: 19 }, { x: 50, y: 9, z: 0, h: PI * .88, k: .46, a: 21 }, { x: X, y: Y + 1.6, z: 0, h: PI * .9, k: .6, a: 26 }],
+  grond: [e(1, 0, 2, 9, 6.6, { d: 10, rond: 3.4 }), e(38.6, 0, 7.6, 5, 5.4, { d: 12, rond: 2.8 }), r(X, 0, Y, R, { d: 14 })],
+  dingen: [{ n: 'bord', x: -.6, y: 2, z: -4.4, h: -.2, tekst: ['Zij at al het licht op. Wie veel eet, wordt zwaar.', 'She ate all the light. Those who eat a lot get heavy.'] }, { n: 'zwerm', x: 6, y: 2.8, z: 0 }, ...Array.from({ length: 6 }, (_, i) => hoed(13.4 + i * 3.7, 2.8 + i * .8, 1.2 * sin(i * 1.3), { r: 1.7 })),
+    { n: 'wacht', x: 38, y: 7.6, z: 3.4, h: H }, { n: 'bord', x: 40, y: 7.6, z: -3.6, h: -.2, tekst: ['Steek lampen aan of breng haar een zwerm. Na drie happen achter elkaar ploft ze neer: spring op haar rug!', 'Light lamps or bring her a swarm. After three bites in a row she drops: jump on her back!'] }, { n: 'lampzwam', x: 42, y: 7.6, z: -2, aan: 1, r: 9 }, hoed(47.2, 8.4, 0, { r: 1.7 }),
+    ...LAMP, { n: 'zwerm', x: X, y: Y + .9, z: -11.6, terug: 9 }, { n: 'zwerm', x: X, y: Y + .9, z: 11.6, terug: 9 }, { n: 'moederlamp', x: X, y: Y + 24, z: -13, r: 64 }, { n: 'gravin', x: X, y: Y, z: 0, R }, { n: 'doel', x: X, y: Y + .1, z: 0, wacht: true, kort: true }, { n: 'dauw', x: X + 11.6, y: Y + 1, z: 0 }, { n: 'dauw', x: X - 6, y: Y + 1, z: 11.4 }],
+  beesten: [{ n: 'donkerling', x: 37, y: 7.6, z: -1.4, h: -H }],
+  zaden: [...rij([-2, 2.8, 1], [5, 2.8, 0], 5), ...rij([13.4, 3.7, 0], [32, 7.7, 0], 8), ...kring(X, Y + .8, 0, 12, 20)],
+  deco: [], route: [[6, 2, 0], ...Array.from({ length: 6 }, (_, i) => [13.4 + i * 3.7, 2.8 + i * .8, 1.2 * sin(i * 1.3)]), [36, 7.6, 0], [41.8, 7.6, 0], [47.2, 8.4, 0], [X - 12, Y, 0], [X, Y + .1, 0, 'baas']], zij: { klok0: [], klok1: [], klok2: [], geheim: [] } };

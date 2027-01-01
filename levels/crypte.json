@@ -1,0 +1,10 @@
+{
+  "id": "crypte",
+  "naam": ["De Crypte van het Stille Kerkhof", "The Crypt of the Silent Graveyard"],
+  "uitleg": "Deze kerker wordt elke keer opnieuw gebouwd door js/schaduwbouw.js. Na de aanvoerder krijgt hij een nieuw zaad en wordt hij iets zwaarder.",
+  "maker": {
+    "kop": ["De doden graven door. Geen gang ligt waar hij gisteren lag.", "The dead keep digging. No passage lies where it lay yesterday."],
+    "kamers": 5, "zij": 2, "zegels": 2, "familie": "doden", "sterk": 0.95, "leiders": ["roeper", "speer", "wacht"],
+    "licht": { "zon": "#a99cff", "z": 0.6, "lucht": "#4c4080", "grond": "#1e1826", "h": 0.95, "mist": "#07050e", "hoek": [-6, 13, 7], "vuur": 1 }
+  }
+}

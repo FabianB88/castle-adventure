@@ -1,0 +1,33 @@
+// Vertier in het kasteel: drinken uit de reuzenketel (elke keer een andere toverdrank), optreden op het podium en de poppenkast.
+import { naar } from './basis.js';
+/// Toverdranken: maat = hoe groot je wordt, hup = springkracht, licht = zwaartekracht, spoor = kleuren achter je aan.
+export const DRANK = [
+  { naam: ['Reuzendrank: wat ben jij groot!', 'Giant potion: look how big you are!'], maat: 1.75, hup: 1.25, kleur: '#ff9a2a' },
+  { naam: ['Krimpdrank: piepklein en vlug!', 'Shrinking potion: tiny and quick!'], maat: .42, hup: 1.15, vaart: 1.25, kleur: '#4fc0ff' },
+  { naam: ['Maandrank: spring eens!', 'Moon potion: try a jump!'], licht: .32, kleur: '#c9b0ff' },
+  { naam: ['Regenboogdrank: ren maar!', 'Rainbow potion: go and run!'], spoor: ['#ff4a5e', '#ff9a2a', '#ffd23c', '#4fc05a', '#3fa8ff', '#9a5bff'], vaart: 1.2, kleur: '#ff6fb0' },
+], DUUR = 30;
+const STUK = [
+  [[0, 'Heb jij mijn kroon gezien?', 'Have you seen my crown?'], [1, 'Ja hoor, die staat op je hoofd!', "Sure, it's on your head!"], [0, 'Dat is mijn hoed!', "That's my hat!"], [1, 'O... dan heb ík jouw kroon op.', "Oh... then I'm wearing your crown."], [0, 'Ruilen?', 'Swap?'], [1, 'Pas na het toetje!', 'After dessert!']],
+  [[1, 'Er zit een draak in de kelder!', "There's a dragon in the cellar!"], [0, 'Wat doet hij daar?', "What's he doing there?"], [1, 'Hij zoekt de verwarming.', "He's looking for the heating."], [0, 'Maar hij spuwt vuur!', 'But he breathes fire!'], [1, 'Hij heeft het tóch koud.', "He's still cold."], [0, 'Dan breien we een sjaal!', "Then we'll knit him a scarf!"]],
+  [[0, 'Ik kan toveren. Kijk: weg!', 'I can do magic. Look: gone!'], [1, 'Wat is er weg?', "What's gone?"], [0, 'Jouw taart.', 'Your cake.'], [1, 'Er zit slagroom op je neus...', "There's cream on your nose..."], [0, 'Dat is... toverpoeder!', "That's... magic powder!"], [1, 'Boe! Meer taart!', 'Boo! More cake!']]];
+const REGEL = 2.6;
+export function maakVertier(W, plaats, { geluid, tril, spat }) {
+  const T = W.T, r = Math.random; let t = 0;
+  const bij = (s, n, a) => plaats.staat.find((q) => q.d.n === n && Math.abs(q.d.y - s.b.p.y) < 2 && Math.hypot(q.d.x - s.b.p.x, q.d.z - s.b.p.z) < a), vrij = (s) => !s.b.zit && !s.plaats && !s.klim;
+  const podium = (s) => plaats.staat.find((q) => { if (q.d.n !== 'podium' || Math.abs(q.d.y + .25 - s.b.p.y) > .3) return false; const a = s.b.p.x - q.d.x, b = s.b.p.z - q.d.z, c = Math.cos(q.d.h), z = Math.sin(q.d.h); return Math.abs(a * c - b * z) < 3 && Math.abs(a * z + b * c) < 1.75; });
+  const kegel = new T.ConeGeometry(1.35, 5.2, 28, 1, true).translate(0, 2.6, 0), licht = new T.MeshBasicMaterial({ color: '#fff3b8', transparent: true, opacity: .3, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending });
+  const stop = (s) => { if (s.spot) { W.S.remove(s.spot); s.spot = null; } s.show = 0; };
+  return {
+    hier(s) { if (!vrij(s)) return null; const k = plaats.staat.find((q) => q.stuk && Math.hypot(q.d.x - s.b.p.x, q.d.z - s.b.p.z) < 8 && Math.abs(q.d.y - s.b.p.y) < 3); if (k) { const q = k.stuk.L[Math.min(k.stuk.L.length - 1, Math.floor(k.stuk.t / REGEL))]; return { tekst: [q[1], q[2]], kan: false }; }
+      if (s.show > 0) return { tekst: ['Bravo! Bravo!', 'Bravo! Bravo!'], kan: false }; if (bij(s, 'brouwketel', 2.5)) return s.drank ? { tekst: s.drank.naam, kan: false } : { tekst: ['De ketel borrelt... durf jij?', 'The cauldron bubbles... do you dare?'], kan: true, knop: ['Proef', 'Taste'] };
+      if (bij(s, 'poppenkast', 2.7)) return { tekst: ['Poppenkast', 'Puppet theatre'], kan: true, knop: ['Speel!', 'Play!'] }; if (podium(s)) return { tekst: ['Jij staat op het podium!', "You're on stage!"], kan: true, knop: ['Treed op', 'Perform'] }; return null; },
+    gebruik(s) { if (!vrij(s)) return false; if (bij(s, 'poppenkast', 2.7)) { const q = bij(s, 'poppenkast', 2.7); if (!q.stuk) { q.nr = ((q.nr ?? Math.floor(r() * STUK.length)) + 1) % STUK.length; q.stuk = { L: STUK[q.nr], t: 0, i: -1 }; geluid('vlag'); } return true; }
+      if (bij(s, 'brouwketel', 2.5)) { if (s.drank) return true; s.vorige = ((s.vorige ?? Math.floor(r() * DRANK.length)) + 1 + Math.floor(r() * (DRANK.length - 1))) % DRANK.length; s.drank = DRANK[s.vorige]; s.drankT = DUUR; s.A.speel('zwaai'); geluid('bubbel'); geluid('erbij'); tril(s); spat(s.b.p.x, s.b.p.y + 1, s.b.p.z, [s.drank.kleur, '#ffffff'], 26, 1.2, 1.2); s.zegt = { t: 3, tekst: s.drank.naam }; return true; }
+      if (podium(s) && !(s.show > 0)) { s.show = 9; s.klapT = 1.2; s.spot = new T.Mesh(kegel, licht); W.S.add(s.spot); s.A.speel('dans'); geluid('vlag'); return true; } return false; },
+    stap(dt, wie) { t += dt; for (const s of wie) { const b = s.b; if (s.drank && ((s.drankT -= dt) <= 0 || s.klim)) { if (!s.klim) { geluid('plof'); spat(b.p.x, b.p.y + 1, b.p.z, ['#ffffff', s.drank.kleur], 16, 1, 1); } s.drank = null; } const d = s.drank; { const wil = (d?.maat || 1) * (s.lengte || 1); b.maat = Math.abs((b.maat || 1) - wil) < .004 ? wil : naar(b.maat || 1, wil, dt, 6); } b.hup = d?.hup || 1; b.licht = d?.licht || 1; if (d?.vaart) b.vaart = Math.max(b.vaart || 1, d.vaart);
+        if (d?.spoor && Math.hypot(b.v.x, b.v.z) > 2 && (s.boogT = (s.boogT || 0) - dt) < 0) { s.boogT = .045; s.boogI = ((s.boogI || 0) + 1) % 6; spat(b.p.x, b.p.y + .25 + .16 * s.boogI, b.p.z, [d.spoor[s.boogI]], 2, .25, .5); }
+        if (s.show > 0) { s.show -= dt; if (!podium(s) || s.show <= 0) { if (s.show <= 0) { geluid('applaus'); geluid('gewonnen'); spat(b.p.x, b.p.y + 2.4, b.p.z, ['#ff4a5e', '#ffd23c', '#4fc05a', '#3fa8ff', '#ff6fb0'], 50, 1.8, 1.8); tril(s); } stop(s); continue; } s.spot.position.set(b.p.x, b.p.y, b.p.z); s.spot.scale.setScalar(1 + .05 * Math.sin(t * 5)); if ((s.klapT -= dt) < 0) { s.klapT = 1.5; s.A.speel('dans'); geluid('applaus'); spat(b.p.x + r() * 2 - 1, b.p.y + 2.6, b.p.z + r() - .5, ['#ffd23c', '#ff6fb0', '#8ae8ff'], 12, 1.2, 1.5); } } }
+      for (const q of plaats.staat) if (q.d.n === 'poppenkast') { const P = q.pop2 ||= [0, 1].map((i) => q.o.getObjectByName('poppenkast__p' + i)).filter(Boolean), k = q.stuk; let praat = -1; if (k) { k.t += dt; const i = Math.floor(k.t / REGEL); if (i >= k.L.length) { q.stuk = null; geluid('applaus'); spat(q.d.x + Math.sin(q.d.h), q.d.y + 2.6, q.d.z + Math.cos(q.d.h), ['#ff6fb0', '#ffd23c', '#8ae8ff'], 30, 1.4, 1.4); } else { if (i !== k.i) { k.i = i; geluid(k.L[i][0] ? 'kobold' : 'tok'); } praat = k.L[i][0]; } } P.forEach((e, i) => { const j = praat === i ? 1 : 0; e.position.y = .05 * j * Math.abs(Math.sin(t * 9)) + .012 * Math.sin(t * 1.7 + i * 2); e.rotation.z = (.16 * Math.sin(t * 9) * j + .03 * Math.sin(t * 1.3 + i)); e.rotation.y = i === praat ? .25 * (i ? 1 : -1) : 0; }); } },
+    los: stop };
+}

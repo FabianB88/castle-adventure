@@ -1,0 +1,25 @@
+// De kaart van de Uurwerkhoogte: een speeldoos van eilandjes, met raderen als stapstenen en een draaimolen van messing in het midden. Een stamp keert ook hier alles om.
+import { DING } from './dingen.js'; import { e, r, kring, rij } from './bouwtaal.js'; import './uurwerk.js'; import { OPEN4 } from './open.js';
+const { PI, hypot, abs } = Math, H = PI / 2;
+/// De levels van de Uurwerkhoogte. De geheime uitgang van level 1 rolt een pad uit naar level 3.
+export const REIS3 = [{ id: 'u1', nr: '1', x: 4.4, y: 1.8, z: -2.2 }, { id: 'u2', nr: '2', x: 16.4, y: 2.6, z: 6.4, na: ['u1'] }, { id: 'u3', nr: '3', x: 32.4, y: 3.6, z: 8.4, na: ['u2'] }, { id: 'ud', baas: 1, x: 47.4, y: 4.6, z: 1.6, na: ['u3'] },
+  { id: 'u4', nr: '4', x: 40, y: 8, z: -13.6, na: ['ud'] }, { id: 'u5', nr: '5', x: 62.4, y: 6, z: -6.6, na: ['ud'] }, { id: 'u6', nr: '6', x: 57, y: 9, z: -23.6, na: ['u4', 'u5'] }, { id: 'us', baas: 2, x: 36, y: 11, z: -33, na: ['u6'] }];
+export const BRUG3 = [['u1', [[9.6, 1.9, -.4], [11.4, 2.3, 2]]], ['u2', [[22.6, 2.8, 6.8], [25, 3.1, 7.4]]], ['u3', [[37.8, 3.8, 6.2], [40, 4.1, 4.8], [42, 4.4, 3.4]]], ['ud', [[44.6, 5.2, -4.8], [43.6, 6.1, -6.8], [42.4, 7.1, -8.4]]], ['ud', [[52.6, 4.9, -.8], [54.8, 5.3, -2.4], [57, 5.7, -4]]], ['u4', [[45.4, 8.2, -16.8], [47.8, 8.5, -18.6], [50.2, 8.8, -20.4]]], ['u5', [[61.8, 6.7, -13], [60.8, 7.5, -15.2], [59.6, 8.3, -17.2]]], ['u6', [[51.2, 9.4, -27], [48.8, 9.8, -28.8], [46.4, 10.3, -30.2], [44, 10.7, -31.2]]], ['us', [[28.4, 10.2, -29.4], [25.6, 9.3, -27.4], [22.8, 8.4, -25.4], [20, 7.5, -23.4], [17.2, 6.6, -21.4], [14.4, 5.7, -19.4], [11.8, 4.8, -17.4], [9.4, 3.9, -15.2], [7, 2.9, -12.8]]], ['u1geheim', [[10, 2.2, -6.8], [12.8, 2.5, -6], [15.6, 2.8, -4.8], [18.4, 3, -3.2], [21, 3.2, -1.2], [23.6, 3.4, 1], [26, 3.5, 3.4]]]];
+export const open3 = (q, S) => !q.na || q.na.some((n) => S[n]?.af) || q.id === 'u3' && !!S.u1?.geheim, brugOpen3 = (id, S) => id === 'u1geheim' ? !!S.u1?.geheim : !!S[id]?.af;
+Object.assign(DING, {
+  /// Hier ligt de opwindsleutel: hang hem op je rug, en je kunt jezelf opwinden.
+  sleutelplek: { maak(K, d) { d.bereik = 2; K.R.bij({ x: d.x, z: d.z, y0: d.y, y1: d.y + .9, r: .7, ding: d, los: true }); }, begin: () => ({ t: -9 }), raak(K, d, P) { if (P.b.wind || abs(P.b.y - d.y) > 2.4 || hypot(P.b.x - d.x, P.b.z - d.z) > 1.7) return; d.s.t = K.t; K.kracht(P, 'wind'); } },
+});
+export function maakKaart3(S, bij = null, vers = {}) {
+  const w = bij && REIS3.find((q) => q.id === bij);
+  return { naam: ['De Uurwerkhoogte', 'Clockwork Heights'], nr: ['Wereld 3', 'World 3'], wereld: 'uur', kaart: true, lied: 'kaart', wolken: -13, dicht: false, begin: w ? [w.x - .2, w.y + .3, w.z + 2.6, 0] : [-3, 1.8, -3.4, H], onder: -16,
+    oog: [[-6, 1.8, -5, .94], [4, 1.8, -2, .97], [16, 2.6, 6, 1], [32, 3.6, 8, 1.03], [47, 4.6, 1, 1.04], [62, 6, -7, 1.06], [57, 9, -23, 1.03], [36, 11, -32, .98], [18, 7, -22, .95]].map(([x, y, z, h]) => ({ x, y, z, h: PI * h, k: .56, a: 19 })),
+    grond: [e(.6, -4.6, 1.8, 7.4, 6.4, { d: 9, rond: 4 }), r(16, 6, 2.6, 5, { d: 9 }), r(32, 8, 3.6, 5.2, { d: 9 }), r(47, 1.2, 4.6, 5, { d: 10 }), r(40, -14, 8, 5.2, { d: 13 }), r(62, -7, 6, 5.2, { d: 11 }), r(57, -24, 9, 5.4, { d: 14 }), e(36, -33, 11, 6.4, 5.8, { d: 15, rond: 3 }), r(24, -4.6, 6.4, 1.7, { d: 7 })],
+    dingen: [{ n: 'reis', x: -4.6, y: 1.8, z: -7.2, naar: 2 }, { n: 'klokkentoren', x: 14, y: -9, z: -42 }, { n: 'klokkentoren', x: 76, y: -7, z: -42, maat: 1.15 },
+      // de draaimolen in het midden, met een slinger en een klein rad ernaast
+      { n: 'werk', id: 'a', dir: 1 }, { n: 'tandrad', werk: 'a', maat: 'l', x: 26.4, y: 5.6, z: -13, pal: [0, 1, 2].map((q) => ({ a: q * PI * 2 / 3, rr: 3.6, hx: .5, hz: .5, h: 1.2 })) }, { n: 'tandrad', werk: 'a', maat: 's', om: -1, x: 32.4, y: 6.8, z: -6.4 },
+      ...(OPEN4 && S.us?.af ? [{ n: 'reis', x: 41, y: 11, z: -34.6, naar: 4 }] : []), ...(S.us?.af ? [{ n: 'sleutelplek', x: 1.4, y: 1.8, z: -8.2 }, { n: 'bord', x: 3.8, y: 1.8, z: -8.4, h: -.2, tekst: ['Hang de sleutel op je rug. Blijf dan gebukt staan tot hij vol is, en spring!', 'Hang the key on your back. Then stay down until it is fully wound, and jump!'] }, { n: 'bord', x: -1.6, y: 1.8, z: -9.2, h: .2, tekst: ['In elk level hangt een gouden noot, hoger dan je ooit kon springen.', 'A golden note hangs in every level, higher than you could ever jump.'] }] : []),
+      ...REIS3.map((q) => ({ n: 'ingang', ...q, open: open3(q, S), af: !!S[q.id]?.af, klok: S[q.id]?.klok || [0, 0, 0], noot: !!S[q.id]?.noot, geheim: !!S[q.id]?.geheim, tijd: S[q.id]?.tijd })), ...BRUG3.map(([id, bladen]) => ({ n: 'brug', id, bladen, open: brugOpen3(id, S) && !vers[id] })), { n: 'dauw', x: 24, y: 7.4, z: -4.6 }],
+    beesten: [{ n: 'tikkever', x: 14, z: 4, h: H }, { n: 'tikkever', x: 34, z: 5.6, h: 0 }, { n: 'tikkever', x: 60, z: -4.6, h: H }, { n: 'trommelaar', x: 43, y: 8, z: -11, h: 0, ver: 3 }, { n: 'zandloper', x: 60, y: 9, z: -26, h: 0, ver: 6, duur: 5 }],
+    zaden: [...kring(26.4, 6.4, -13, 4.8, 10), ...kring(32.4, 7.6, -6.4, 1.5, 5), ...kring(24, 7.2, -4.6, 1, 5), ...rij([49.6, 9.4, -26], [46, 11.4, -30.4], 3)], deco: [], route: [] };
+}
