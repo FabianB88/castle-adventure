@@ -1,0 +1,42 @@
+// De gangen: portretten van de bewoners (noord), vier seizoenen (west) en vitrines met vreemde vondsten (oost). Wat waar staat komt uit gereedschap/kamervorm.py.
+import { LIJST } from './bewoners-lijst.js';
+/// Wat er onder een portret staat.
+const PORTRET = {
+  mos: [['Mos. Heeft drie dagen stilgezeten. Het vogelnestje was niet van de schilder.', 'Moss. Sat still for three days. The bird’s nest was not the painter’s idea.']], pruim: [['Oma Pruim. De taart op het doek is echt. Ruik maar.', 'Granny Plum. The pie on the canvas is real. Smell it.']], sprokkel: [['Sprokkel. Dit is poging zeven. De andere zes zijn ontploft.', 'Twigg. This is attempt seven. The other six exploded.']],
+  krul: [['Krul. Las tijdens het poseren vier boeken uit.', 'Curl. Finished four books while posing.']], pekel: [['Kapitein Pekel, vlak voor zijn beroemde reis naar de vijver.', 'Captain Pickle, just before his famous voyage to the pond.']], fladder: [['Fladder. De schilder moest erachteraan rennen.', 'Flutter. The painter had to run along behind.']],
+  tint: [['Tint. Heeft de lijst zelf uitgezocht, en de muur ook.', 'Tint. Chose the frame. And the wall.']], kluit: [['Graaf van Kluit, met zijn mooiste wortel. Die is inmiddels op.', 'Count Diggory of Clod with his finest carrot. It has since been eaten.']], gloor: [['Gloor. Geschilderd om drie uur ’s nachts, op haar verzoek.', 'Glimmer. Painted at three in the morning, at her request.']],
+  rits: [['Rits. Let op de snelheidsstrepen. Die heeft niemand erbij geschilderd.', 'Zip. Note the speed lines. Nobody painted those.']], kei: [['Kei. Vindt dit het mooiste schilderij van de wereld. Komt elke dag kijken.', 'Pebble. Thinks this is the best painting in the world. Visits it daily.']],
+};
+/// Wat er op het bordje van een vitrine staat.
+const VONDST = {
+  ei: [['Ei van iets groots. Gevonden in de keuken. Niet gaan zitten.', 'Egg of something big. Found in the kitchen. Do not sit on it.'], ['Het tikte net. Of was jij dat?', 'It just knocked. Or was that you?']], schip: [['Het schip van kapitein Pekel. Ware grootte, zegt hij.', 'Captain Pickle’s ship. Actual size, he says.']], vogel: [['Opwindvogel. Zingt één liedje. Iedereen kent het nu.', 'Wind-up bird. Knows one song. So does everyone else by now.']],
+  vleugel: [['Vleugel voor muizen. Zij zeggen dat hij vals klinkt.', 'Grand piano for mice. They say it is out of tune.']], badkuip: [['Bad van de kleinste koning ooit. Hij waste zich zelden.', 'Bath of the smallest king ever. He rarely used it.']], troon: [['Troon van diezelfde koning. Zat ook niet lekker.', 'Throne of that same king. Not comfortable either.']],
+  globe: [['Wereldbol van een andere wereld. Wij staan er niet op.', 'Globe of some other world. We are not on it.']], telescoop: [['Telescoop om iets heel dichtbij te bekijken.', 'Telescope for looking at things very close by.']],
+};
+export function gangwerk({ W, K, R, pt, zitjes }) {
+  const T = W.T, platen = [], glas = [], kijkjes = [];
+  const DOE = {
+    portret(S, wie, k, x, z, y, h) { const s = 1.3; S.zet('portret' + k, x, y, z, h, s, s, s); platen.push({ wie, x, y: y + 1.05 * s, z, h, s, rond: k === 1 }); const [px, pz] = pt(x, z, h, 0, 1.5); kijkjes.push({ x: px, y: y - 1.3, z: pz, r: 1.5, L: PORTRET[wie], n: 0 }); },
+    slinger(S, k, x, z, y, h) { S.zet('slinger' + k, x, y, z, h); },
+    seizoen(S, k, x, z, y, h) { S.zet('seizoen' + k, x, y, z, h); R.rond(x, z, .78, y + (k === 2 ? .7 : 1.9), { y0: y, vorm: true }); },
+    gangbank(S, x, z, y, h) { S.zet('gangbank', x, y, z, h); const q = Math.abs(Math.sin(h)) > .7; R.blok(x, z, q ? .74 : 2.5, q ? 2.5 : .74, y + .62, { y0: y }); for (const u of [-.6, .6]) { const [px, pz] = pt(x, z, h, u, .02); zitjes.push({ x: px, y: y + .5, z: pz, h }); } },
+    vitrine(S, wat, x, z, y, h) { const eigen = { ei: 0, schip: 1, vogel: 2 }[wat]; S.zet('vitrine' + (eigen ?? 3), x, y, z, h); R.rond(x, z, .64, y + 1.95, { y0: y, vorm: true }); glas.push([x, y + .94, z]);
+      if (eigen === undefined && K[wat]) { const b = new T.Box3().setFromObject(K[wat]), m = b.getSize(new T.Vector3()), c = b.getCenter(new T.Vector3()), s = Math.min(.78 / Math.hypot(m.x, m.z), .72 / m.y), [px, pz] = pt(x, z, h, -c.x * s, -c.z * s); S.zet(wat, px, y + .96 - b.min.y * s, pz, h, s, s, s); }
+      kijkjes.push({ x, y, z, r: 1.75, L: VONDST[wat], n: 0 }); },
+  };
+  /// De doeken in één keer: alle portretten op één vel, en één tekenopdracht voor de hele gang.
+  const af = () => {
+    if (platen.length) { const kol = 4, rij = Math.ceil(platen.length / kol), B = 256, H = 320, vel = Object.assign(document.createElement('canvas'), { width: kol * B, height: rij * H }), c = vel.getContext('2d'), tex = new T.CanvasTexture(vel); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8; const P = [], U = [], N = [], I = [], C = [];
+      platen.forEach((q, i) => { const x0 = i % kol * B, y0 = Math.floor(i / kol) * H, w = LIJST.find((b) => b.id === q.wie), kleur = w?.kleur || '#7a6ae0', verf = () => { c.save(); c.beginPath(); c.rect(x0, y0, B, H); c.clip(); const g = c.createRadialGradient(x0 + B / 2, y0 + H * .42, 20, x0 + B / 2, y0 + H * .5, H * .72); g.addColorStop(0, '#fff2cf'); g.addColorStop(.35, kleur); g.addColorStop(1, '#1d1740'); c.fillStyle = g; c.fillRect(x0, y0, B, H); c.globalAlpha = .13; for (let a = 0; a < 90; a++) { c.strokeStyle = a % 2 ? '#fff' : '#120c30'; c.lineWidth = 3 + a % 5; c.beginPath(); const px = x0 + (a * 71) % B, py = y0 + (a * 113) % H; c.moveTo(px, py); c.quadraticCurveTo(px + 22, py - 12, px + 46, py + 5); c.stroke(); } c.globalAlpha = 1; };
+        verf(); c.restore(); const im = new Image(); im.onload = () => { verf(); const s = Math.min(B * .98 / im.width, H * .9 / im.height); c.shadowColor = '#0008'; c.shadowBlur = 16; c.drawImage(im, x0 + (B - im.width * s) / 2, y0 + H - im.height * s - 4, im.width * s, im.height * s); c.restore(); tex.needsUpdate = true; }; im.src = `beeld/bewoners/${q.wie}.webp?v=${window.VERSIE || ''}`;
+        const n = P.length / 3, b = .665 * q.s, h = .815 * q.s, co = Math.cos(q.h), si = Math.sin(q.h), zetP = (u, v, tu, tv) => { P.push(q.x + u * co + .06 * si, q.y + v, q.z - u * si + .06 * co); N.push(si, 0, co); U.push((x0 + tu * B) / vel.width, 1 - (y0 + (1 - tv) * H) / vel.height); C.push(1, 1, 1); };
+        if (q.rond) { zetP(0, 0, .5, .5); for (let a = 0; a <= 36; a++) { const k = Math.cos(a * Math.PI / 18), m = Math.sin(a * Math.PI / 18); zetP(b * 1.06 * k, h * 1.06 * m, .5 + .5 * k, .5 + .5 * m); } for (let a = 1; a <= 36; a++) I.push(n, n + a, n + a + 1); } else { zetP(-b, -h, 0, 0); zetP(b, -h, 1, 0); zetP(b, h, 1, 1); zetP(-b, h, 0, 1); I.push(n, n + 1, n + 2, n, n + 2, n + 3); } });
+      const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setAttribute('color', new T.Float32BufferAttribute(C, 3)); G.setIndex(I); const m = new T.Mesh(G, new T.MeshStandardMaterial({ map: tex, roughness: .62 })); m.name = 'portretdoek'; m.receiveShadow = true; W.S.add(m); }
+    if (glas.length) { const L = [new T.Vector2(.5, 0), new T.Vector2(.5, .52)]; for (let i = 1; i <= 10; i++) L.push(new T.Vector2(.5 * Math.cos(i * Math.PI / 20), .52 + .46 * Math.sin(i * Math.PI / 20))); const o = new T.InstancedMesh(new T.LatheGeometry(L, 28), new T.MeshStandardMaterial({ color: '#dff2ff', transparent: true, opacity: .2, roughness: .04, metalness: .1, depthWrite: false, side: T.DoubleSide }), glas.length), M = new T.Matrix4(); glas.forEach(([x, y, z], i) => o.setMatrixAt(i, M.makeTranslation(x, y, z))); o.name = 'stolp'; o.frustumCulled = false; o.renderOrder = 2; W.S.add(o); } };
+  return { DOE, af, kijkjes };
+}
+/// Bekijken wat er hangt of staat: het bordje boven je hoofd en op je telefoon. Nog een keer drukken geeft de volgende regel.
+export const maakBekijk = (L, geluid) => {
+  const bij = (s) => { if (s.b.zit || s.plaats || s.zegt || !s.b.grond) return null; const p = s.b.p; let best = null, m = 1; for (const q of L) { if (Math.abs(p.y - q.y) > 1.2) continue; const a = Math.hypot(p.x - q.x, p.z - q.z) / q.r; if (a < m) { m = a; best = q; } } return best; };
+  return { hier: (s) => bij(s) && { tekst: ['Bekijk', 'Take a look'], kan: true, knop: ['Bekijk', 'Look'] }, gebruik(s) { const q = bij(s); if (!q) return false; s.zegt = { t: 5.5, tekst: q.L[q.n++ % q.L.length] }; geluid?.('klik'); return true; } };
+};

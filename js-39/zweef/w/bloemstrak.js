@@ -1,0 +1,14 @@
+// Wereld 1, de baas: Meneer Strak. Zijn tuin is recht, kaal en geknipt. Dat lossen we op.
+import { e, r, rij, boog, knop } from '../bouwtaal.js';
+const { PI } = Math, H = PI / 2, X = 56, G = { verf: 'gazon', kaal: true }, haag = (x, z, hx, hz) => e(x, z, 3.3, hx, hz, { d: 2.4, rond: .3, verf: 'haag', kaal: true, wortel: 0 });
+export default { naam: ['Meneer Strak', 'Mister Neat'], wereld: 'bloem', begin: [-4, 0, 1, H], tijd: 160, lied: 'baas', wolken: -10, onder: -12,
+  arena: { x: X, z: 0, y: 2, r: 17.5, h: PI * .9, k: .56, a: 22, ruim: 6 },
+  oog: [{ x: -7, y: 0, z: 0, h: PI * .8, k: .36, a: 14 }, { x: 14, y: 1, z: 0, h: PI * .76, k: .38, a: 16 }, { x: 31, y: 2, z: 0, h: PI * .8, k: .44, a: 18 }, { x: X, y: 2, z: 0, h: PI * .9, k: .56, a: 22 }],
+  grond: [e(1, 0, 0, 9, 6.6, { d: 5, rond: 4 }), e(15.4, -2.4, 1, 2.2, 2.2, { d: 5, rond: .5, ...G }), e(21.6, 2, 2, 2.2, 2.2, { d: 6, rond: .5, ...G }), e(31, 0, 2, 5.4, 5, { d: 6, rond: .6, ...G }), e(X, 0, 2, 14.6, 10, { d: 8, rond: .8, wortel: 6, ...G }), e(38.9, 0, 2, 3, 2, { d: 3, rond: .4, ...G }),
+    haag(X, -9.5, 14.2, .5), haag(X, 9.5, 14.2, .5), haag(X + 14.1, 0, .5, 9), haag(X - 14.1, -5.8, .5, 3.6), haag(X - 14.1, 5.8, .5, 3.6)],
+  dingen: [{ n: 'bord', x: -.6, y: 0, z: -4.4, h: -.2, tekst: ['Verboden te bloeien! Getekend: Meneer Strak', 'No blooming allowed! Signed: Mister Neat'] }, { n: 'wacht', x: 31, y: 2, z: 3.4, h: H }, { n: 'bord', x: 34.4, y: 2, z: -3.6, h: -.2, tekst: ['Zit zijn schaar vast? Spring op zijn hoofd! En knoppen, daar struikelt hij over.', 'Are his shears stuck? Jump on his head! And he trips over blooming buds.'] },
+    { n: 'strak', x: X + 3, y: 2, z: 0 }, ...[[-7.6, -4.6], [7.6, -4.6], [-7.6, 4.6], [7.6, 4.6]].map(([x, z]) => knop(X + x, 2, z, { duur: 14 })), { n: 'doel', x: X + 3, y: 3.3, z: 0, wacht: true }, { n: 'dauw', x: X, y: 3, z: -7.6 }, { n: 'dauw', x: X, y: 3, z: 7.6 }],
+  beesten: [{ n: 'bolletje', x: 5, z: 1, h: -H }],
+  zaden: [...rij([-2, .8, 1], [7, .8, 0], 6), ...boog([9.6, 1.4, -.6], [15.4, 2.2, -2.4], 3, 1.6), ...boog([17, 2.4, -1.4], [21.6, 3.2, 2], 3, 1.6), ...rij([27, 2.8, -3.6], [35, 2.8, -3.6], 5), ...rij([27, 2.8, 3.6], [35, 2.8, 3.6], 5), ...rij([X - 11, 2.8, -7.4], [X + 11, 2.8, -7.4], 10), ...rij([X - 11, 2.8, 7.4], [X + 11, 2.8, 7.4], 10)],
+  deco: [['tulp', -5.6, 0, -4, .4, .9], ['varen', -4, 0, 5, 0, .9], ['klokje', 5.6, 0, -4.8, 1, .9], ['madelief', 7, 0, 4.6, 1, .8], ['vormhaag', 27, 2, -4, 0, 1], ['vormhaag', 27, 2, 4, 1, 1], ['vormhaag', X - 12.2, 2, -7.8, 0, 1.15], ['vormhaag', X + 12.2, 2, -7.8, 1, 1.15], ['vormhaag', X - 12.2, 2, 7.8, 2, .9], ['vormhaag', X + 12.2, 2, 7.8, 3, .9]],
+  route: [[7, 0, 0], [15.4, 1, -2.4], [21.6, 2, 2], [31, 2, 0], [38.9, 2, 0], [X - 8, 2, 0], [X + 3, 3.3, 0, 'baas']], zij: { klok0: [], klok1: [], klok2: [], geheim: [] } };

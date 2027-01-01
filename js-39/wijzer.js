@@ -1,0 +1,18 @@
+// De wegwijzer: in elk beeld een klein bordje dat naar het doel van nu wijst, met wie of wat het is en hoe ver nog. Is het doel in beeld, dan hangt het erboven; anders schuift het naar de rand en wijst het de kant op die je uit moet.
+import { t as tx } from './taal.js'; import { klem, naar } from './basis.js';
+const STIJL = `.wijzer{position:absolute;left:0;top:0;display:flex;align-items:center;gap:.45em;padding:.28em .8em .32em .4em;border-radius:999px;background:#141a48d9;border:2px solid #ffc53d;color:#fff6e0;font:800 clamp(13px,1.02vw,22px)/1.1 Nunito,sans-serif;white-space:nowrap;opacity:0;transition:opacity .35s;pointer-events:none;z-index:2;will-change:transform}.wijzer.aan{opacity:.78}.wijzer.aan.nieuw{opacity:1}
+.wijzer svg{width:1.35em;height:1.35em;flex:none;fill:#ffc53d}.wijzer.hier svg{display:none}.wijzer img{width:1.9em;height:1.9em;object-fit:contain;margin:-.3em 0;display:none}.wijzer.hier img{display:block}.wijzer b{font-weight:900;color:#ffd97a;font-variant-numeric:tabular-nums}`;
+/// doel(s) geeft { x, y, z, naam: [nl, en], n?: bewoner } of null. mag(s) zegt of er nu plek is voor een wijzer.
+export function maakWijzer(W, doel, mag) {
+  const st = document.createElement('style'); st.textContent = STIJL; document.head.append(st); const V = new W.T.Vector3(), mens = new Map();
+  const maak = (v) => { const e = document.createElement('div'); e.className = 'wijzer'; e.innerHTML = '<svg viewBox="0 0 24 24"><path d="M21 12 5 20.500l3.600-8.500L5 3.500z"/></svg><img alt=""><span></span><b></b>'; v.append(e); return { e, pijl: e.children[0], kop: e.children[1], naam: e.children[2], ver: e.children[3], x: 0, y: 0, wie: '', nieuw: 0, was: '' }; };
+  return {
+    /// Eén beeld: v = het vak op het scherm, C = zijn camera, s = de speler van wie we het doel wijzen, b en h = de maat van het vak.
+    beeld(v, C, s, b, h, dt) { let q = mens.get(v); if (!q) mens.set(v, q = maak(v)); const d = s && !(s.zegt?.t > 0) /* een berichtje aan jou gaat voor */ && mag(s) ? doel(s) : null, af = d ? Math.hypot(d.x - s.b.p.x, d.z - s.b.p.z) + Math.abs(d.y - s.b.p.y) * .6 : 0, aan = !!d && af > 6; q.e.classList.toggle('aan', aan); if (!aan) { q.stil = true; return; }
+      const wie = d.n?.id || '', naam = tx(d.naam || ['', '']); if (naam + wie !== q.was) { q.was = naam + wie; q.nieuw = 7; q.naam.textContent = naam; q.kop.src = wie ? `beeld/bewoners/${wie}.webp` : 'beeld/spul/bed0.webp'; } q.nieuw -= dt; q.e.classList.toggle('nieuw', q.nieuw > 0); const m = `${Math.round(af)} m`; if (q.ver.textContent !== m) q.ver.textContent = m;
+      V.set(d.x, d.y + (d.n ? 2.1 * (d.n.q?.maat || 1) : 1.6), d.z).applyMatrix4(C.matrixWorldInverse); const achter = V.z > -.3, rx = V.x; if (!achter) V.applyMatrix4(C.projectionMatrix); const px = achter ? (rx < 0 ? -9 : 9) : V.x, py = achter ? 0 : V.y, hier = !achter && Math.abs(px) < .86 && Math.abs(py) < .72; q.e.classList.toggle("hier", hier);
+      const bw = q.e.offsetWidth, bh = q.e.offsetHeight; let x = klem((px + 1) / 2, 0, 1) * b, y = hier ? (1 - py) / 2 * h - bh : h * .42; x = klem(x, bw / 2 + b * .02, b * .98 - bw / 2); /* niet over je eigen naam heen: vlak voor je hangt hij hoger */ y = klem(y, h * .16, hier && Math.abs(x / b - .5) < .16 ? h * .24 : h * .74); if (q.stil) { q.x = x; q.y = y; q.stil = false; } q.x = naar(q.x, x, dt, 9); q.y = naar(q.y, y, dt, 9);
+      if (!hier) { const links = px < 0; q.pijl.style.transform = links ? 'rotate(180deg)' : ''; q.e.style.flexDirection = links ? 'row' : 'row-reverse'; } else q.e.style.flexDirection = 'row'; q.e.style.transform = `translate(-50%,0) translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`; },
+    weg(v) { const q = mens.get(v); if (q) { q.e.classList.remove('aan'); q.stil = true; } },
+  };
+}

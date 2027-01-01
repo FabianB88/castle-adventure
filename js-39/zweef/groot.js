@@ -1,0 +1,38 @@
+// De Zwevende Werelden: de grote dingen. Een moederknop die een heel eiland optilt, een plek voor twee, een storm die je achternazit, en een cocon om in te klimmen.
+// Zelfde afspraken als dingen.js: platte toestand, alles rekent met de tijd en met waar de spelers staan.
+import { DING, snelheidVoor } from './dingen.js'; import { stuiter, DT } from './loop.js'; import { kromme } from './spoor.js';
+const { hypot, sin, cos, atan2, min, max, abs, PI } = Math, klem = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, zacht = (q) => q * q * (3 - 2 * q);
+/// De moederknop: wek de vier knoppen op haar rand, en het hele eiland vouwt open en stijgt door de wolken.
+/// De kleuren van de vier tonen, van laag naar hoog.
+export const TONEN = ['#ff5c9e', '#ff9d2e', '#46a8ff', '#a06bff'];
+export const WEK = 1.9, moederHoogte = (d, t) => { const s = d.s; if (s.t0 < 0) return 0; const u = zacht(klem((t - s.t0 - WEK) / d.duur)); return d.hoog * (s.neer >= 0 ? 1 - zacht(klem((t - s.neer) / 4)) : u); };
+/// Waar trede i van de cocon is op tijd t.
+export const trede = (d, i, t, uit = {}) => { const s = d.s, a = (d.a0 || 0) + i * d.hoekje + d.draai * max(0, t - s.t0), R = d.r + 1.05; uit.x = d.x + sin(a) * R; uit.z = d.z + cos(a) * R; uit.y = d.y + 1.15 + i * d.stap_; uit.h = a; return uit; };
+const PL = { x: 0, y: 0, z: 0, h: 0 };
+Object.assign(DING, {
+  moeder: { altijd: true, maak(K, d) { d.r ??= 9.5; d.hoog ??= 26; d.duur ??= 9; d.wakker ??= 11; d.ver = 300; d.p = [0, 1, 2, 3].map((i) => { const a = i * PI / 2 + PI / 4; return [sin(a) * d.r * .74, cos(a) * d.r * .74]; }); d.o = K.R.bij({ x: 0, z: 0, y0: -3.4, y1: 0, r: d.r, ding: d, los: true, baan: (t) => { PL.x = d.x; PL.y = d.y + moederHoogte(d, t); PL.z = d.z; PL.h = 0; return PL; } }); },
+    begin: () => ({ p0: -1, p1: -1, p2: -1, p3: -1, t0: -1, neer: -1, boven: 0, nodig: 0 }),
+    /// Elke knop moet je zelf stampen. Wie precies op tijd stampt, midden op het eiland, wekt ze alle vier.
+    golf(K, d, af, dy, r, wie, nat, x, z) { const s = d.s; if (s.t0 >= 0 || dy > 3) return; d.p.forEach(([px, pz], i) => { if (hypot(d.x + px - x, d.z + pz - z) > r * .47) return; const oud = s['p' + i]; s['p' + i] = K.t; if (oud < 0) K.meld('moederknop', { d, P: wie, i, n: [0, 1, 2, 3].filter((k) => s['p' + k] >= 0).length, x: d.x + px, y: d.y, z: d.z + pz }); }); if ([0, 1, 2, 3].every((k) => s['p' + k] >= 0)) { s.t0 = K.t; K.meld('moederwakker', { d, P: wie }); } },
+    stap(K, d) { const s = d.s; if (s.t0 < 0) { for (let i = 0; i < 4; i++) if (s['p' + i] >= 0 && K.t - s['p' + i] > d.wakker) { s['p' + i] = -1; K.meld('moederdicht', { d, i }); } return; } const a = K.t - s.t0 - WEK; if (a > d.duur && !s.boven) { s.boven = 1; K.meld('moederboven', { d }); }
+      // staat er niemand op en wacht er beneden nog iemand, dan zakt ze weer en kan het opnieuw
+      if (s.neer < 0 && a > d.duur + 1) { let op = 0, laag = 0; for (const P of K.spelers) if (K.actief(P) && !P.klaar) { if (P.b.y > d.y + d.hoog * .7) op = 1; else if (hypot(P.b.x - d.x, P.b.z - d.z) < 60) laag = 1; } s.nodig = laag && !op ? s.nodig + DT : 0; if (s.nodig > 2.5) s.neer = K.t; } if (s.neer >= 0 && K.t - s.neer > 4.4) Object.assign(s, this.begin(d)); } },
+  /// Een plek voor twee: twee bloemen die samen een akkoord zingen. Alleen zie je hem, met een vriend krijg je hem open.
+  duo: { blijft: true, altijd: true, maak(K, d) { d.ver = 80; d.tekst ??= ['Dit lied heeft twee stemmen nodig. Ga er allebei op staan.', 'This song needs two voices. Stand on one each.']; d.x = (d.a[0] + d.b[0]) / 2; d.y = (d.a[1] + d.b[1]) / 2; d.z = (d.a[2] + d.b[2]) / 2; d.o = [d.a, d.b].map(([x, y, z], i) => K.R.bij({ x, z, y0: y - .4, y1: y + .2, r: 1.15, ding: d, los: true, kant: i })); }, begin: () => ({ a: 0, b: 0, t: -1, n: 0 }),
+    stap(K, d) { const s = d.s, op = [0, 0]; let wie = null; for (const P of K.spelers) if (P.b.grond && P.b.op?.ding === d) { op[P.b.op.kant] = 1; wie = P; } if (op[0] && !s.a || op[1] && !s.b) K.meld('duotoon', { d, kant: op[0] && !s.a ? 0 : 1, P: wie }); s.a = op[0]; s.b = op[1]; if (s.t < 0 && wie && !(s.a && s.b)) { wie.bord = d; wie.bordT = K.t; } if (s.a && s.b && s.t < 0) { s.t = K.t; s.n = 0; for (const P of K.spelers) P.gezond = 3; K.meld('duo', { d }); } if (s.t >= 0 && s.n < 30 && K.t > s.t + .3 + s.n * .05) { s.n++; K.krijgZaad(1, null, d.x, d.y + 1.6, d.z); } } },
+  /// De stormbui: een front dat je achternazit. Hij wordt trager als hij vlakbij is en sneller als je ver weg bent, dus het blijft spannend maar nooit gemeen.
+  storm: { altijd: true, maak(K, d) { d.v ??= 5.6; d.ver = 900; d.x ??= d.x0; d.z ??= 0; d.y ??= 0; }, begin: (d) => ({ fase: 0, x: d.x0, t: 0, leeg: 0 }),
+    stap(K, d) { const s = d.s; s.t += DT; let voor = -1e9, laatst = 1e9; for (const P of K.spelers) { const x = P.b.x; if (!K.actief(P) || P.klaar || x < d.van || x < s.x - 5 && s.fase === 1) continue; voor = max(voor, x); laatst = min(laatst, x); }
+      if (s.fase === 0) { if (voor > d.van + 1.5 && voor < d.x1 - 6) { s.fase = 1; s.t = 0; s.x = d.x0; s.leeg = 0; K.meld('storm', { d }); } return; } if (s.fase === 2) { if (s.t > 2.4) { s.fase = 0; s.x = d.x0; } return; }
+      s.leeg = voor < -1e8 ? s.leeg + DT : 0; const ruim = laatst - s.x; s.x += d.v * (s.t < 1 ? .3 : ruim > 20 ? 2 : ruim > 13 ? 1.6 : ruim < 7 ? .8 : 1) * DT; if (s.x >= d.x1 || s.leeg > .8) { s.fase = 2; s.t = 0; K.meld('stormweg', { d }); return; }
+      for (const P of K.spelers) { const b = P.b; if (!K.actief(P) || P.klaar || b.x > s.x + .6 || b.x < s.x - 5 || b.x < d.van + 1) continue; if (K.raakt(P, b.x - 1, b.z)) { K.meld('stormraak', { P, d }); if (!P.bel && !P.dood) { b.vx = 12.5; b.vz *= .3; stuiter(b, 15, true); b.vast = .25; } } } } },
+  /// De cocon: de rups heeft zich ingesponnen. Hij draait rustig rond, met treden van blad. Sta je bovenop, dan breekt hij open.
+  cocon: { altijd: true, maak(K, d) { d.r ??= 2.6; d.treden ??= 11; d.hoekje ??= .74; d.stap_ ??= 1.42; d.draai ??= .34; d.ver = 200; d.hoog = 1.15 + d.treden * d.stap_; d.o = K.R.bij({ x: d.x, z: d.z, y0: d.y - 2, y1: d.y + d.hoog, r: d.r, ding: d, los: true, top: true }); d.t = Array.from({ length: d.treden }, (_, i) => K.R.bij({ x: 0, z: 0, y0: -.34, y1: 0, hx: 1.3, hz: 1.05, ding: d, los: true, baan: (t) => trede(d, i, t, PL) })); d.vl = K.bijDing({ n: 'vlinder', ...d.vlinder }); }, begin: () => ({ fase: 0, t0: 1e9, t: 0 }),
+    na(K, d) { const aan = d.s.fase === 2; d.o.aan = aan; for (const o of d.t) o.aan = aan; },
+    /// De rups roept dit als hij er is.
+    spin(K, d) { const s = d.s; if (s.fase) return; s.fase = 1; s.t = 0; K.meld('spint', { d }); },
+    stap(K, d) { const s = d.s; /* is er geen rups onderweg, dan begint hij zodra er iemand is */ if (!s.fase && (K.n & 31) === 0 && !K.dingen.some((q) => q.n === 'rups' && q.cocon && q.s.aan === 1) && K.spelers.some((P) => K.actief(P) && P.b.grond && hypot(P.b.x - d.x, P.b.z - d.z) < d.r + 5 && abs(P.b.y - d.y) < 3)) this.spin(K, d); if (!s.fase || s.fase > 2) return; s.t += DT; if (s.fase === 1) { for (const P of K.spelers) { const b = P.b, dx = b.x - d.x, dz = b.z - d.z, l = hypot(dx, dz) || 1; if (l < d.r + 2.2 && s.t > .6 && b.y < d.y + d.hoog && b.y > d.y - 2 && !P.bel) { b.vx = dx / l * 6; b.vz = dz / l * 6; if (b.grond) stuiter(b, 7, true); } } if (s.t > 1.6) { s.fase = 2; s.t0 = K.t; this.na(K, d); K.meld('cocon', { d }); } } else { const P = K.spelers.find((q) => q.b.grond && q.b.op === d.o); if (P) this.door(K, d, P); } },
+    /// Bovenop: hij breekt open. Of je er nu op springt of je aan de rand optrekt.
+    door(K, d, P) { d.s.fase = 3; d.s.t = 0; this.na(K, d); K.meld('cocondoor', { d, P }); d.vl.T.op(K, d.vl); } },
+});
+void snelheidVoor; void atan2; void abs; void kromme;

@@ -1,0 +1,15 @@
+// Gewelfrand: de wereld om de zalen heen. Zuilen van steen die uit de diepte komen, zodat je nooit in een leeg blauw vlak kijkt.
+// Achter een zaal staan ze hoog, aan de kant van de camera altijd lager dan de vloer: ze staan nooit voor een speler.
+const KX = Math.sin(.46), KZ = Math.cos(.46);
+export function maakRand(T, L, sf) {
+  const vak = [...L.V.values()], bezet = new Set(vak.map((e) => e.c + ',' + e.q)), buurt = new Map(); for (const e of vak) { const k = (e.c >> 3) + ',' + (e.q >> 3); if (!buurt.has(k)) buurt.set(k, []); buurt.get(k).push(e); }
+  const cs = vak.map((e) => e.c), qs = vak.map((e) => e.q), c0 = Math.min(...cs) - 9, c1 = Math.max(...cs) + 9, q0 = Math.min(...qs) - 9, q1 = Math.max(...qs) + 9, lijst = []; let zaad = 7; const r = () => (zaad = (zaad * 16807) % 2147483647) / 2147483647;
+  for (let q = q0; q <= q1; q += 2) for (let c = c0 + (q & 2 ? 1 : 0); c <= c1; c += 2) { const x = c * 2 + 1 + (r() - .5) * 1.1, z = q * 2 + 1 + (r() - .5) * 1.1, straal = 1.35 + r() * .75; let top = 1e9, dicht = 1e9;
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const e of buurt.get(((c >> 3) + a) + ',' + ((q >> 3) + b)) || []) { const dx = x - (e.c * 2 + 1), dz = z - (e.q * 2 + 1), m = Math.hypot(dx, dz), d = dx * KX + dz * KZ; if (m < dicht) dicht = m; if (m > 17) continue; top = Math.min(top, d > -1.6 ? e.h - 1.3 - r() * 1.6 : e.h + 1.4 + Math.min(2.4, -d * .22) + r() * 1.2); }
+    if (dicht < 2 + straal || dicht > 17 || top > 1e8 || bezet.has(c + ',' + q)) continue; lijst.push({ x, z, top, straal, k: r(), draai: r() * 6 }); }
+  const g = new T.Group(); if (!lijst.length) return g;
+  const vorm = new T.CylinderGeometry(.86, 1, 1, 7, 1); vorm.translate(0, -.5, 0); const P = vorm.attributes.position, K = new Float32Array(P.count * 3); for (let i = 0; i < P.count; i++) { const v = P.getY(i) > -.5 ? 1 : .3; K.fill(v, i * 3, i * 3 + 3); } vorm.setAttribute('color', new T.BufferAttribute(K, 3));
+  const zuil = new T.InstancedMesh(vorm.toNonIndexed(), new T.MeshLambertMaterial({ vertexColors: true, flatShading: true }), lijst.length), M = new T.Object3D(), basis = new T.Color(sf.diep), licht = new T.Color(sf.mist), k = new T.Color(); zuil.geometry.computeVertexNormals();
+  lijst.forEach((o, i) => { M.position.set(o.x, o.top, o.z); M.rotation.set(0, o.draai, 0); M.scale.set(o.straal, 15, o.straal); M.updateMatrix(); zuil.setMatrixAt(i, M.matrix); zuil.setColorAt(i, k.copy(basis).lerp(licht, .35 + o.k * .5).offsetHSL((o.k - .5) * .05, .04, .05 + o.k * .07)); }); zuil.receiveShadow = false; zuil.frustumCulled = false; g.add(zuil);
+  const sier = lijst.filter((o) => o.k > .8); if (sier.length) { const kris = new T.InstancedMesh(new T.OctahedronGeometry(.3), new T.MeshBasicMaterial({ color: sf.gloed || '#8fd8ff' }), sier.length); sier.forEach((o, i) => { M.position.set(o.x, o.top + .42, o.z); M.rotation.set(0, o.draai, .2); M.scale.set(.8, 1.7, .8); M.updateMatrix(); kris.setMatrixAt(i, M.matrix); }); kris.frustumCulled = false; g.add(kris); }
+  g.userData.ruim = () => { for (const o of g.children) { o.geometry.dispose(); o.material.dispose(); o.dispose?.(); } }; return g; }

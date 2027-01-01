@@ -1,0 +1,604 @@
+{
+ "naam": [
+  "De Klokkenzolder",
+  "The Clockwork Attic"
+ ],
+ "uitleg": "Losse zalen voor js/gewelfroute.js. Extra letters: u d l r lopende band, R draaiend rad (straal 3 m), q tijdklok, j springveer.",
+ "huid": "kz",
+ "zalenPerKeer": 5,
+ "sfeer": {
+  "mist": "#6a4a9a",
+  "diep": "#3a2a6a",
+  "lucht": "#ffe8d0",
+  "grond": "#a86ad0",
+  "zon": "#ffeccc",
+  "vuur": "#ffb84a",
+  "gloed": "#ffd76a"
+ },
+ "volk": {
+  "muis": {
+   "kost": 1.15,
+   "vanaf": 1,
+   "max": 4
+  },
+  "boek": {
+   "kost": 1.5,
+   "vanaf": 1,
+   "max": 3
+  },
+  "koekoek": {
+   "kost": 1.5,
+   "vanaf": 2,
+   "max": 3
+  },
+  "ketel": {
+   "kost": 1.6,
+   "vanaf": 2,
+   "max": 3
+  },
+  "doos": {
+   "kost": 1.9,
+   "vanaf": 3,
+   "max": 3
+  },
+  "wachter": {
+   "kost": 2.6,
+   "vanaf": 3,
+   "max": 2
+  }
+ },
+ "stukken": {
+  "strijd": [
+   {
+    "id": "speelgoed",
+    "naam": [
+     "De Speelgoedkamer",
+     "The Toy Room"
+    ],
+    "verf": {
+     "vloer": [
+      "#ffb8a0",
+      "#ffa488",
+      "#ffe28a"
+     ],
+     "muur": "#7ad0ff",
+     "patroon": "dam"
+    },
+    "muur": "nw",
+    "hoog": [
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222"
+    ],
+    "wat": [
+     "f..{}......f",
+     "............",
+     "..c......k..",
+     "............",
+     "............",
+     ".....R......",
+     "............",
+     "..k......c..",
+     "............",
+     "f..........p"
+    ],
+    "zeg": [
+     "Een opwindmuis racet drie keer. Dan is haar veer leeg: sla toe!",
+     "A wind-up mouse races three times. Then her spring runs down: strike!"
+    ],
+    "volk": {
+     "muis": 2.8,
+     "doos": 1.6
+    },
+    "noord": 8,
+    "west": 4,
+    "zuid": 2,
+    "oost": 7,
+    "spleet": 1
+   },
+   {
+    "id": "fabriek",
+    "naam": [
+     "De Bandenhal",
+     "The Belt Hall"
+    ],
+    "verf": {
+     "vloer": [
+      "#d8c8ff",
+      "#c8b4fa",
+      "#ffb070"
+     ],
+     "muur": "#ffb070",
+     "patroon": "rand"
+    },
+    "muur": "nw",
+    "hoog": [
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222"
+    ],
+    "wat": [
+     "f....{}....f",
+     "............",
+     ".rrrrrrrrrd.",
+     ".u........d.",
+     ".u..q.....d.",
+     ".u........d.",
+     ".u.....W..d.",
+     ".u........d.",
+     ".ulllllllll.",
+     "............",
+     "f..........p"
+    ],
+    "zeg": [
+     "De banden nemen je mee, en vijanden ook. Eén klap op de klok zet de tijd bijna stil.",
+     "The belts carry you along, and enemies too. One hit on the bell almost stops time."
+    ],
+    "volk": {
+     "ketel": 2,
+     "wachter": 1.6
+    },
+    "noord": 8,
+    "west": 0,
+    "zuid": 2,
+    "oost": 9,
+    "spleet": 9
+   },
+   {
+    "id": "bieb",
+    "naam": [
+     "De Vergeten Boekenzolder",
+     "The Forgotten Book Loft"
+    ],
+    "verf": {
+     "vloer": [
+      "#c8a8ff",
+      "#b894f8",
+      "#ffe0b0"
+     ],
+     "muur": "#ffd36a",
+     "patroon": "baan"
+    },
+    "muur": "nw",
+    "hoog": [
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222"
+    ],
+    "wat": [
+     "f....{}....f",
+     "............",
+     ".X..X..X..X.",
+     "............",
+     "............",
+     ".....q......",
+     "............",
+     ".X..X..X..X.",
+     "............",
+     "............",
+     "f..........p"
+    ],
+    "zeg": [
+     "Fladderboeken schudden letters naar je toe. Schuil achter de boekentorens!",
+     "Flutterbooks shake letters at you. Hide behind the towers of books!"
+    ],
+    "volk": {
+     "boek": 3
+    },
+    "noord": 9,
+    "west": 3,
+    "zuid": 2,
+    "oost": 5
+   },
+   {
+    "id": "slinger",
+    "naam": [
+     "De Raderkamer",
+     "The Gear Room"
+    ],
+    "verf": {
+     "vloer": [
+      "#ffe08a",
+      "#ffd062",
+      "#ff8a5a"
+     ],
+     "muur": "#58d8cc",
+     "patroon": "ring"
+    },
+    "muur": "nw",
+    "hoog": [
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222"
+    ],
+    "wat": [
+     "f....{}.....f",
+     ".............",
+     ".............",
+     "...R.....R...",
+     ".............",
+     ".............",
+     "......q......",
+     ".............",
+     ".Z.........Z.",
+     ".............",
+     "f...........p"
+    ],
+    "zeg": [
+     "De raderen draaien alles mee. Laat ze een wachter omdraaien en sla hem in de rug!",
+     "The gears turn everyone along. Let them spin a guard around and hit his back!"
+    ],
+    "volk": {
+     "wachter": 2.8
+    },
+    "noord": 10,
+    "west": 5,
+    "zuid": 3,
+    "oost": 4,
+    "spleet": 8
+   },
+   {
+    "id": "koekoeksnest",
+    "naam": [
+     "Het Koekoeksnest",
+     "The Cuckoo Nest"
+    ],
+    "verf": {
+     "vloer": [
+      "#a8f0dc",
+      "#8fe4cc",
+      "#ffe0b0"
+     ],
+     "muur": "#ff9ec4",
+     "patroon": "dam"
+    },
+    "muur": "nw",
+    "hoog": [
+     "  22222222  ",
+     " 2222222222 ",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     " 2222222222 ",
+     "  22222222  "
+    ],
+    "wat": [
+     "  f.{}...f  ",
+     " .......... ",
+     "..Z......Z..",
+     "............",
+     "......j.....",
+     "............",
+     "............",
+     "..Z......Z..",
+     " .......... ",
+     "  f......f  "
+    ],
+    "zeg": [
+     "Kijk naar de cirkel op de vloer: daar landt de koekoek. Daarna is ze even buiten adem.",
+     "Watch the circle on the floor: that is where the cuckoo lands. Then she is out of breath."
+    ],
+    "volk": {
+     "koekoek": 3
+    },
+    "noord": 7,
+    "west": 4,
+    "zuid": 3,
+    "oost": 5
+   },
+   {
+    "id": "keuken",
+    "naam": [
+     "De Stoomkeuken",
+     "The Steam Kitchen"
+    ],
+    "verf": {
+     "vloer": [
+      "#ffc8a0",
+      "#ffb888",
+      "#a8e8ff"
+     ],
+     "muur": "#ff8a70",
+     "patroon": "rand"
+    },
+    "muur": "nw",
+    "hoog": [
+     "444444444444",
+     "444444444444",
+     "4444^^444444",
+     "3333^^333333",
+     "333333333333",
+     "333333333333",
+     "333333^^3333",
+     "222222^^2222",
+     "222222222222",
+     "222222222222",
+     "222222222222"
+    ],
+    "wat": [
+     "f...{}.....f",
+     "...........p",
+     ".x.......x..",
+     "............",
+     "k..........k",
+     "..q..K......",
+     "............",
+     "...........x",
+     "W..........O",
+     ".....j......",
+     "f..........f"
+    ],
+    "zeg": [
+     "Heet water maakt de vloer nat. Bliksem op een plas raakt iedereen die erin staat!",
+     "Hot water makes the floor wet. Lightning on a puddle hits everyone standing in it!"
+    ],
+    "volk": {
+     "ketel": 3
+    },
+    "noord": 8,
+    "west": 0,
+    "zuid": 2,
+    "oost": 9
+   },
+   {
+    "id": "cadeaus",
+    "naam": [
+     "De Cadeauzolder",
+     "The Gift Loft"
+    ],
+    "verf": {
+     "vloer": [
+      "#ffd0e8",
+      "#ffb8dc",
+      "#8fe4cc"
+     ],
+     "muur": "#c8a0ff",
+     "patroon": "dam"
+    },
+    "muur": "nw",
+    "hoog": [
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222"
+    ],
+    "wat": [
+     "f...{}.....f",
+     "............",
+     ".k..c..k..k.",
+     "............",
+     "............",
+     ".k...q....k.",
+     "............",
+     ".c..k..k..c.",
+     "............",
+     "f..........f"
+    ],
+    "zeg": [
+     "Eén van die cadeautjes ademt... Pas op voor de bokshandschoen!",
+     "One of those presents is breathing... Mind the boxing glove!"
+    ],
+    "volk": {
+     "doos": 3
+    },
+    "noord": 8,
+    "west": 3,
+    "zuid": 2,
+    "oost": 6,
+    "spleet": 1
+   }
+  ],
+  "begin": {
+   "id": "voorhal",
+   "naam": [
+    "De Trapzolder",
+    "The Attic Stairs"
+   ],
+   "verf": {
+    "vloer": [
+     "#ffe0b0",
+     "#ffd094",
+     "#ff8a5a"
+    ],
+    "muur": "#58d8cc",
+    "patroon": "baan"
+   },
+   "muur": "nw",
+   "rust": true,
+   "noord": 3,
+   "open_": "keuze",
+   "start": [
+    4,
+    4
+   ],
+   "zeg": [
+    "Alle klokken lopen hier door elkaar, en niemand weet hoe laat het is. Sla op een steen om te kiezen hoe spannend het wordt.",
+    "Every clock up here tells a different time, and nobody knows which is right. Hit a stone to choose how exciting it gets."
+   ],
+   "hoog": [
+    "22222222",
+    "22222222",
+    "22222222",
+    "22222222",
+    "22222222",
+    "22222222"
+   ],
+   "wat": [
+    "f..{}..f",
+    "p......s",
+    "........",
+    "1.2..3.4",
+    "........",
+    "x......p"
+   ]
+  },
+  "rust": {
+   "id": "rust",
+   "naam": [
+    "De Theehoek",
+    "The Tea Corner"
+   ],
+   "verf": {
+    "vloer": [
+     "#ffd0e0",
+     "#ffbcd4",
+     "#ffe28a"
+    ],
+    "muur": "#ffb070",
+    "patroon": "ring"
+   },
+   "muur": "nw",
+   "rust": true,
+   "zuid": 2,
+   "oost": 2,
+   "noord": 2,
+   "uitgang": "baasdeur",
+   "open_": "duw",
+   "zeg": [
+    "Achter die deur tikt iets heel groots, en het mompelt: \"Te laat, te laat!\" De thee maakt je helemaal beter.",
+    "Something very big is ticking behind that door, muttering: \"Late, late!\" The tea heals you completely."
+   ],
+   "hoog": [
+    "222222",
+    "222222",
+    "222222",
+    "222222",
+    "222222"
+   ],
+   "wat": [
+    "f....f",
+    "......",
+    "x..F..",
+    "......",
+    "p....C"
+   ]
+  },
+  "geheim": {
+   "id": "geheim",
+   "naam": [
+    "Een geheime kamer!",
+    "A secret room!"
+   ],
+   "verf": {
+    "vloer": [
+     "#ffd36a",
+     "#ffc04a",
+     "#58d8cc"
+    ],
+    "muur": "#c88aff",
+    "patroon": "ring"
+   },
+   "muur": "nw",
+   "geheim": true,
+   "rust": true,
+   "vrij": true,
+   "oostin": 2,
+   "golven": [
+    {
+     "goud": 1
+    }
+   ],
+   "hoog": [
+    "222222",
+    "222222",
+    "222222",
+    "222222",
+    "222222"
+   ],
+   "wat": [
+    "X.c..X",
+    "......",
+    "...T..",
+    "......",
+    "p.C..p"
+   ]
+  },
+  "baas": {
+   "id": "baashal",
+   "naam": [
+    "De Wijzerplaat",
+    "The Clock Face"
+   ],
+   "verf": {
+    "vloer": [
+     "#fff0d0",
+     "#ffe2b0",
+     "#ff8a5a"
+    ],
+    "muur": "#58d8cc",
+    "patroon": "ring"
+   },
+   "muur": "nw",
+   "baas": "baltus",
+   "zuid": 6,
+   "hoog": [
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222"
+   ],
+   "wat": [
+    "X....{}....f.X",
+    "..............",
+    "..............",
+    "..............",
+    "..............",
+    "f............f",
+    "..............",
+    "..............",
+    "..............",
+    "..............",
+    "..............",
+    "f.b........b.f"
+   ]
+  }
+ }
+}

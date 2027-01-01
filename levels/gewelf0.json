@@ -1,0 +1,118 @@
+{
+ "naam": [
+  "De Drie Poorten",
+  "The Three Gates"
+ ],
+ "uitleg": "De keuzezaal. poorten: op = [kolom, rij] van het midden van de boog, naar = kelder uit js/gewelf.js.",
+ "sfeer": {
+  "mist": "#4a4a9a",
+  "diep": "#2e2e70",
+  "lucht": "#e8dcff",
+  "grond": "#8a7ad0",
+  "zon": "#fff0d8",
+  "vuur": "#ffb04a",
+  "gloed": "#c8a8ff"
+ },
+ "begin": [
+  8,
+  9
+ ],
+ "poorten": [
+  {
+   "op": [
+    4,
+    4
+   ],
+   "naar": "ijs",
+   "model": "gv_poort",
+   "baas": "gvbrok",
+   "kleur": [
+    "#4ab8ff",
+    "#c8f4ff"
+   ]
+  },
+  {
+   "op": [
+    9,
+    3
+   ],
+   "naar": "tuin",
+   "model": "tu_poort",
+   "baas": "tuzoem",
+   "kleur": [
+    "#5fd84a",
+    "#ffe25a"
+   ]
+  },
+  {
+   "op": [
+    14,
+    4
+   ],
+   "naar": "zolder",
+   "model": "gv_poort",
+   "baas": "",
+   "kleur": [
+    "#e08a3a",
+    "#ffd28a"
+   ]
+  }
+ ],
+ "zalen": [
+  {
+   "id": "poorten",
+   "naam": [
+    "De Drie Poorten",
+    "The Three Gates"
+   ],
+   "op": [
+    1,
+    1
+   ],
+   "verf": {
+    "vloer": [
+     "#c8b4ff",
+     "#b49cf8",
+     "#ffe28a"
+    ],
+    "muur": "#a890ff",
+    "patroon": "ring"
+   },
+   "muur": "nw",
+   "laag": "se",
+   "rust": true,
+   "zeg": [
+    "Kies een kelder: ga samen in een poort staan.",
+    "Choose a vault: step into a gate together."
+   ],
+   "hoog": [
+    "2222222222222222",
+    "2222222222222222",
+    "2222222222222222",
+    "2222222222222222",
+    "2222222222222222",
+    "2222222222222222",
+    "2222222222222222",
+    "2222222222222222",
+    "2222222222222222",
+    "2222222222222222",
+    "2222222222222222",
+    "2222222222222222"
+   ],
+   "wat": [
+    "f..............f",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    ".p............p.",
+    "................",
+    ".......{}.......",
+    "................",
+    "f..............f"
+   ]
+  }
+ ]
+}

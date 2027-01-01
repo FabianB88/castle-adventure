@@ -1,0 +1,18 @@
+// Je eigen kamer op je telefoon: het briefje van je nachtkastje, en de bel als er iemand voor je deur staat.
+import { t as tx } from './taal.js';
+const STIJL = `.kbrief,.kbel{position:absolute;z-index:40;left:50%;font-family:Nunito,sans-serif;color:#141a48;background:#fff6e0;border:3px solid #141a48;box-shadow:0 6px 0 #141a4844,inset 0 0 0 5px #ffe9b0}
+.kbrief{top:50%;width:min(30em,84vw);max-height:84vh;overflow:auto;box-sizing:border-box;transform:translate(-50%,-50%) rotate(-1deg);padding:20px 22px 16px;border-radius:10px;font-weight:800;font-size:18px;line-height:1.35;animation:kbrief .4s cubic-bezier(.2,1.5,.4,1)}@keyframes kbrief{from{transform:translate(-50%,40%) rotate(5deg) scale(.5);opacity:0}}
+.kbrief h3{margin:0 0 6px;font:700 1.15em Cinzel,serif;color:#8a4a10}.kbrief p{margin:0 0 10px}.kbrief small{display:block;font-size:.88em;color:#2f7a35}.kbrief button{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:14px;background:var(--k,#ffc53d);color:#141a48;font:800 18px Nunito,sans-serif}
+.kbel{top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;border-radius:18px;font-weight:800;font-size:18px;animation:kbel .5s cubic-bezier(.2,1.6,.4,1)}@keyframes kbel{from{transform:translate(-50%,-140%)}}.kbel svg{width:34px;height:34px;transform-origin:50% 10%;animation:klingel .5s 4 ease-in-out}@keyframes klingel{25%{transform:rotate(22deg)}75%{transform:rotate(-22deg)}}`;
+const BEL = '<svg viewBox="0 0 24 24"><path d="M12 2.2a1.6 1.6 0 0 1 1.6 1.6v.5c2.8.7 4.6 3 4.6 6v4.2l1.9 2.4v1.3H3.9v-1.3l1.9-2.4v-4.2c0-3 1.8-5.3 4.6-6v-.5A1.6 1.6 0 0 1 12 2.2z" fill="#ffc53d" stroke="#141a48" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="20.2" r="2" fill="#141a48"/></svg>';
+export function maakKamerTelefoon(T) {
+  const st = document.createElement('style'); st.textContent = STIJL; document.head.append(st); let brief = null, bel = null, klok = 0, AC = null;
+  /// Twee heldere tonen, als een klein koperen belletje.
+  const ding = () => { try { AC ||= new AudioContext(); for (const [f, d] of [[1318, 0], [1046, .28]]) for (const [m, v] of [[1, .2], [2.76, .07], [5.4, .03]]) { const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + d; o.frequency.value = f * m; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0004, t + 1.1 / m ** .5); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + 1.2); } } catch { /* geen geluid op deze telefoon: het kaartje en trillen blijven */ } };
+  const weg = () => { brief?.remove(); brief = null; };
+  return {
+    /// Zonder tekst: het briefje is dicht.
+    brief(d) { weg(); if (!d.kop) return true; brief = Object.assign(document.createElement('div'), { className: 'kbrief' }); const zet = (n, tekst) => { const e = document.createElement(n); e.textContent = tekst; brief.append(e); return e; }; zet('h3', tx(d.kop)); zet('p', tx(d.regel)); if (d.klein) zet('small', tx(d.klein)); zet('button', tx('Dicht', 'Close')).addEventListener('click', () => { weg(); T.zend({ t: 'briefdicht' }); }); document.body.append(brief); if (T.inst.tril) navigator.vibrate?.(40); return true; },
+    bel(d) { clearTimeout(klok); bel?.remove(); bel = Object.assign(document.createElement('div'), { className: 'kbel', innerHTML: BEL }); const e = document.createElement('span'); e.textContent = tx(`${d.van} staat voor je deur!`, `${d.van} is at your door!`); bel.append(e); document.body.append(bel); ding(); if (T.inst.tril) navigator.vibrate?.([90, 70, 90]); klok = setTimeout(() => { bel?.remove(); bel = null; }, 4500); return true; },
+  };
+}

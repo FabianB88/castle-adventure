@@ -1,0 +1,605 @@
+{
+ "naam": [
+  "De Verzonken Tuin",
+  "The Sunken Garden"
+ ],
+ "uitleg": "Losse zalen voor js/gewelfroute.js. hoog en wat: zie gewelf1.json. noord en west: kolom of rij van de uitgang (2 breed), zuid en oost: van de ingang. spleet: rij aan de oostkant waar de geheime kamer mag. volk: welke soorten hier vaker komen.",
+ "huid": "tu",
+ "zalenPerKeer": 5,
+ "sfeer": {
+  "mist": "#3a7a9a",
+  "diep": "#235a78",
+  "lucht": "#fff0c8",
+  "grond": "#6ab05a",
+  "zon": "#fff2c4",
+  "vuur": "#ffb84a",
+  "gloed": "#ffd76a"
+ },
+ "volk": {
+  "bij": {
+   "kost": 1,
+   "vanaf": 1,
+   "max": 5
+  },
+  "dauw": {
+   "kost": 1,
+   "vanaf": 1,
+   "max": 4
+  },
+  "distel": {
+   "kost": 1.4,
+   "vanaf": 2,
+   "max": 3
+  },
+  "rups": {
+   "kost": 2,
+   "vanaf": 2,
+   "max": 2
+  },
+  "krekel": {
+   "kost": 1.6,
+   "vanaf": 3,
+   "max": 2
+  },
+  "slak": {
+   "kost": 2.2,
+   "vanaf": 3,
+   "max": 2
+  }
+ },
+ "stukken": {
+  "begin": {
+   "id": "voorhal",
+   "naam": [
+    "De Tuinpoort",
+    "The Garden Gate"
+   ],
+   "verf": {
+    "vloer": [
+     "#fff2cf",
+     "#ffe0a8",
+     "#ff9ec4"
+    ],
+    "muur": "#ffd9a0",
+    "patroon": "baan"
+   },
+   "muur": "nw",
+   "rust": true,
+   "noord": 3,
+   "open_": "keuze",
+   "start": [
+    4,
+    4
+   ],
+   "zeg": [
+    "De bloemenklok staat al honderd dagen stil op twaalf uur. Niemand heeft geslapen! Sla op een steen om te kiezen hoe spannend het wordt.",
+    "The flower clock has been stuck at noon for a hundred days. Nobody has slept! Hit a stone to choose how exciting it gets."
+   ],
+   "hoog": [
+    "22222222",
+    "22222222",
+    "22222222",
+    "22222222",
+    "22222222",
+    "22222222"
+   ],
+   "wat": [
+    "f..{}..f",
+    "p......s",
+    "........",
+    "1.2..3.4",
+    "........",
+    "x......p"
+   ]
+  },
+  "rust": {
+   "id": "rust",
+   "naam": [
+    "Even in de schaduw",
+    "A Bit of Shade"
+   ],
+   "verf": {
+    "vloer": [
+     "#bdf08a",
+     "#a2e070",
+     "#fff2cf"
+    ],
+    "muur": "#ffe6b8",
+    "patroon": "ring"
+   },
+   "muur": "nw",
+   "rust": true,
+   "zuid": 2,
+   "oost": 2,
+   "noord": 2,
+   "uitgang": "baasdeur",
+   "open_": "duw",
+   "zeg": [
+    "Achter die deur zoemt iets heel groots, en het gaapt. De bron maakt je helemaal beter.",
+    "Something very big is buzzing behind that door, and it is yawning. The spring heals you completely."
+   ],
+   "hoog": [
+    "222222",
+    "222222",
+    "222222",
+    "222222",
+    "222222"
+   ],
+   "wat": [
+    "f....f",
+    "......",
+    "x..F..",
+    "......",
+    "p....C"
+   ]
+  },
+  "geheim": {
+   "id": "geheim",
+   "naam": [
+    "Een geheime kamer!",
+    "A secret room!"
+   ],
+   "verf": {
+    "vloer": [
+     "#ffd36a",
+     "#ffc04a",
+     "#ff8ab8"
+    ],
+    "muur": "#c88aff",
+    "patroon": "ring"
+   },
+   "muur": "nw",
+   "geheim": true,
+   "rust": true,
+   "vrij": true,
+   "oostin": 2,
+   "golven": [
+    {
+     "goud": 1
+    }
+   ],
+   "hoog": [
+    "222222",
+    "222222",
+    "222222",
+    "222222",
+    "222222"
+   ],
+   "wat": [
+    "X.c..X",
+    "......",
+    "...T..",
+    "......",
+    "p.C..p"
+   ]
+  },
+  "baas": {
+   "id": "baashal",
+   "naam": [
+    "De Slaapkamer van Zoemelien",
+    "The Bedroom of Hummeline"
+   ],
+   "verf": {
+    "vloer": [
+     "#ffe9a8",
+     "#ffd76a",
+     "#ff9ec4"
+    ],
+    "muur": "#ffc4dc",
+    "patroon": "ring"
+   },
+   "muur": "nw",
+   "baas": "zoem",
+   "zuid": 6,
+   "hoog": [
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222",
+    "22222222222222"
+   ],
+   "wat": [
+    "X....{}....f.X",
+    "..............",
+    "..Z........Z..",
+    "..............",
+    "..............",
+    "f............f",
+    "..............",
+    "..............",
+    "..............",
+    "..Z........Z..",
+    "..............",
+    "f.b........b.f"
+   ]
+  },
+  "strijd": [
+   {
+    "id": "kas",
+    "naam": [
+     "De Broeikas",
+     "The Greenhouse"
+    ],
+    "verf": {
+     "vloer": [
+      "#fff2cf",
+      "#d8f5a8",
+      "#8fdc6a"
+     ],
+     "muur": "#a8e8d8",
+     "patroon": "rand"
+    },
+    "muur": "nw",
+    "hoog": [
+     "222222222222",
+     "222222222222",
+     "222333333222",
+     "222333333222",
+     "22222^^22222",
+     "22222^^22222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222"
+    ],
+    "wat": [
+     "f..{}......f",
+     "p...........",
+     "...c....h...",
+     "............",
+     ".Z........Z.",
+     ".j..........",
+     "W..........W",
+     ".....q......",
+     "k....K.....k",
+     "f..........p"
+    ],
+    "zeg": [
+     "Boven op het terras heb je beter zicht. Water en bliksem gaan goed samen.",
+     "You can see more from the terrace. Water and lightning work well together."
+    ],
+    "volk": {
+     "dauw": 2.2
+    },
+    "noord": 8,
+    "west": 7,
+    "zuid": 2,
+    "oost": 7,
+    "spleet": 1
+   },
+   {
+    "id": "moestuin",
+    "naam": [
+     "De Moestuin",
+     "The Kitchen Garden"
+    ],
+    "verf": {
+     "vloer": [
+      "#c8865a",
+      "#b87448",
+      "#8fdc6a"
+     ],
+     "muur": "#ffd9a0",
+     "patroon": "baan"
+    },
+    "muur": "nw",
+    "hoog": [
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222"
+    ],
+    "wat": [
+     "f.....{}...f",
+     "............",
+     ".c.hh..cc.h.",
+     "............",
+     "......q.....",
+     ".hh.cc.h.cc.",
+     "..q.........",
+     "............",
+     "s....B.....p",
+     "............",
+     "f..........p"
+    ],
+    "zeg": [
+     "Rolrupsen kaatsen langs de muren. Wacht tot ze duizelig zijn!",
+     "Roly-polies bounce off the walls. Wait until they get dizzy!"
+    ],
+    "volk": {
+     "rups": 2.4
+    },
+    "noord": 9,
+    "west": 3,
+    "zuid": 1,
+    "oost": 9,
+    "spleet": 8
+   },
+   {
+    "id": "bijenkorf",
+    "naam": [
+     "De Bijenkorf",
+     "The Beehive"
+    ],
+    "verf": {
+     "vloer": [
+      "#ffc93d",
+      "#ffb52a",
+      "#fff0b0"
+     ],
+     "muur": "#ffd76a",
+     "patroon": "ring"
+    },
+    "muur": "nw",
+    "hoog": [
+     "  22222222  ",
+     " 2222222222 ",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     " 2222222222 ",
+     "  22222222  "
+    ],
+    "wat": [
+     "  f.{}...f  ",
+     " .O......O. ",
+     ".....q......",
+     "..Z......Z..",
+     "............",
+     ".....K......",
+     "..Z......Z..",
+     "............",
+     " .O......O. ",
+     "  f......f  "
+    ],
+    "zeg": [
+     "Mist een bij je, dan zit haar angel even vast. Dat is je kans!",
+     "When a bee misses you, her stinger gets stuck for a moment. That is your chance!"
+    ],
+    "volk": {
+     "bij": 3
+    },
+    "noord": 7,
+    "west": 4,
+    "zuid": 3,
+    "oost": 5
+   },
+   {
+    "id": "vijver",
+    "naam": [
+     "De Lelievijver",
+     "The Lily Pond"
+    ],
+    "verf": {
+     "vloer": [
+      "#a8e8c8",
+      "#8fd8b8",
+      "#fff2cf"
+     ],
+     "muur": "#8fc8ff",
+     "patroon": "dam"
+    },
+    "muur": "nw",
+    "hoog": [
+     "222222222222",
+     "222222222222",
+     "222  22  222",
+     "222  22  222",
+     "222222222222",
+     "222222222222",
+     "222  22  222",
+     "222  22  222",
+     "222222222222",
+     "222222222222"
+    ],
+    "wat": [
+     "f...{}.....f",
+     "............",
+     "...  ..  ...",
+     ".x.  ..  .x.",
+     ".....j......",
+     ".........q..",
+     ".p.  ..  .p.",
+     "...  ..  ...",
+     "............",
+     "f..........f"
+    ],
+    "zeg": [
+     "Kijk uit voor de rand! Een stevige windvlaag veegt ze zo de vijver in.",
+     "Mind the edge! One good gust sweeps them right into the pond."
+    ],
+    "volk": {
+     "dauw": 2,
+     "krekel": 1.5
+    },
+    "noord": 8,
+    "west": 4,
+    "zuid": 2,
+    "oost": 8
+   },
+   {
+    "id": "doolhof",
+    "naam": [
+     "De Heggentuin",
+     "The Hedge Garden"
+    ],
+    "verf": {
+     "vloer": [
+      "#d8f5a8",
+      "#c4ec8a",
+      "#fff2cf"
+     ],
+     "muur": "#ffd9a0",
+     "patroon": "dam"
+    },
+    "muur": "nw",
+    "hoog": [
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222",
+     "2222222222222"
+    ],
+    "wat": [
+     "f....{}.....f",
+     ".............",
+     "..Z..S...Z...",
+     ".............",
+     "......q......",
+     ".Z....X....Z.",
+     ".............",
+     "...q.........",
+     "..Z..x...Z...",
+     ".............",
+     "f...........f"
+    ],
+    "zeg": [
+     "Een distel staat vast, maar komt soms ergens anders boven. Schuil achter de bomen!",
+     "A thistle is rooted, but may pop up somewhere else. Hide behind the trees!"
+    ],
+    "volk": {
+     "distel": 2.6
+    },
+    "noord": 10,
+    "west": 6,
+    "zuid": 6,
+    "oost": 3,
+    "spleet": 8
+   },
+   {
+    "id": "terrassen",
+    "naam": [
+     "De Hangende Terrassen",
+     "The Hanging Terraces"
+    ],
+    "verf": {
+     "vloer": [
+      "#ffd9b0",
+      "#ffc894",
+      "#ff9ec4"
+     ],
+     "muur": "#ffb08a",
+     "patroon": "rand"
+    },
+    "muur": "nw",
+    "hoog": [
+     "444444444444",
+     "444444444444",
+     "4444^^444444",
+     "3333^^333333",
+     "333333333333",
+     "333333333333",
+     "333333^^3333",
+     "222222^^2222",
+     "222222222222",
+     "222222222222",
+     "222222222222"
+    ],
+    "wat": [
+     "f...{}.....f",
+     "...........p",
+     ".x.......x..",
+     "............",
+     "k.....q....k",
+     "..j..K......",
+     "............",
+     "...........x",
+     "W..........W",
+     "........j...",
+     "f..........f"
+    ],
+    "zeg": [
+     "Slakken zijn traag, maar hun honing plakt. Vuur maakt er harde karamel van.",
+     "Snails are slow, but their honey is sticky. Fire turns it into hard caramel."
+    ],
+    "volk": {
+     "slak": 2.6
+    },
+    "noord": 8,
+    "west": 0,
+    "zuid": 2,
+    "oost": 9
+   },
+   {
+    "id": "paddenkring",
+    "naam": [
+     "De Paddenkring",
+     "The Toadstool Ring"
+    ],
+    "verf": {
+     "vloer": [
+      "#c8a8ff",
+      "#b894f8",
+      "#ffe28a"
+     ],
+     "muur": "#e0b8ff",
+     "patroon": "ring"
+    },
+    "muur": "nw",
+    "hoog": [
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222",
+     "222222222222"
+    ],
+    "wat": [
+     "f....{}....f",
+     "............",
+     "...X....X...",
+     ".....j......",
+     ".X........X.",
+     ".....K......",
+     "...q........",
+     ".X........X.",
+     "........q...",
+     "...X....X...",
+     "............",
+     "f..........f"
+    ],
+    "zeg": [
+     "Hoor je een viool? Die krekel maakt de anderen woest. Hem eerst!",
+     "Do you hear a violin? That cricket makes the others furious. Get him first!"
+    ],
+    "volk": {
+     "krekel": 2.6
+    },
+    "noord": 8,
+    "west": 5,
+    "zuid": 3,
+    "oost": 5,
+    "spleet": 9
+   }
+  ]
+ }
+}
