@@ -1,0 +1,13 @@
+// Wie zit er op je bumper? Wie jou zou afdekken is in jouw beeld een waas (js/ren/zicht.js). Zodat je toch weet wie daar rijdt, staat onderaan je beeld een pijltje met zijn naam, in zijn eigen kleur.
+import { leesbaar } from './telefoonkop.js';
+const { min, max, abs } = Math;
+/// Hooguit zoveel pijltjes tegelijk, en zoveel procent van de breedte uit elkaar.
+export const MEEST = 2, GAP = 24;
+/// Waar komen de pijltjes, in procenten van de breedte? X = waar die wagens echt zijn (0 tot 100). Links onderin staat je plek en rechts je lantaarn: daar komt niemand voor.
+export const plaats = (X, van = 30, tot = 70) => { const Q = X.map((x) => min(tot, max(van, x))); if (Q.length > 1 && abs(Q[0] - Q[1]) < GAP) { const m = min(tot - GAP / 2, max(van + GAP / 2, (Q[0] + Q[1]) / 2)), s = X[0] <= X[1] ? -1 : 1; Q[0] = m + s * GAP / 2; Q[1] = m - s * GAP / 2; } return Q; };
+/// Waar zit punt p in beeld, van links naar rechts in procenten? Ook als het naast of vlak voor de lens zit.
+export const opzij = (p, C) => { const v = C.matrixWorldInverse.elements, q = C.projectionMatrix.elements, x = v[0] * p.x + v[4] * (p.y + 1) + v[8] * p.z + v[12], z = v[2] * p.x + v[6] * (p.y + 1) + v[10] * p.z + v[14]; return 50 + 50 * q[0] * x / max(.8, -z); };
+export const STIJL = `.renhud .bumper b{position:absolute;bottom:.7cqh;left:var(--x);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:clamp(13px,3.3cqh,27px);line-height:1.1;text-shadow:none;transition:left .15s linear;animation:renbump .18s ease-out}.renhud .bumper span{max-width:24cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:.02em .6em .08em;border-radius:99px;background:var(--b);color:var(--t);border:.13em solid #1a1240}.renhud .bumper svg{width:1.05em;height:.62em;margin-top:-.1em;overflow:visible}.renhud .bumper path{fill:var(--b);stroke:#1a1240;stroke-width:3;stroke-linejoin:round}@keyframes renbump{from{opacity:0;transform:translate(-50%,60%)}}`;
+/// Elk beeld opnieuw. L = wie jou afdekt, de dichtstbijzijnde eerst; leeg = niemand.
+export function bumper(e, L, C) { const v = e.querySelector('.bumper'); if (!v) return; const M = v.M ||= new Map(), wil = L.slice(0, MEEST), X = plaats(wil.map((k) => opzij(k.p, C))); for (const [k, b] of M) if (!wil.includes(k)) { b.remove(); M.delete(k); }
+  wil.forEach((k, i) => { let b = M.get(k); if (!b) { b = document.createElement('b'); b.innerHTML = '<span></span><svg viewBox="0 0 20 12"><path d="M2 1h16l-8 9z"/></svg>'; b.firstChild.textContent = k.naam; b.style.setProperty('--b', k.kleur); b.style.setProperty('--t', leesbaar(k.kleur)); v.append(b); M.set(k, b); } const x = X[i].toFixed(1) + '%'; if (b.x !== x) b.style.setProperty('--x', b.x = x); }); }
