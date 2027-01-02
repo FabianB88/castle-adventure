@@ -1,6 +1,6 @@
-// De eerste bank: zet je bij Sprokkel iets neer waar je op kunt zitten, dan komt zij aanrennen en gaat er dolgelukkig op zitten. Ze blijft zitten tot je met haar praat.
+// De eerste bank: zet je bij Sprokkel iets neer waar je op kunt zitten, dan komt zij aanrennen om hem te testen. Ze blijft zitten tot je met haar praat.
 const ver = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
-const ZIN = { ren: ['HIJ STAAT! Mag ik? Mag ik als eerste?', 'IT STANDS! Can I? Can I go first?'], zit: ['Ik zit. Ik ZIT! En er breekt niets!', 'I’m sitting. I’m SITTING! And nothing is breaking!'], later: ['Dit is nu mijn lievelingsplek. Het is ook mijn enige plek.', 'This is my favourite seat now. It is also my only seat.'] };
+const ZIN = { ren: ['Afblijven. Ik moet eerst iets testen.', 'Hands off. I need to test something first.'], zit: ['Hij houdt. Ik had erop gewed van niet.', 'It holds. I had money on the other outcome.'], later: ['Ik werk voortaan hier.', 'I work here now.'] };
 export function maakProefzit(leven, K) {
   const { R, plaats, geluid, spat } = K, B = leven.B, n = B.wie.sprokkel; let q = null, s = null, f = '', t = 0, voor = null, zei = 0;
   const klaar = () => { if (q) q.uit = false; if (n.vast === s) n.vast = null; if (f === 'zit' && voor) { n.p.x = voor.x; n.p.z = voor.z; n.y = voor.y; } n.zitNu = false; q = s = null; f = ''; };

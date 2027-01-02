@@ -8,7 +8,7 @@ export const TEKST = { over: ['Uitleg overslaan', 'Skip tutorial'], weer: ['Spee
 const GELDIG = 5, VROEGST = .25;
 export function maakUitleg(leven, K, D) {
   const { S, vakken, Z } = K, st = D.st, css = document.createElement('style'); css.textContent = STIJL; document.head.append(css); let t = 0; const zelf = (s) => s.id === 'toets' || /^pad/.test(s.id);
-  const bezig = () => D.verhaal.bezig() || st.bed === 1 || st.bed === 2, stand = () => bezig() ? 'over' : 'weer';
+  const bezig = () => D.verhaal.bezig(), stand = () => bezig() ? 'over' : 'weer';
   const over = (s) => { if (!bezig()) return false; for (const q of S.values()) q.over = 0; D.verhaal.slaOver(s); return true; }, weer = (s) => { if (bezig()) return false; for (const q of S.values()) q.over = 0; D.verhaal.opnieuw(s); return true; };
   /// De knop van toetsenbord en controller: de eerste druk vraagt, de tweede doet het.
   const druk = (s, wat = null) => { if (!s || s.gw) return; const soort = stand(); if (wat && wat !== soort) return; if (soort === 'weer' && !wat && s.id !== 'toets' && !vraagt(s)) return; if (s.over && t - s.over < GELDIG && s.overSoort === soort) { if (t - s.over > VROEGST) soort === 'over' ? over(s) : weer(s); return; } s.over = t; s.overSoort = soort; K.geluid('klik'); };
